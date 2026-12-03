@@ -5,6 +5,7 @@ const basePath = process.env.PAGES_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
   basePath,
+  allowedDevOrigins: ["192.168.0.158"],
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
   // Exporta HTML estático: se puede alojar en cualquier servidor (Vercel, GitHub Pages o uno propio)
   output: "export",

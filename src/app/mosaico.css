@@ -679,7 +679,7 @@ html.js .mo-proj[data-reveal][data-visible] { transition: opacity 200ms ease, tr
 .mo-tile[data-spot]::before { display: none; }
 
 /* Logo: la M de Monterroso, siempre original sobre una placa marfil */
-.logo-m { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; flex: none; border-radius: 0.8rem; background: #fbf8f2; border: 1px solid var(--line); }
+.logo-m { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; flex: none; border-radius: 0.8rem; background: #ffffff; border: 1px solid var(--line); }
 .logo-m img { width: 78%; height: auto; }
 
 /* ════════ Marino y arena: más color ════════ */
@@ -730,7 +730,9 @@ body:has(main.mo) {
 .mo-hero-dark .mo-kicker { color: var(--accent2, var(--brass)); }
 .mo-hero-dark .mo-h1 em { color: var(--accent2, var(--brass)); }
 .mo-hero-dark .mo-lead { color: color-mix(in oklab, var(--deep) 78%, var(--snow)); }
-.mo-hero-dark .mo-glyph { color: color-mix(in oklab, var(--deep) 6%, transparent); }
+.mo-hero-dark .mo-glyph { color: inherit; }
+.mo-glyph-m { top: 50%; right: clamp(0.5rem, 3vw, 3rem); width: clamp(11rem, 6rem + 18vw, 24rem); height: auto; transform: translateY(-50%); opacity: 0.5; font-size: 0; }
+.mo-glyph-m img { display: block; width: 100%; height: auto; }
 .mo-hero-dark.mo-t-title::after { background-image: radial-gradient(color-mix(in oklab, var(--deep) 16%, transparent) 1px, transparent 1.2px); }
 .mo-hero-dark .mo-btn-solid { background: var(--deep); color: var(--snow); }
 .mo-hero-dark .mo-btn-line { border-color: color-mix(in oklab, var(--deep) 35%, transparent); color: var(--deep); }

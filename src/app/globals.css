@@ -76,30 +76,30 @@
        --ink es el fondo de la página y --snow el texto principal. ─── */
 :root,
 [data-palette="crema"] {
-  --ink: #ece6da;
-  --deep: #fbf8f2;
-  --navy: #e4dccd;
-  --navy-2: #d8cdb9;
+  --ink: #eef1f5;
+  --deep: #ffffff;
+  --navy: #e3e8f0;
+  --navy-2: #d3dbe7;
   --steel: #5a6478;
   --mist: #56617a;
   --snow: #0f1e36;
   --brass: #1f3f72;
-  --brass-ink: #fbf8f2;
-  --accent2: #d98e3b;
-  --accent2-ink: #2a1606;
-  --paper: #fdf1cf;
-  --paper-2: #f6e5b0;
+  --brass-ink: #ffffff;
+  --accent2: #4f8fe0;
+  --accent2-ink: #0b1a33;
+  --paper: #e6eef9;
+  --paper-2: #d6e3f4;
   --paper-ink: #0f1e36;
   --paper-muted: #56617a;
-  --pastel-a: #f6e3c2;
+  --pastel-a: #dce8f7;
   --pastel-b: #d9e2ef;
-  --pastel-c: #f3d9c6;
+  --pastel-c: #e4eaf2;
   --pastel-d: #e2e0ef;
   --tile-ink: #0f1e36;
   --tile-ok: #1f3f72;
   --cta: var(--brass);
   --cta-ink: var(--brass-ink);
-  --glow-a: #f6e3c2; --glow-b: #d9e2ef; --glow-c: #f3d9c6; --glow-o: 0.45;
+  --glow-a: #dce8f7; --glow-b: #d9e2ef; --glow-c: #e4eaf2; --glow-o: 0.45;
 }
 [data-palette="salvia"] {
   --accent2: #d08a4e; --accent2-ink: #2a1606;

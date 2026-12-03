@@ -4,6 +4,7 @@ import { ProjectPicker } from "@/components/project-picker";
 import { PricingLink } from "@/components/pricing-link";
 import { QuoteLink } from "@/components/quote-link";
 import { Vitrina } from "@/components/mosaico/vitrina";
+import { basePath } from "@/lib/site";
 
 /** Subrayado a mano bajo «plantilla», se dibuja al cargar. */
 function Scribble() {
@@ -19,7 +20,7 @@ export function MosaicoHero() {
     <section id="inicio" className="mo-sec mo-hero" aria-labelledby="hero-title">
       <div className="mo-grid">
         <div className="mo-tile mo-t-title mo-hero-dark">
-          <span className="mo-glyph" aria-hidden="true">&lt;/&gt;</span>
+          <span className="mo-glyph mo-glyph-m" aria-hidden="true"><img src={`${basePath}/images/logo-m.png`} width={480} height={387} alt="" /></span>
           <p className="mo-kicker hero-fade" style={{ ["--d" as string]: "0ms" }}>
             <span className="mo-dot" aria-hidden="true" />
             <T es="Estudio de desarrollo · Guatemala" en="Development studio · Guatemala" />
