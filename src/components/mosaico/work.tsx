@@ -78,6 +78,7 @@ export function MosaicoWork() {
               aria-hidden={dim || undefined}
               data-reveal
               data-spot
+              data-tilt
               style={{ ["--d" as string]: `${(i % 4) * 50}ms` }}
             >
               <span className="mo-chip">{lang === "en" ? catName[p.cat].en : catName[p.cat].es}</span>

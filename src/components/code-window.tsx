@@ -8,6 +8,10 @@ const needs = {
   en: ["a website that sells", "an admin panel", "Excel that runs itself", "a full ERP", "inventory control", "one-click reports"],
 };
 
+/** Avisa qué servicio se está escribiendo (índice en `needs`), para que la vista previa lo dibuje. */
+export const NEED_EVENT = "mds-need";
+const announce = (i: number) => window.dispatchEvent(new CustomEvent(NEED_EVENT, { detail: i }));
+
 function useTypewriter(words: string[]) {
   const [text, setText] = useState(words[0]);
 
@@ -16,10 +20,12 @@ function useTypewriter(words: string[]) {
     let i = 0;
     let timer: ReturnType<typeof setTimeout>;
 
+    announce(0);
     if (reduce) {
       const id = setInterval(() => {
         i = (i + 1) % words.length;
         setText(words[i]);
+        announce(i);
       }, 2600);
       return () => clearInterval(id);
     }
@@ -34,6 +40,7 @@ function useTypewriter(words: string[]) {
         if (chars === 0) {
           deleting = false;
           i = (i + 1) % words.length;
+          announce(i);
         }
         timer = setTimeout(tick, 28);
       } else {

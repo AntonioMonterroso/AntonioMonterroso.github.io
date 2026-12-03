@@ -6,7 +6,7 @@ import { PricingLink } from "@/components/pricing-link";
 import { QuoteLink } from "@/components/quote-link";
 import { ServiceArt } from "@/components/service-art";
 import { services } from "@/components/services";
-import { atitlanMuelle } from "@/lib/images";
+import { LivePreview } from "@/components/mosaico/live-preview";
 
 const short = [
   { es: "Que explican lo que haces y te traen mensajes.", en: "That explain what you do and bring you messages." },
@@ -20,6 +20,7 @@ export function MosaicoHero() {
     <section id="inicio" className="mo-sec mo-hero" aria-labelledby="hero-title">
       <div className="mo-grid">
         <div className="mo-tile mo-t-title" data-spot>
+          <span className="mo-glyph" aria-hidden="true">&lt;/&gt;</span>
           <p className="mo-kicker hero-fade" style={{ ["--d" as string]: "0ms" }}>
             <span className="mo-dot" aria-hidden="true" />
             <T es="Estudio de desarrollo · Guatemala" en="Development studio · Guatemala" />
@@ -46,20 +47,16 @@ export function MosaicoHero() {
           </div>
         </div>
 
-        <figure className="mo-tile mo-t-photo">
-          <picture>
-            <source media="(max-width: 767px)" srcSet={atitlanMuelle.mobile} />
-            <img src={atitlanMuelle.src} width={atitlanMuelle.width} height={atitlanMuelle.height} alt="Muelle en el Lago de Atitlán al atardecer" fetchPriority="high" />
-          </picture>
-          <figcaption className="mo-badge"><T es="Hecho en Guatemala" en="Made in Guatemala" /></figcaption>
-        </figure>
+        <div className="mo-tile mo-t-live hero-fade" style={{ ["--d" as string]: "300ms" }}>
+          <LivePreview />
+        </div>
 
-        <div className="mo-t-code code-enter" style={{ ["--d" as string]: "380ms" }}>
+        <div className="mo-t-code code-enter" style={{ ["--d" as string]: "420ms" }}>
           <CodeWindow />
         </div>
 
         {services.map((s, i) => (
-          <a key={s.n} href="#servicios" className="mo-tile mo-t-mini mo-art-host" data-reveal data-spot style={{ ["--d" as string]: `${i * 60}ms` }}>
+          <a key={s.n} href="#servicios" className={`mo-tile mo-t-mini mo-art-host ${i === 1 ? "mo-inverse" : ""}`} data-reveal data-spot data-tilt style={{ ["--d" as string]: `${200 + i * 70}ms` }}>
             <span className="mo-mini-top">
               <span className="mo-num">{s.n}</span>
               <ArrowUpRight className="mo-arrow size-[1.1rem]" aria-hidden="true" />
@@ -70,7 +67,7 @@ export function MosaicoHero() {
           </a>
         ))}
 
-        <div className="mo-tile mo-t-cta mo-accent" data-reveal>
+        <div className="mo-tile mo-t-cta mo-accent" data-reveal style={{ ["--d" as string]: "480ms" }}>
           <div>
             <h2 className="mo-h3"><T es="Hagamos realidad tu idea." en="Let's make your idea real." /></h2>
             <p><T es="Elige qué necesitas y te preparamos una propuesta." en="Pick what you need and we'll prepare a proposal." /></p>

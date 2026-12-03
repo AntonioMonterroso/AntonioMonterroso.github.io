@@ -8,7 +8,7 @@ import { PricingLink } from "@/components/pricing-link";
 import { ContactForm } from "@/components/contact-form";
 import { steps } from "@/components/process";
 import { values } from "@/components/values";
-import { bocetoAcuarela, laptopEntrega } from "@/lib/images";
+import { atitlanMuelle, bocetoAcuarela, laptopEntrega } from "@/lib/images";
 import { site, whatsappLink } from "@/lib/site";
 
 export function MosaicoColors() {
@@ -57,7 +57,7 @@ export function MosaicoProcess() {
         </div>
         <ol className="mo-s-7 mo-steps">
           {steps.map((s, i) => (
-            <li key={s.title.es} className={`mo-tile mo-step ${s.highlight ? "mo-accent" : ""}`} data-reveal data-spot style={{ ["--d" as string]: `${i * 60}ms` }}>
+            <li key={s.title.es} className={`mo-tile mo-step ${s.highlight ? "mo-accent" : ""}`} data-reveal data-spot data-tilt style={{ ["--d" as string]: `${i * 60}ms` }}>
               <span className="mo-step-n">{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <h3 className="mo-h4"><T es={s.title.es} en={s.title.en} /></h3>
@@ -93,7 +93,7 @@ export function MosaicoValues() {
   return (
     <section id="estudio" className="mo-sec" aria-labelledby="estudio-title">
       <div className="mo-grid">
-        <div className="mo-tile mo-s-4 mo-val-head" data-spot>
+        <div className="mo-tile mo-s-4 mo-val-head mo-inverse" data-spot>
           <p className="mo-kicker" data-reveal><T es="El estudio" en="The studio" /></p>
           <h2 id="estudio-title" className="mo-h2 mo-h2-sm" data-reveal="lines">
             <T es={<Split text="Lo que no cambia de un proyecto a otro." mark="cambia" />} en={<Split text="What stays the same on every project." mark="same" />} />
@@ -103,7 +103,7 @@ export function MosaicoValues() {
           <Image src={laptopEntrega.src} width={laptopEntrega.width} height={laptopEntrega.height} alt="Laptop abierta sobre una mesa de madera mostrando una página web, junto a una planta" sizes="(min-width: 1024px) 33vw, 100vw" />
         </figure>
         {values.map((v, i) => (
-          <article key={v.title.es} className={`mo-tile mo-val ${i === 0 ? "mo-s-4 mo-accent" : "mo-s-3"}`} data-reveal data-spot style={{ ["--d" as string]: `${i * 50}ms` }}>
+          <article key={v.title.es} className={`mo-tile mo-val ${i === 0 ? "mo-s-4 mo-accent" : "mo-s-3"}`} data-reveal data-spot data-tilt style={{ ["--d" as string]: `${i * 50}ms` }}>
             <h3 className="mo-h4"><T es={v.title.es} en={v.title.en} /></h3>
             <p><T es={v.body.es} en={v.body.en} /></p>
           </article>
@@ -118,7 +118,7 @@ export function MosaicoContact() {
     <section id="contacto" className="mo-sec" aria-labelledby="contacto-title">
       <div className="mo-grid">
         <div className="mo-s-5 mo-ct-side">
-          <div className="mo-tile mo-ct-head" data-spot>
+          <div className="mo-tile mo-ct-head mo-inverse" data-spot>
             <p className="mo-kicker" data-reveal><T es="Contacto" en="Contact" /></p>
             <h2 id="contacto-title" className="mo-h2 mo-h2-sm" data-reveal="lines">
               <T es={<Split text="Cuéntanos qué necesitas." mark="necesitas" />} en={<Split text="Tell us what you need." mark="need" />} />
@@ -137,10 +137,13 @@ export function MosaicoContact() {
             <span><small><T es="Correo" en="Email" /></small><b className="break-all">{site.email}</b></span>
             <ArrowUpRight className="mo-arrow size-5" aria-hidden="true" />
           </a>
-          <div className="mo-tile mo-ct-row">
-            <span className="mo-ct-ico"><MapPin className="size-5" aria-hidden="true" /></span>
-            <span><small><T es="Dónde" en="Where" /></small><b><T es={site.location.es} en={site.location.en} /></b></span>
-          </div>
+          <figure className="mo-tile mo-ct-place">
+            <img src={atitlanMuelle.mobile} alt="Muelle en el Lago de Atitlán al atardecer" loading="lazy" />
+            <figcaption>
+              <span className="mo-ct-ico"><MapPin className="size-5" aria-hidden="true" /></span>
+              <span><small><T es="Hecho en" en="Made in" /></small><b><T es={site.location.es} en={site.location.en} /></b></span>
+            </figcaption>
+          </figure>
           {site.hours ? (
             <div className="mo-tile mo-ct-row">
               <span className="mo-ct-ico"><Clock className="size-5" aria-hidden="true" /></span>

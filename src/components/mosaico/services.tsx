@@ -5,7 +5,7 @@ import { ServiceArt } from "@/components/service-art";
 import { services } from "@/components/services";
 import { sistemasIsometrico } from "@/lib/images";
 
-const span = ["mo-s-7", "mo-s-5", "mo-s-5", "mo-s-7"];
+const span = ["mo-s-7 mo-inverse", "mo-s-5", "mo-s-5 mo-accent", "mo-s-7"];
 
 export function MosaicoServices() {
   return (
@@ -28,9 +28,9 @@ export function MosaicoServices() {
         </header>
 
         {services.map((s, i) => (
-          <article key={s.n} className={`mo-tile mo-svc ${span[i]} mo-art-host`} data-reveal data-spot style={{ ["--d" as string]: `${(i % 2) * 80}ms` }}>
+          <article key={s.n} className={`mo-tile mo-svc ${span[i]} mo-art-host`} data-reveal data-spot data-tilt style={{ ["--d" as string]: `${(i % 2) * 90}ms` }}>
+            <span className="mo-big-n" aria-hidden="true">{s.n}</span>
             <div className="mo-svc-top">
-              <span className="mo-num">{s.n}</span>
               <ServiceArt kind={s.art} />
             </div>
             <h3 className="mo-h3"><T es={s.title.es} en={s.title.en} /></h3>

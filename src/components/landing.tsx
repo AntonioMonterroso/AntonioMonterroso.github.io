@@ -1,5 +1,5 @@
 import { PrefsProvider } from "@/components/prefs";
-import { SiteHeader } from "@/components/site-header";
+import { MosaicoHeader } from "@/components/mosaico/header";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { RevealObserver } from "@/components/reveal-observer";
 import { Spotlight } from "@/components/spotlight";
@@ -19,7 +19,7 @@ export function Landing() {
       >
         Saltar al contenido
       </a>
-      <SiteHeader />
+      <MosaicoHeader />
       <main id="main" className="mo">
         <MosaicoHero />
         <MosaicoServices />
