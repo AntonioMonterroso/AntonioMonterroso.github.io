@@ -1,12 +1,10 @@
 import Image from "next/image";
 import { T } from "@/components/t";
 import { Split } from "@/components/split";
-import { LayoutDashboard, MonitorSmartphone, Sheet, ShoppingBag, Workflow } from "lucide-react";
-import { services } from "@/components/services";
+import { ServiceList } from "@/components/mosaico/service-list";
 import { sistemasIsometrico } from "@/lib/images";
 import { SectionHead } from "@/components/mosaico/section-head";
 
-const icons = { web: MonitorSmartphone, panel: LayoutDashboard, excel: Sheet, erp: Workflow, shop: ShoppingBag };
 
 export function MosaicoServices() {
   return (
@@ -27,25 +25,7 @@ export function MosaicoServices() {
         />
 
         <div className="mo-tile mo-s-12 mo-svl" data-reveal>
-          <ul>
-            {services.map((s) => {
-              const Icon = icons[s.art];
-              return (
-                <li key={s.n} className="mo-svl-row">
-                  <span className="mo-svl-ico"><Icon className="size-5" aria-hidden="true" /></span>
-                  <div className="mo-svl-copy">
-                    <h3 className="mo-svl-title"><T es={s.title.es} en={s.title.en} /></h3>
-                    <p className="mo-svl-text"><T es={s.short.es} en={s.short.en} /></p>
-                  </div>
-                  <ul className="mo-tags mo-svl-tags">
-                    {s.tags.map((t) => (
-                      <li key={t.es}><T es={t.es} en={t.en} /></li>
-                    ))}
-                  </ul>
-                </li>
-              );
-            })}
-          </ul>
+          <ServiceList />
         </div>
 
         <article className="mo-tile mo-s-12 mo-also" data-spot>

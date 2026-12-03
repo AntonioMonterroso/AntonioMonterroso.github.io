@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Menu, Palette, X } from "lucide-react";
+import { ArrowRight, Menu, MessageCircle, Palette, X } from "lucide-react";
+import { basePath, whatsappLink } from "@/lib/site";
+import { openPricing } from "@/lib/pricing-nav";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { LangToggle, PaletteSwitcher } from "@/components/palette-switcher";
 import { useT } from "@/components/prefs";
@@ -53,6 +55,7 @@ export function MosaicoHeader() {
   const t = useT();
   const [active, setActive] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const ids = [...links.map((l) => l.href.slice(1)), "contacto"];
@@ -87,7 +90,7 @@ export function MosaicoHeader() {
             <T es="Cotizar" en="Get a quote" />
             <span className="mo-btn-round"><ArrowRight className="size-4" aria-hidden="true" /></span>
           </PricingLink>
-          <Sheet>
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
               <button type="button" className="mh-burger" aria-label={t("Abrir menú", "Open menu")}>
                 <Menu className="size-5" aria-hidden="true" />
@@ -97,30 +100,62 @@ export function MosaicoHeader() {
               side="right"
               showCloseButton={false}
               onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).focus(); }}
-              className="border-[var(--line-strong)] bg-[var(--deep)] p-6 text-[var(--snow)] outline-none shadow-[-24px_0_48px_-12px_rgb(0_0_0/0.4)]"
+              className="mm outline-none"
             >
-              <SheetClose asChild>
-                <button type="button" className="mh-burger absolute top-3.5 right-4" aria-label={t("Cerrar menú", "Close menu")}>
-                  <X className="size-5" aria-hidden="true" />
-                </button>
-              </SheetClose>
+              <span className="mm-glyph-box" aria-hidden="true">
+                <span className="mm-glyph">
+                  <img src={`${basePath}/images/logo-m.png`} width={480} height={387} alt="" />
+                </span>
+              </span>
+              <div className="mm-top">
+                <span className="mm-brand">
+                  <span className="mm-logo" aria-hidden="true">
+                    <img src={`${basePath}/images/logo-m.png`} width={480} height={387} alt="" />
+                  </span>
+                  <span className="mm-name">Monterroso<br />Dev Studio</span>
+                </span>
+                <SheetClose asChild>
+                  <button type="button" className="mm-close" aria-label={t("Cerrar menú", "Close menu")}>
+                    <X className="size-5" aria-hidden="true" />
+                  </button>
+                </SheetClose>
+              </div>
               <SheetTitle className="sr-only">{t("Menú", "Menu")}</SheetTitle>
-              <nav aria-label={t("Móvil", "Mobile")} className="mt-12">
-                <ul className="flex flex-col">
+              <nav aria-label={t("Móvil", "Mobile")} className="mm-nav">
+                <ol>
                   {[...links, { href: "#contacto", es: "Contacto", en: "Contact" }].map((l, i) => (
                     <li key={l.href} className="sheet-item" style={{ ["--i" as string]: i }}>
                       <SheetClose asChild>
-                        <a href={l.href} className="font-heading block border-b border-[var(--line)] py-4 text-[length:var(--step-2)] tracking-tight">
-                          <T es={l.es} en={l.en} />
+                        <a href={l.href} className="mm-link">
+                          <span className="mm-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                          <span className="mm-t"><T es={l.es} en={l.en} /></span>
+                          <ArrowRight className="mm-arrow size-5" aria-hidden="true" />
                         </a>
                       </SheetClose>
                     </li>
                   ))}
-                </ul>
+                </ol>
               </nav>
-              <div className="mt-auto flex flex-col gap-4">
-                <p className="text-[length:var(--step--1)] text-[var(--mist)]"><T es="Colores de la página" en="Page colors" /></p>
-                <PaletteSwitcher className="-ml-2 flex-wrap" />
+              <div className="mm-actions sheet-item" style={{ ["--i" as string]: 6 }}>
+                <a
+                  href="#precios"
+                  className="mm-btn mm-btn-solid"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setMenuOpen(false);
+                    setTimeout(() => openPricing("propuesta"), 280);
+                  }}
+                >
+                  <T es="Cotizar" en="Get a quote" />
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </a>
+                <a href={whatsappLink()} target="_blank" rel="noreferrer" className="mm-btn mm-btn-line">
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                  WhatsApp
+                </a>
+              </div>
+              <div className="mm-foot sheet-item" style={{ ["--i" as string]: 7 }}>
+                <PaletteSwitcher className="mm-swatches" />
                 <LangToggle />
               </div>
             </SheetContent>
