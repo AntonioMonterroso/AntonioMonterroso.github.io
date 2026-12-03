@@ -161,6 +161,7 @@ export const whatsappLink = (text?: string) =>
 
 export const projectTypes = [
   { id: "web", es: "Página web", en: "Website" },
+  { id: "tienda", es: "Tienda en línea", en: "Online store" },
   { id: "panel", es: "Panel administrativo", en: "Admin panel" },
   { id: "excel", es: "Excel y VBA", en: "Excel & VBA" },
   { id: "erp", es: "ERP", en: "ERP" },

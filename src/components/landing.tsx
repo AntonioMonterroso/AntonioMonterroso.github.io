@@ -4,7 +4,6 @@ import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { RevealObserver } from "@/components/reveal-observer";
 import { MosaicoHero } from "@/components/mosaico/hero";
 import { MosaicoServices } from "@/components/mosaico/services";
-import { MosaicoWork } from "@/components/mosaico/work";
 import { MosaicoFooter } from "@/components/mosaico/footer";
 import { MosaicoIncluye } from "@/components/mosaico/incluye";
 import { MosaicoFaq } from "@/components/mosaico/faq";
@@ -24,7 +23,6 @@ export function Landing() {
       <main id="main" className="mo">
         <MosaicoHero />
         <MosaicoServices />
-        <MosaicoWork />
         <MosaicoProcess />
         <MosaicoPricing />
         <MosaicoIncluye />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Boxes, FileText, LayoutDashboard, MonitorSmartphone, Sheet, Workflow } from "lucide-react";
+import { Boxes, FileText, LayoutDashboard, MonitorSmartphone, Sheet, ShoppingBag, Workflow } from "lucide-react";
 import { usePrefs } from "@/components/prefs";
 import { PreviewWindow } from "@/components/mosaico/live-preview";
 
@@ -9,6 +9,7 @@ const STEP = 4800;
 
 const tabs = [
   { icon: MonitorSmartphone, es: "Páginas web", en: "Websites", d: { es: "Que explican lo que haces y te traen mensajes.", en: "That explain what you do and bring you messages." } },
+  { icon: ShoppingBag, es: "Tienda en línea", en: "Online store", d: { es: "Tu catálogo con carrito y pagos.", en: "Your catalog with cart and payments." } },
   { icon: LayoutDashboard, es: "Paneles", en: "Admin panels", d: { es: "Ventas, clientes y pagos en un solo lugar.", en: "Sales, clients and payments in one place." } },
   { icon: Sheet, es: "Excel y VBA", en: "Excel & VBA", d: { es: "Tu Excel de siempre, trabajando solo.", en: "Your usual Excel, running itself." } },
   { icon: Workflow, es: "ERP", en: "ERP", d: { es: "Toda tu empresa conectada.", en: "Your whole company, connected." } },

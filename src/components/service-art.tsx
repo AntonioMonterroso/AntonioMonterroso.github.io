@@ -2,7 +2,7 @@
  * Dibujitos de cada servicio, hechos con código (no son fotos).
  * Se animan cuando su tarjeta aparece en pantalla ([data-visible] en .service-row).
  */
-export function ServiceArt({ kind }: { kind: "web" | "panel" | "excel" | "erp" }) {
+export function ServiceArt({ kind }: { kind: "web" | "panel" | "excel" | "erp" | "shop" }) {
   return (
     <svg className={`art art-${kind}`} viewBox="0 0 160 100" aria-hidden="true" focusable="false">
       {kind === "web" && (
@@ -45,6 +45,23 @@ export function ServiceArt({ kind }: { kind: "web" | "panel" | "excel" | "erp" }
             <rect key={i} className="art-cell" x={14 + c * 26.4 + 4} y={10 + r * 16 + 5} width="18" height="6" rx="2" style={{ ["--i" as string]: i }} />
           ))}
           <rect className="art-fill art-pop" x={14 + 4 * 26.4 + 3} y={10 + 4 * 16 + 4} width="20" height="8" rx="2" style={{ ["--i" as string]: 10 }} />
+        </>
+      )}
+      {kind === "shop" && (
+        <>
+          {[0, 1, 2].map((k) => (
+            <g key={k}>
+              <rect className="art-frame" x={10 + k * 38} y="14" width="32" height="56" rx="6" />
+              <rect className="art-soft" x={14 + k * 38} y="18" width="24" height="22" rx="4" />
+              <rect className="art-line" x={14 + k * 38} y="46" width="20" height="3" rx="1.5" style={{ ["--i" as string]: k }} />
+              <rect className="art-cell" x={14 + k * 38} y="54" width="12" height="6" rx="2" style={{ ["--i" as string]: 3 + k }} />
+            </g>
+          ))}
+          <path className="art-draw" d="M124 34h6l6 26h16l4-18h-23" pathLength={1} style={{ ["--i" as string]: 5 }} />
+          <circle className="art-fill art-pop" cx="140" cy="68" r="3.5" style={{ ["--i" as string]: 6 }} />
+          <circle className="art-fill art-pop" cx="151" cy="68" r="3.5" style={{ ["--i" as string]: 6 }} />
+          <circle className="art-fill art-pop" cx="152" cy="28" r="7" style={{ ["--i" as string]: 7 }} />
+          <rect className="art-fill art-pop" x="10" y="80" width="58" height="10" rx="5" style={{ ["--i" as string]: 8 }} />
         </>
       )}
       {kind === "erp" && (

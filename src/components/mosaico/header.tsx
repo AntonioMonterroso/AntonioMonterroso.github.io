@@ -11,7 +11,6 @@ import { Logo } from "@/components/site-header";
 
 const links = [
   { href: "#servicios", es: "Servicios", en: "Services" },
-  { href: "#trabajos", es: "Trabajos", en: "Work" },
   { href: "#proceso", es: "Proceso", en: "Process" },
   { href: "#precios", es: "Precios", en: "Pricing" },
   { href: "#estudio", es: "El estudio", en: "Studio" },

@@ -6,7 +6,7 @@ import { services } from "@/components/services";
 import { sistemasIsometrico } from "@/lib/images";
 import { SectionHead } from "@/components/mosaico/section-head";
 
-const span = ["mo-s-7 mo-inverse", "mo-s-5", "mo-s-5 mo-accent", "mo-s-7"];
+const span = ["mo-s-7 mo-inverse", "mo-s-5", "mo-s-4 mo-accent", "mo-s-4", "mo-s-4 mo-svc-last"];
 
 export function MosaicoServices() {
   return (

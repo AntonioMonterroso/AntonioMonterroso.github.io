@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import { BarChart3, Boxes, FileText, LayoutDashboard, Package, ShoppingCart, Sheet, Users, Wallet } from "lucide-react";
+import { BarChart3, Boxes, FileText, LayoutDashboard, Package, Plus, ShoppingBag, ShoppingCart, Sheet, Users, Wallet } from "lucide-react";
 
 /** Escalón de la animación: cada pieza entra un poco después de la anterior. */
 const st = (i: number) => ({ ["--i" as string]: i }) as CSSProperties;
@@ -26,6 +26,33 @@ export const scenes: { url: string; es: string; en: string; draw: () => ReactNod
         <div className="lv-cards">
           {[0, 1, 2].map((k) => (
             <div key={k} className="lv-card lv-in" style={st(5 + k)}><div className="lv-thumb" /><span className="lv-bar" /></div>
+          ))}
+        </div>
+      </div>
+    ),
+  },
+  {
+    url: "tienda.tuempresa.com",
+    es: "Una tienda en línea",
+    en: "An online store",
+    draw: () => (
+      <div className="lv-shop">
+        <div className="lv-shop-head lv-in" style={st(0)}>
+          <i />
+          <span className="lv-bar lv-bar-sm" />
+          <span className="lv-cart"><ShoppingBag size={14} aria-hidden /><em>1</em></span>
+        </div>
+        <div className="lv-shop-banner lv-in" style={st(1)}><span /><span /></div>
+        <div className="lv-shop-grid">
+          {[0, 1, 2, 3].map((k) => (
+            <div key={k} className="lv-prod lv-in" style={st(2 + k)}>
+              <div className="lv-thumb" />
+              <span className="lv-bar" />
+              <div className="lv-prod-foot">
+                <b />
+                <span className="lv-add" data-target={k === 1 ? "" : undefined}><Plus size={11} aria-hidden /></span>
+              </div>
+            </div>
           ))}
         </div>
       </div>

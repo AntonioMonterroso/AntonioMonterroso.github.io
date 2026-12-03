@@ -4,7 +4,6 @@ import { site } from "@/lib/site";
 
 const links: [string, string, string][] = [
   ["#servicios", "Servicios", "Services"],
-  ["#trabajos", "Trabajos", "Work"],
   ["#proceso", "Proceso", "Process"],
   ["#precios", "Precios", "Pricing"],
   ["#incluye", "Qué incluye", "What's included"],

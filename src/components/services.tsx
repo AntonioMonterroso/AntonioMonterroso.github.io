@@ -64,6 +64,21 @@ export const services = [
       { es: "Crece contigo", en: "Grows with you" },
     ],
   },
+  {
+    n: "05",
+    art: "shop" as const,
+    title: { es: "Tiendas en línea (Ecommerce)", en: "Online stores (Ecommerce)" },
+    body: {
+      es: "Tu catálogo en internet, con carrito, pagos con tarjeta y pedidos que te llegan por WhatsApp. La hacemos a la medida o la montamos en Shopify, según lo que más le convenga a tu negocio.",
+      en: "Your catalog online, with a cart, card payments and orders that reach you on WhatsApp. We build it from scratch or set it up on Shopify, whichever suits your business best.",
+    },
+    tags: [
+      { es: "A la medida o Shopify", en: "Custom or Shopify" },
+      { es: "Pagos con tarjeta", en: "Card payments" },
+      { es: "Pedidos por WhatsApp", en: "Orders via WhatsApp" },
+      { es: "Inventario conectado", en: "Connected inventory" },
+    ],
+  },
 ];
 
 export function Services() {

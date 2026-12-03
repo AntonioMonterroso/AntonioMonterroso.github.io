@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { T } from "@/components/t";
-import { ProjectPicker } from "@/components/project-picker";
+import { CtaPicker } from "@/components/mosaico/cta-picker";
 import { PricingLink } from "@/components/pricing-link";
 import { QuoteLink } from "@/components/quote-link";
 import { Vitrina } from "@/components/mosaico/vitrina";
@@ -73,7 +73,7 @@ export function MosaicoHero() {
             <h2 className="mo-h3"><T es="Hagamos realidad tu idea." en="Let's make your idea real." /></h2>
             <p><T es="Elige qué necesitas y te preparamos una propuesta." en="Pick what you need and we'll prepare a proposal." /></p>
           </div>
-          <ProjectPicker />
+          <CtaPicker />
         </div>
       </div>
     </section>
