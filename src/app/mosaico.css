@@ -948,3 +948,42 @@ html.js .mo-art-host[data-visible] .art .art-node { animation: art-pulse 2.8s va
 .mm .lang-btn { color: color-mix(in oklab, var(--deep) 65%, transparent); }
 .mm .lang-btn[aria-pressed="true"] { color: var(--deep); }
 @media (prefers-reduced-motion: reduce) { .mm-link, .mm-btn, .mm-close { transition: none; } }
+
+.vt-mini { display: none; }
+@media (max-width: 559px) {
+  main#main.mo { --mo-gap: 1rem; }
+  main#main.mo > section, main#main.mo > div, .mo-footer { padding-inline: 1rem; }
+  main#main.mo > * + *, main#main.mo > .mo-hero + * { margin-top: 3.25rem; }
+  .mo-tile { --mo-pad: 1.4rem; }
+  .mo-head { margin-bottom: 0.5rem; }
+  .mh { padding-inline: 1rem; }
+
+  .mo-hero-dark .mo-chips, .mo-hero-dark .mo-btn-line { display: none; }
+  .mo-hero-dark .mo-lead { margin-bottom: 0.5rem; }
+  .mo-hero-dark .mo-actions .mo-btn-solid { width: 100%; justify-content: space-between; }
+
+  .mo-t-vitrina { padding: 1rem; }
+  .vt { gap: 0.85rem; }
+  .vt-tabs { display: none; }
+  .vt-mini { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .vt-mini-btn { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--snow); transition: transform 120ms var(--ease-out); }
+  .vt-mini-btn:active { transform: scale(0.97); }
+  .vt-mini-mid { display: grid; justify-items: center; gap: 0.45rem; text-align: center; }
+  .vt-mini-mid b { font-family: var(--font-display), sans-serif; font-weight: 600; font-size: 1.05rem; }
+  .vt-mini-dots { display: flex; gap: 0.3rem; }
+  .vt-mini-dots i { width: 0.4rem; height: 0.4rem; border-radius: 999px; background: var(--line-strong); transition: width 250ms var(--ease-out), background-color 200ms ease; }
+  .vt-mini-dots i[data-on] { width: 1.1rem; background: var(--brass); }
+
+  .mo-t-cta { gap: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .vt-mini-dots i, .vt-mini-btn { transition: none; } }
+@media (max-width: 559px) {
+  .mo-head-aside .mo-lead, .mo-t-cta p, .mo-proc-photo figcaption { display: none; }
+  .mo-head-aside:not(:has(> :not(.mo-lead))) { display: none; }
+}
+@media (max-width: 559px) {
+  .mo-inc.mo-s-3 { grid-column: span 3; padding: 1.1rem; gap: 0.3rem; }
+  .mo-inc p { display: none; }
+  .mo-inc .mo-h4 { font-size: 0.98rem; line-height: 1.25; }
+  .mo-inc-ico { width: 2.3rem; height: 2.3rem; margin-bottom: 0.4rem; }
+}

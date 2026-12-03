@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Boxes, FileText, LayoutDashboard, MonitorSmartphone, Sheet, ShoppingBag, Workflow } from "lucide-react";
+import { Boxes, ChevronLeft, ChevronRight, FileText, LayoutDashboard, MonitorSmartphone, Sheet, ShoppingBag, Workflow } from "lucide-react";
 import { usePrefs } from "@/components/prefs";
 import { PreviewWindow } from "@/components/mosaico/live-preview";
 
@@ -78,6 +78,20 @@ export function Vitrina() {
             </button>
           );
         })}
+      </div>
+      <div className="vt-mini">
+        <button type="button" className="vt-mini-btn" aria-label={lang === "en" ? "Previous" : "Anterior"} onClick={() => pick((i + tabs.length - 1) % tabs.length)}>
+          <ChevronLeft className="size-5" aria-hidden="true" />
+        </button>
+        <div className="vt-mini-mid" aria-live="polite">
+          <b>{lang === "en" ? tabs[i].en : tabs[i].es}</b>
+          <span className="vt-mini-dots" aria-hidden="true">
+            {tabs.map((t, k) => <i key={t.es} data-on={k === i || undefined} />)}
+          </span>
+        </div>
+        <button type="button" className="vt-mini-btn" aria-label={lang === "en" ? "Next" : "Siguiente"} onClick={() => pick((i + 1) % tabs.length)}>
+          <ChevronRight className="size-5" aria-hidden="true" />
+        </button>
       </div>
       <div id="vt-panel" role="tabpanel" aria-labelledby={`vt-tab-${i}`} className="vt-panel">
         <PreviewWindow i={i} label={lang === "en" ? "Live" : "En vivo"} />
