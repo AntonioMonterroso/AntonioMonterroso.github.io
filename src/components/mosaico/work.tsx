@@ -5,6 +5,7 @@ import { usePrefs, useT } from "@/components/prefs";
 import { Split } from "@/components/split";
 import { Segmented } from "@/components/segmented";
 import { projects } from "@/lib/site";
+import { SectionHead } from "@/components/mosaico/section-head";
 
 type Cat = "todos" | "web" | "panel" | "erp" | "esp";
 
@@ -46,26 +47,25 @@ export function MosaicoWork() {
   return (
     <section id="trabajos" className="mo-sec" aria-labelledby="trabajos-title">
       <div className="mo-grid">
-        <header className="mo-head mo-s-12 mo-head-row">
-          <div>
-            <p className="mo-kicker" data-reveal>{t("Trabajos", "Work")}</p>
-            <h2 id="trabajos-title" className="mo-h2" data-reveal="lines">
-              <Split text={t("Parte del trabajo que ya entregamos.", "Some of the work we have already delivered.")} mark={t("entregamos", "delivered")} />
-            </h2>
-            <p className="mo-note" data-reveal style={{ ["--d" as string]: "120ms" }}>{t("Con permiso de nuestros clientes", "Shared with our clients' permission")}</p>
-          </div>
-          <div data-reveal>
-            <Segmented
-              label={t("Filtrar por tipo", "Filter by type")}
-              options={filters.map((f) => ({ id: f.id, label: lang === "en" ? f.en : f.es }))}
-              value={cat}
-              onChange={setCat}
-              className="mo-filters"
-              itemClassName="mo-filter"
-              activeClassName="mo-filter-on"
-            />
-          </div>
-        </header>
+        <SectionHead
+          id="trabajos-title"
+          kicker={t("Trabajos", "Work")}
+          title={<Split text={t("Parte del trabajo que ya entregamos.", "Some of the work we have already delivered.")} mark={t("entregamos", "delivered")} />}
+          aside={
+            <>
+              <p className="mo-note">{t("Con permiso de nuestros clientes", "Shared with our clients' permission")}</p>
+              <Segmented
+                label={t("Filtrar por tipo", "Filter by type")}
+                options={filters.map((f) => ({ id: f.id, label: lang === "en" ? f.en : f.es }))}
+                value={cat}
+                onChange={setCat}
+                className="mo-filters"
+                itemClassName="mo-filter"
+                activeClassName="mo-filter-on"
+              />
+            </>
+          }
+        />
 
         {projects.map((p, i, all) => {
           const sp = spans(all.length)[i];

@@ -1,14 +1,12 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { BarChart3, Boxes, FileText, LayoutDashboard, Package, ShoppingCart, Sheet, Users, Wallet } from "lucide-react";
-import { NEED_EVENT } from "@/components/code-window";
-import { usePrefs } from "@/components/prefs";
 
 /** Escalón de la animación: cada pieza entra un poco después de la anterior. */
 const st = (i: number) => ({ ["--i" as string]: i }) as CSSProperties;
 
-const scenes: { url: string; es: string; en: string; draw: () => ReactNode }[] = [
+export const scenes: { url: string; es: string; en: string; draw: () => ReactNode }[] = [
   {
     url: "tuempresa.com",
     es: "Una página web que vende",
@@ -132,37 +130,19 @@ const scenes: { url: string; es: string; en: string; draw: () => ReactNode }[] =
   },
 ];
 
-const labelsEn = ["Website", "Panel", "Excel", "ERP", "Inventory", "Reports"];
-const labelsEs = ["Web", "Panel", "Excel", "ERP", "Inventario", "Reportes"];
-
-/** Vista previa que se dibuja según lo que escribe la ventana de código. */
-export function LivePreview() {
-  const { lang } = usePrefs();
-  const [i, setI] = useState(0);
-
-  useEffect(() => {
-    const on = (e: Event) => setI((e as CustomEvent<number>).detail % scenes.length);
-    window.addEventListener(NEED_EVENT, on);
-    return () => window.removeEventListener(NEED_EVENT, on);
-  }, []);
-
+/** Ventana de navegador que dibuja la escena `i`. */
+export function PreviewWindow({ i, label }: { i: number; label: string }) {
   const sc = scenes[i];
   return (
-    <figure className="lv" aria-label={lang === "en" ? "Live preview of the system being written" : "Vista previa del sistema que se está escribiendo"}>
+    <figure className="lv" aria-label={label}>
       <div className="lv-chrome">
         <span className="lv-dots" aria-hidden="true"><i /><i /><i /></span>
         <span className="lv-url">{sc.url}</span>
-        <span className="lv-live"><i aria-hidden="true" />{lang === "en" ? "Live" : "En vivo"}</span>
+        <span className="lv-live"><i aria-hidden="true" />{label}</span>
       </div>
       <div className="lv-stage" key={i}>
         {sc.draw()}
       </div>
-      <figcaption className="lv-cap">
-        <span key={`c${i}`} className="lv-cap-txt">{lang === "en" ? sc.en : sc.es}</span>
-        <span className="lv-steps" aria-hidden="true">
-          {scenes.map((_, k) => <i key={k} className={k === i ? "on" : undefined} title={lang === "en" ? labelsEn[k] : labelsEs[k]} />)}
-        </span>
-      </figcaption>
     </figure>
   );
 }

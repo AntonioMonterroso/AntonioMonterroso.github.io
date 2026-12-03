@@ -4,6 +4,7 @@ import { Split } from "@/components/split";
 import { ServiceArt } from "@/components/service-art";
 import { services } from "@/components/services";
 import { sistemasIsometrico } from "@/lib/images";
+import { SectionHead } from "@/components/mosaico/section-head";
 
 const span = ["mo-s-7 mo-inverse", "mo-s-5", "mo-s-5 mo-accent", "mo-s-7"];
 
@@ -11,21 +12,19 @@ export function MosaicoServices() {
   return (
     <section id="servicios" className="mo-sec" aria-labelledby="servicios-title">
       <div className="mo-grid">
-        <header className="mo-head mo-s-12">
-          <p className="mo-kicker" data-reveal><T es="Qué hacemos" en="What we do" /></p>
-          <h2 id="servicios-title" className="mo-h2" data-reveal="lines">
-            <T
-              es={<Split text="Una página web tiene que verse bien. Y también trabajar." mark="bien" />}
-              en={<Split text="A website has to look good. And it has to work, too." mark="good" />}
-            />
-          </h2>
-          <p className="mo-lead" data-reveal style={{ ["--d" as string]: "120ms" }}>
-            <T
-              es="El diseño es lo primero que ve tu cliente, y sí importa: de eso depende que confíe en ti. Detrás, la misma página puede cobrar, agendar, llevar tu inventario y ahorrarte horas de Excel."
-              en="Design is the first thing your customer sees, and it matters: it decides whether they trust you. Behind it, the same site can take payments, book appointments, track inventory and save you hours of Excel."
-            />
-          </p>
-        </header>
+        <SectionHead
+          id="servicios-title"
+          kicker={<T es="Qué hacemos" en="What we do" />}
+          title={<T es={<Split text="Una página web tiene que verse bien. Y también trabajar." mark="bien" />} en={<Split text="A website has to look good. And it has to work, too." mark="good" />} />}
+          aside={
+            <p className="mo-lead">
+              <T
+                es="El diseño es lo primero que ve tu cliente, y sí importa: de eso depende que confíe en ti. Detrás, la misma página puede cobrar, agendar, llevar tu inventario y ahorrarte horas de Excel."
+                en="Design is the first thing your customer sees, and it matters: it decides whether they trust you. Behind it, the same site can take payments, book appointments, track inventory and save you hours of Excel."
+              />
+            </p>
+          }
+        />
 
         {services.map((s, i) => (
           <article key={s.n} className={`mo-tile mo-svc ${span[i]} mo-art-host`} data-reveal data-spot data-tilt style={{ ["--d" as string]: `${(i % 2) * 90}ms` }}>

@@ -7,7 +7,7 @@ import { MosaicoHero } from "@/components/mosaico/hero";
 import { MosaicoServices } from "@/components/mosaico/services";
 import { MosaicoWork } from "@/components/mosaico/work";
 import { MosaicoFooter } from "@/components/mosaico/footer";
-import { MosaicoColors, MosaicoContact, MosaicoPricing, MosaicoProcess, MosaicoValues } from "@/components/mosaico/rest";
+import { MosaicoContact, MosaicoPricing, MosaicoProcess, MosaicoValues } from "@/components/mosaico/rest";
 
 /** La página completa en bloques (Mosaico). */
 export function Landing() {
@@ -23,10 +23,9 @@ export function Landing() {
       <main id="main" className="mo">
         <MosaicoHero />
         <MosaicoServices />
-        <MosaicoColors />
+        <MosaicoWork />
         <MosaicoProcess />
         <MosaicoPricing />
-        <MosaicoWork />
         <MosaicoValues />
         <MosaicoContact />
       </main>
