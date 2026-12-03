@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ebe7de",
+  themeColor: "#ece6da",
 };
 
 // Aplica idioma y paleta guardados antes de pintar, para evitar un parpadeo.

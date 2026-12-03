@@ -7,6 +7,7 @@ import { LangToggle, PaletteSwitcher } from "@/components/palette-switcher";
 import { useT } from "@/components/prefs";
 import { T } from "@/components/t";
 import { PricingLink } from "@/components/pricing-link";
+import { basePath } from "@/lib/site";
 
 const links = [
   { href: "#servicios", es: "Servicios", en: "Services" },
@@ -19,13 +20,9 @@ const links = [
 export function Logo() {
   return (
     <a href="#inicio" className="flex shrink-0 items-center gap-3" aria-label="Monterroso Dev Studio">
-      <svg viewBox="0 0 64 64" className="size-9 shrink-0" aria-hidden="true">
-        <rect width="64" height="64" rx="16" fill="var(--navy-2)" />
-        <g fill="none" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M22 21 11 32l11 11M42 21l11 11-11 11" stroke="var(--snow)" />
-          <path d="M36 17 28 47" stroke="var(--brass)" />
-        </g>
-      </svg>
+      <span className="logo-m" aria-hidden="true">
+        <img src={`${basePath}/images/logo-m.png`} width={480} height={387} alt="" />
+      </span>
       <span className="font-heading flex flex-col leading-[1.1] font-medium tracking-tight whitespace-nowrap">
         <span className="text-[length:var(--step-0)]">Monterroso</span>
         <span className="text-[length:var(--step-0)] text-[var(--mist)]">Dev Studio</span>

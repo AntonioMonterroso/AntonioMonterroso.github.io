@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { BarChart3, Boxes, FileText, LayoutDashboard, Package, ShoppingCart, Sheet, Users, Wallet } from "lucide-react";
 
 /** Escalón de la animación: cada pieza entra un poco después de la anterior. */
@@ -19,7 +19,7 @@ export const scenes: { url: string; es: string; en: string; draw: () => ReactNod
             <span className="lv-bar lv-bar-xl lv-in" style={st(1)} />
             <span className="lv-bar lv-bar-lg lv-in" style={st(2)} />
             <span className="lv-bar lv-bar-sm lv-in" style={st(3)} />
-            <span className="lv-pill lv-in" style={st(4)}><ShoppingCart size={12} aria-hidden /> Comprar</span>
+            <span className="lv-pill lv-in" style={st(4)} data-target><ShoppingCart size={12} aria-hidden /> Comprar</span>
           </div>
           <div className="lv-img lv-in" style={st(3)} />
         </div>
@@ -39,7 +39,7 @@ export const scenes: { url: string; es: string; en: string; draw: () => ReactNod
       <div className="lv-panel">
         <aside className="lv-side lv-in" style={st(0)}>
           {[LayoutDashboard, Users, Wallet, Package, BarChart3].map((I, k) => (
-            <span key={k} className={k === 0 ? "on" : undefined}><I size={13} aria-hidden /></span>
+            <span key={k} className={k === 0 ? "on" : undefined} data-target={k === 3 ? "" : undefined}><I size={13} aria-hidden /></span>
           ))}
         </aside>
         <div className="lv-main">
@@ -63,7 +63,7 @@ export const scenes: { url: string; es: string; en: string; draw: () => ReactNod
     en: "Excel that runs itself",
     draw: () => (
       <div className="lv-xls">
-        <div className="lv-xls-bar lv-in" style={st(0)}><Sheet size={13} aria-hidden /> <span className="lv-macro">▶ Generar reporte</span></div>
+        <div className="lv-xls-bar lv-in" style={st(0)}><Sheet size={13} aria-hidden /> <span className="lv-macro" data-target>▶ Generar reporte</span></div>
         <div className="lv-grid">
           {Array.from({ length: 30 }, (_, k) => (
             <i key={k} className={`lv-cell ${k % 6 === 0 ? "lv-cell-h" : ""} ${k >= 24 ? "lv-cell-t" : ""}`} style={st(1 + Math.floor(k / 2))} />
@@ -83,7 +83,7 @@ export const scenes: { url: string; es: string; en: string; draw: () => ReactNod
             <path key={k} className="lv-line" d={`M150 85 L${x} ${y}`} pathLength={1} style={st(1 + k)} />
           ))}
         </svg>
-        <span className="lv-hub lv-in" style={st(0)}>ERP</span>
+        <span className="lv-hub lv-in" style={st(0)} data-target>ERP</span>
         {[
           ["Inventario", "a"], ["Ventas", "b"], ["Compras", "c"], ["Contabilidad", "d"], ["Planillas", "e"],
         ].map(([n, pos], k) => (
@@ -98,7 +98,7 @@ export const scenes: { url: string; es: string; en: string; draw: () => ReactNod
     en: "Inventory control",
     draw: () => (
       <div className="lv-inv">
-        <div className="lv-inv-head lv-in" style={st(0)}><Boxes size={14} aria-hidden /><span className="lv-bar lv-bar-sm" /><b>+ Nuevo</b></div>
+        <div className="lv-inv-head lv-in" style={st(0)}><Boxes size={14} aria-hidden /><span className="lv-bar lv-bar-sm" /><b data-target>+ Nuevo</b></div>
         {["En inventario", "Reservado", "Vendido", "En inventario"].map((s, k) => (
           <div key={k} className="lv-row lv-in" style={st(1 + k)}>
             <i className="lv-dot" />
@@ -124,15 +124,36 @@ export const scenes: { url: string; es: string; en: string; draw: () => ReactNod
           <span className="lv-bar lv-bar-lg lv-in" style={st(5)} />
           <span className="lv-bar lv-bar-sm lv-in" style={st(6)} />
         </div>
-        <span className="lv-pill lv-in" style={st(7)}><FileText size={12} aria-hidden /> Descargar PDF</span>
+        <span className="lv-pill lv-in" style={st(7)} data-target><FileText size={12} aria-hidden /> Descargar PDF</span>
       </div>
     ),
   },
 ];
 
-/** Ventana de navegador que dibuja la escena `i`. */
+/** Ventana de navegador que dibuja la escena `i`; un cursor va y «hace clic» en el botón de la escena. */
 export function PreviewWindow({ i, label }: { i: number; label: string }) {
   const sc = scenes[i];
+  const stage = useRef<HTMLDivElement>(null);
+  const cursor = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const st = stage.current;
+    const cu = cursor.current;
+    if (!st || !cu) return;
+    const place = () => {
+      const t = st.querySelector<HTMLElement>("[data-target]");
+      if (!t) return;
+      const a = st.getBoundingClientRect();
+      const b = t.getBoundingClientRect();
+      cu.style.setProperty("--cx", `${b.left - a.left + b.width * 0.55}px`);
+      cu.style.setProperty("--cy", `${b.top - a.top + b.height * 0.6}px`);
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(st);
+    return () => ro.disconnect();
+  }, [i]);
+
   return (
     <figure className="lv" aria-label={label}>
       <div className="lv-chrome">
@@ -140,8 +161,12 @@ export function PreviewWindow({ i, label }: { i: number; label: string }) {
         <span className="lv-url">{sc.url}</span>
         <span className="lv-live"><i aria-hidden="true" />{label}</span>
       </div>
-      <div className="lv-stage" key={i}>
+      <div className="lv-stage" key={i} ref={stage}>
         {sc.draw()}
+        <span className="lv-cursor" ref={cursor} aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L9.6 19z" /></svg>
+          <i />
+        </span>
       </div>
     </figure>
   );

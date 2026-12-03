@@ -76,30 +76,33 @@
        --ink es el fondo de la página y --snow el texto principal. ─── */
 :root,
 [data-palette="crema"] {
-  --ink: #ebe7de;
-  --deep: #fbfaf7;
-  --navy: #e3ded2;
-  --navy-2: #d8d1c2;
-  --steel: #6f7a76;
-  --mist: #5f6b68;
-  --snow: #182321;
-  --brass: #1f5c58;
-  --brass-ink: #fbfaf7;
+  --ink: #ece6da;
+  --deep: #fbf8f2;
+  --navy: #e4dccd;
+  --navy-2: #d8cdb9;
+  --steel: #5a6478;
+  --mist: #56617a;
+  --snow: #0f1e36;
+  --brass: #1f3f72;
+  --brass-ink: #fbf8f2;
+  --accent2: #d98e3b;
+  --accent2-ink: #2a1606;
   --paper: #fdf1cf;
   --paper-2: #f6e5b0;
-  --paper-ink: #1f2933;
-  --paper-muted: #5b6670;
-  --pastel-a: #f8e9b8;
-  --pastel-b: #d6e8d5;
-  --pastel-c: #f9dad0;
-  --pastel-d: #e4def6;
-  --tile-ink: #1f2933;
-  --tile-ok: #2e6b57;
+  --paper-ink: #0f1e36;
+  --paper-muted: #56617a;
+  --pastel-a: #f6e3c2;
+  --pastel-b: #d9e2ef;
+  --pastel-c: #f3d9c6;
+  --pastel-d: #e2e0ef;
+  --tile-ink: #0f1e36;
+  --tile-ok: #1f3f72;
   --cta: var(--brass);
   --cta-ink: var(--brass-ink);
-  --glow-a: #f8e9b8; --glow-b: #d6e8d5; --glow-c: #e4def6; --glow-o: 0.55;
+  --glow-a: #f6e3c2; --glow-b: #d9e2ef; --glow-c: #f3d9c6; --glow-o: 0.45;
 }
 [data-palette="salvia"] {
+  --accent2: #d08a4e; --accent2-ink: #2a1606;
   --ink: #f6faf4;
   --deep: #ffffff;
   --navy: #e4efe0;
@@ -124,6 +127,7 @@
   --glow-a: #f8e9b8; --glow-b: #d6e8d5; --glow-c: #e4def6; --glow-o: 0.55;
 }
 [data-palette="rosa"] {
+  --accent2: #d9a55b; --accent2-ink: #2a1a06;
   --ink: #fdf6f3;
   --deep: #ffffff;
   --navy: #f9e6de;
@@ -148,6 +152,7 @@
   --glow-a: #f8e9b8; --glow-b: #d6e8d5; --glow-c: #e4def6; --glow-o: 0.55;
 }
 [data-palette="lila"] {
+  --accent2: #e0a03c; --accent2-ink: #2a1a06;
   --ink: #f8f6fd;
   --deep: #ffffff;
   --navy: #ebe6f8;
@@ -174,18 +179,21 @@
 
 /* Paletas oscuras (las de la primera versión): marino, bosque y vino, con latón como acento y los mosaicos pastel de siempre. */
 [data-palette="marino"] {
+  --accent2: #e9a25a; --accent2-ink: #241405;
   --ink: #07111f; --deep: #0b1a2e; --navy: #102440; --navy-2: #1a3558; --steel: #5b82ad; --mist: #a7b8cc; --snow: #f2f4f7;
   --brass: #c8a96a; --brass-ink: #241a09; --cta: #c8a96a; --cta-ink: #241a09;
   --paper: #f4f2ec; --paper-2: #e8e5dc; --paper-ink: #0e1d33; --paper-muted: #4a5a70;
   --pastel-a: #f8e9b8; --pastel-b: #d6e8d5; --pastel-c: #f9dad0; --pastel-d: #e4def6; --tile-ink: #1f2933; --tile-ok: #2e6b57; --glow-o: 0;
 }
 [data-palette="bosque"] {
+  --accent2: #d07a3f; --accent2-ink: #241405;
   --ink: #08120d; --deep: #0d1c15; --navy: #13291f; --navy-2: #1e3c2e; --steel: #5e9275; --mist: #a9bfb1; --snow: #f1f5f2;
   --brass: #c9a56b; --brass-ink: #241a09; --cta: #c9a56b; --cta-ink: #241a09;
   --paper: #f3f2ea; --paper-2: #e6e5da; --paper-ink: #10231a; --paper-muted: #4b5e52;
   --pastel-a: #f8e9b8; --pastel-b: #d6e8d5; --pastel-c: #f9dad0; --pastel-d: #e4def6; --tile-ink: #1f2933; --tile-ok: #2e6b57; --glow-o: 0;
 }
 [data-palette="vino"] {
+  --accent2: #c9a15a; --accent2-ink: #241a09;
   --ink: #14080c; --deep: #1e0d13; --navy: #2c131c; --navy-2: #43202c; --steel: #a0616f; --mist: #d0b8be; --snow: #f7f1f2;
   --brass: #d2a77a; --brass-ink: #2a1709; --cta: #d2a77a; --cta-ink: #2a1709;
   --paper: #f6f1ee; --paper-2: #ebe2dd; --paper-ink: #2a1119; --paper-muted: #6a4f57;

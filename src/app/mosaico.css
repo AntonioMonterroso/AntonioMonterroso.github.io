@@ -37,6 +37,7 @@ main#main.mo > .mo-hero + * { margin-top: clamp(1.75rem, 1rem + 2.2vw, 3.25rem);
 .mo-s-5 { grid-column: span 5; }
 .mo-s-6 { grid-column: span 6; }
 .mo-s-7 { grid-column: span 7; }
+.mo-s-8 { grid-column: span 8; }
 .mo-s-12 { grid-column: 1 / -1; }
 
 /* ─── Bloque ─── */
@@ -62,10 +63,7 @@ main#main.mo > .mo-hero + * { margin-top: clamp(1.75rem, 1rem + 2.2vw, 3.25rem);
   opacity: 0;
   transition: opacity 300ms ease;
 }
-@media (hover: hover) and (pointer: fine) {
-  .mo-tile[data-spot]:hover::before { opacity: 1; }
-  .mo-tile[data-spot]:hover { border-color: color-mix(in oklab, var(--brass) 35%, var(--line)); }
-}
+
 a.mo-tile:active { transform: scale(0.985); }
 .mo-accent { background: var(--brass); border-color: var(--brass); color: var(--brass-ink); }
 .mo-inverse { background: var(--snow); border-color: var(--snow); color: var(--deep); }
@@ -361,7 +359,7 @@ html.js .mo-proj[data-reveal][data-visible] { transition: opacity 200ms ease, tr
   .mo-t-cta .picker { flex-wrap: wrap; }
   .vt-panel .lv-stage { min-height: 18rem; }
   .mo-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .mo-s-12, .mo-s-7, .mo-s-6, .mo-s-5 { grid-column: 1 / -1; }
+  .mo-s-12, .mo-s-8, .mo-s-7, .mo-s-6, .mo-s-5 { grid-column: 1 / -1; }
   .mo-s-4, .mo-s-3 { grid-column: span 3; }
   .mo-t-title { grid-column: 1 / -1; grid-row: auto; min-height: 0; padding-top: clamp(2.5rem, 6vw, 4rem); }
   .mo-t-photo, .mo-t-code { grid-column: span 3; }
@@ -673,6 +671,140 @@ html.js .mo-proj[data-reveal][data-visible] { transition: opacity 200ms ease, tr
 /* Contacto: la foto de Atitlán llena hasta donde termina el formulario */
 @media (min-width: 1101px) {
   .mo-ct-side { display: flex; flex-direction: column; gap: var(--mo-gap, 0.875rem); align-self: stretch; }
-  .mo-ct-place { flex: 1; }
+  .mo-ct-side .mo-ct-row { flex: 1; align-content: center; }
   .mo-ct-form { align-self: stretch; }
 }
+
+/* Sin brillo ni inclinación al pasar el mouse (pedido de Antonio) */
+.mo-tile[data-spot]::before { display: none; }
+
+/* Logo: la M de Monterroso, siempre original sobre una placa marfil */
+.logo-m { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; flex: none; border-radius: 0.8rem; background: #fbf8f2; border: 1px solid var(--line); }
+.logo-m img { width: 78%; height: auto; }
+
+/* ════════ Marino y arena: más color ════════ */
+body:has(main.mo) {
+  background:
+    radial-gradient(60rem 40rem at 0% 0%, color-mix(in oklab, var(--accent2, var(--brass)) 10%, transparent), transparent 70%),
+    radial-gradient(50rem 40rem at 100% 30%, color-mix(in oklab, var(--brass) 9%, transparent), transparent 70%),
+    var(--ink);
+}
+.mo-inverse {
+  background:
+    radial-gradient(130% 90% at 100% 0%, color-mix(in oklab, var(--brass) 55%, transparent), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, color-mix(in oklab, var(--accent2, var(--brass)) 14%, transparent), transparent 60%),
+    var(--snow);
+}
+.mo-accent {
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--accent2, var(--brass)) 22%, transparent), transparent 55%),
+    linear-gradient(150deg, var(--brass), color-mix(in oklab, var(--brass) 72%, var(--snow)));
+}
+.mo-kicker { color: var(--brass); }
+.mo-kicker::before { content: ""; width: 1.4rem; height: 2px; border-radius: 2px; background: var(--accent2, var(--brass)); }
+.mo-t-title .mo-kicker::before, .mo-accent .mo-kicker::before, .mo-inverse .mo-kicker::before { display: none; }
+.mo-num, .mo-step-n { color: var(--accent2, var(--brass)); }
+.mo-step-n { background: color-mix(in oklab, var(--accent2, var(--brass)) 14%, var(--deep)); }
+.mo-inverse .mo-big-n { color: color-mix(in oklab, var(--accent2, var(--brass)) 30%, transparent); }
+.mo-accent .mo-big-n { color: rgb(255 255 255 / 0.14); }
+.mo-tags li { background: color-mix(in oklab, var(--brass) 9%, var(--deep)); }
+.mo-chip { background: color-mix(in oklab, var(--brass) 10%, var(--deep)); color: var(--brass); }
+.mo-proj-big .mo-chip { background: color-mix(in oklab, var(--accent2, var(--brass)) 30%, transparent); color: inherit; }
+.mo-future li.mo-accent { background: var(--accent2, var(--brass)); border-color: var(--accent2, var(--brass)); color: var(--accent2-ink, var(--brass-ink)); }
+.mo-btn-round { background: var(--accent2, var(--brass)); color: var(--accent2-ink, var(--brass-ink)); }
+.vt-progress i { background: var(--accent2, var(--brass)); }
+.lv-live { color: var(--accent2, var(--brass)); }
+.mo-proj-big { background: radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--brass) 55%, transparent), transparent 60%), var(--snow); }
+
+/* ════════ Portada con impacto ════════ */
+.mo-hero-dark {
+  background:
+    radial-gradient(70% 90% at 92% 8%, color-mix(in oklab, var(--brass) 70%, transparent), transparent 62%),
+    radial-gradient(55% 70% at 8% 100%, color-mix(in oklab, var(--accent2, var(--brass)) 22%, transparent), transparent 60%),
+    var(--snow);
+  color: var(--deep);
+  border-color: var(--snow);
+  padding-top: clamp(2rem, 4vw, 3.25rem);
+  padding-bottom: clamp(1.6rem, 3vw, 2.4rem);
+}
+.mo-hero-dark .mo-kicker { color: var(--accent2, var(--brass)); }
+.mo-hero-dark .mo-h1 em { color: var(--accent2, var(--brass)); }
+.mo-hero-dark .mo-lead { color: color-mix(in oklab, var(--deep) 78%, var(--snow)); }
+.mo-hero-dark .mo-glyph { color: color-mix(in oklab, var(--deep) 6%, transparent); }
+.mo-hero-dark.mo-t-title::after { background-image: radial-gradient(color-mix(in oklab, var(--deep) 16%, transparent) 1px, transparent 1.2px); }
+.mo-hero-dark .mo-btn-solid { background: var(--deep); color: var(--snow); }
+.mo-hero-dark .mo-btn-line { border-color: color-mix(in oklab, var(--deep) 35%, transparent); color: var(--deep); }
+@media (hover: hover) and (pointer: fine) { .mo-hero-dark .mo-btn-line:hover { border-color: var(--deep); } }
+.mo-mark { position: relative; display: inline-block; }
+.mo-scribble { position: absolute; left: 0; right: 0.3em; bottom: 0.02em; width: calc(100% - 0.3em); height: 0.18em; overflow: visible; pointer-events: none; }
+.mo-scribble path { fill: none; stroke: var(--accent2, var(--brass)); stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: mo-draw 900ms var(--ease-out) 700ms forwards; }
+@keyframes mo-draw { to { stroke-dashoffset: 0; } }
+.mo-hero-copy { display: grid; gap: 1rem; }
+.mo-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; padding: 0; margin: 0; }
+.mo-chips li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.85rem; border-radius: 999px; font-size: 0.85rem; border: 1px solid color-mix(in oklab, var(--deep) 22%, transparent); color: color-mix(in oklab, var(--deep) 88%, var(--snow)); }
+.mo-chips li::before { content: ""; width: 0.4rem; height: 0.4rem; transform: rotate(45deg); background: var(--accent2, var(--brass)); }
+
+/* ════════ Vida: cursor de la vitrina, dibujos que respiran, íconos ════════ */
+.lv-stage { position: relative; }
+.lv-cursor { position: absolute; left: 0; top: 0; z-index: 3; width: 1.35rem; height: 1.35rem; pointer-events: none; transform: translate(calc(var(--cx, 80%) * 1), var(--cy, 80%)); animation: lv-cursor 1900ms var(--ease-in-out) both; }
+@keyframes lv-cursor {
+  0% { opacity: 0; transform: translate(calc(var(--cx, 200px) + 90px), calc(var(--cy, 100px) + 70px)); }
+  20% { opacity: 1; }
+  60% { transform: translate(var(--cx, 200px), var(--cy, 100px)); }
+  68% { transform: translate(var(--cx, 200px), var(--cy, 100px)) scale(0.85); }
+  76%, 100% { opacity: 1; transform: translate(var(--cx, 200px), var(--cy, 100px)); }
+}
+.lv-cursor svg { width: 100%; height: 100%; fill: var(--snow); stroke: var(--deep); stroke-width: 1.5; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.25)); }
+.lv-cursor i { position: absolute; left: -0.55rem; top: -0.55rem; width: 1.1rem; height: 1.1rem; border-radius: 999px; border: 2px solid var(--accent2, var(--brass)); opacity: 0; transform: scale(0.95); animation: lv-ripple 700ms var(--ease-out) 1300ms both; }
+@keyframes lv-ripple { 0% { opacity: 0.9; transform: scale(0.95); } 100% { opacity: 0; transform: scale(2.4); } }
+
+html.js .mo-art-host[data-visible] .art .art-bar { animation: art-breathe 2.2s var(--ease-in-out) 1.6s infinite alternate; animation-delay: calc(1.6s + var(--i, 0) * 120ms); }
+html.js .mo-art-host[data-visible] .art .art-pop { animation: art-pulse 2.4s var(--ease-in-out) 1.8s infinite; }
+html.js .mo-art-host[data-visible] .art .art-node { animation: art-pulse 2.8s var(--ease-in-out) infinite; animation-delay: calc(1.8s + var(--i, 0) * 200ms); }
+@keyframes art-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+.vt-ico, .mo-inc-ico, .mo-ct-ico { transition: transform 200ms var(--ease-out), background-color 200ms ease, color 200ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .vt-tab:hover .vt-ico { transform: translateY(-2px) rotate(-6deg); }
+  .mo-inc:hover .mo-inc-ico { transform: translateY(-2px) rotate(-6deg); }
+  a.mo-ct-row:hover .mo-ct-ico { transform: translateY(-2px) rotate(-6deg); }
+}
+
+/* ════════ Qué incluye ════════ */
+.mo-inc { display: flex; flex-direction: column; gap: 0.45rem; }
+.mo-inc-ico { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 0.85rem; margin-bottom: 0.35rem; background: color-mix(in oklab, var(--accent2, var(--brass)) 16%, var(--deep)); color: var(--brass); }
+.mo-inverse .mo-inc-ico, .mo-accent .mo-inc-ico { background: rgb(255 255 255 / 0.12); color: var(--accent2, inherit); }
+.mo-inc p { margin: 0; color: var(--mist); line-height: 1.5; font-size: 0.95rem; }
+.mo-inverse.mo-inc p, .mo-accent.mo-inc p { color: inherit; opacity: 0.82; }
+
+/* ════════ Preguntas ════════ */
+.mo-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mo-gap, 0.875rem); align-items: start; }
+.mo-faq-item { padding: 0; }
+.mo-faq-q { margin: 0; }
+.mo-faq-q button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem var(--mo-pad); text-align: left; font-family: var(--font-display), sans-serif; font-weight: 600; font-size: 1.02rem; letter-spacing: -0.01em; min-height: 3.5rem; }
+.mo-faq-icon { flex: none; color: var(--accent2, var(--brass)); transition: transform 250ms var(--ease-out); }
+.mo-faq-item[data-open] .mo-faq-icon { transform: rotate(45deg); }
+.mo-faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 280ms var(--ease-out); }
+.mo-faq-item[data-open] .mo-faq-a { grid-template-rows: 1fr; }
+.mo-faq-a > div { overflow: hidden; }
+.mo-faq-a p { margin: 0; padding: 0 var(--mo-pad) 1.2rem; color: var(--mist); line-height: 1.6; }
+.mo-faq-item[data-open] { border-color: color-mix(in oklab, var(--brass) 35%, var(--line)); }
+
+@media (max-width: 1100px) {
+  .mo-ct-side { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mo-inc.mo-s-3 { grid-column: span 3; }
+}
+@media (max-width: 767px) {
+  .mo-ct-side { grid-template-columns: minmax(0, 1fr); }
+  .mo-faq { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 559px) {
+  .mo-inc.mo-s-3 { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lv-cursor, .lv-cursor i { animation: none; opacity: 0; }
+  .mo-scribble path { animation: none; stroke-dashoffset: 0; }
+  html.js .mo-art-host[data-visible] .art :is(.art-bar, .art-pop, .art-node) { animation: none; }
+  .mo-faq-a { transition: none; }
+}
+.vt-panel .lv-web .lv-img { max-height: 12rem; align-self: center; height: 100%; }

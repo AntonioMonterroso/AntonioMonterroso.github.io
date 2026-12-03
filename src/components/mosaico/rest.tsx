@@ -7,7 +7,7 @@ import { ContactForm } from "@/components/contact-form";
 import { steps } from "@/components/process";
 import { values } from "@/components/values";
 import { SectionHead } from "@/components/mosaico/section-head";
-import { atitlanMuelle, bocetoAcuarela, laptopEntrega } from "@/lib/images";
+import { bocetoAcuarela, laptopEntrega } from "@/lib/images";
 import { site, whatsappLink } from "@/lib/site";
 
 export function MosaicoProcess() {
@@ -116,7 +116,7 @@ export function MosaicoContact() {
             </p>
           }
         />
-        <div className="mo-s-5 mo-ct-side">
+        <div className="mo-s-4 mo-ct-side">
           <a className="mo-tile mo-ct-row mo-inverse" href={whatsappLink()} target="_blank" rel="noreferrer" data-spot>
             <span className="mo-ct-ico mo-accent"><MessageCircle className="size-5" aria-hidden="true" /></span>
             <span><small>WhatsApp</small><b><T es="Escríbenos por WhatsApp" en="Message us on WhatsApp" /></b></span>
@@ -133,15 +133,12 @@ export function MosaicoContact() {
               <span><small><T es="Horario" en="Hours" /></small><b><T es={site.hours.es} en={site.hours.en} /></b></span>
             </div>
           ) : null}
-          <figure className="mo-tile mo-ct-place">
-            <img src={atitlanMuelle.mobile} alt="Muelle en el Lago de Atitlán al atardecer" loading="lazy" />
-            <figcaption>
-              <span className="mo-ct-ico"><MapPin className="size-5" aria-hidden="true" /></span>
-              <span><small><T es="Hecho en" en="Made in" /></small><b><T es={site.location.es} en={site.location.en} /></b></span>
-            </figcaption>
-          </figure>
+          <div className="mo-tile mo-ct-row">
+            <span className="mo-ct-ico"><MapPin className="size-5" aria-hidden="true" /></span>
+            <span><small><T es="Dónde" en="Where" /></small><b><T es={site.location.es} en={site.location.en} /></b></span>
+          </div>
         </div>
-        <div className="mo-tile mo-s-7 mo-ct-form" data-reveal style={{ ["--d" as string]: "80ms" }}>
+        <div className="mo-tile mo-s-8 mo-ct-form" data-reveal style={{ ["--d" as string]: "80ms" }}>
           <ContactForm />
         </div>
       </div>

@@ -7,6 +7,8 @@ const links: [string, string, string][] = [
   ["#trabajos", "Trabajos", "Work"],
   ["#proceso", "Proceso", "Process"],
   ["#precios", "Precios", "Pricing"],
+  ["#incluye", "Qué incluye", "What's included"],
+  ["#preguntas", "Preguntas", "Questions"],
   ["#contacto", "Contacto", "Contact"],
 ];
 
