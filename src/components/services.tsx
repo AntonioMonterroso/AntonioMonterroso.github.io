@@ -4,7 +4,7 @@ import { Split } from "@/components/split";
 import { sistemasIsometrico } from "@/lib/images";
 import { ServiceArt } from "@/components/service-art";
 
-const services = [
+export const services = [
   {
     n: "01",
     art: "web" as const,

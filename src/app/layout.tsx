@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Figtree, JetBrains_Mono, Sora } from "next/font/google";
 import Script from "next/script";
 import { site } from "@/lib/site";
 import "./globals.css";
+import "./mosaico.css";
 
-const display = Instrument_Sans({
+const display = Sora({
   variable: "--font-display",
   subsets: ["latin"],
   display: "swap",
 });
 
-const body = DM_Sans({
+const body = Figtree({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf7f0",
+  themeColor: "#ebe7de",
 };
 
 // Aplica idioma y paleta guardados antes de pintar, para evitar un parpadeo.

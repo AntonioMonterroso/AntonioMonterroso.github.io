@@ -76,15 +76,15 @@
        --ink es el fondo de la página y --snow el texto principal. ─── */
 :root,
 [data-palette="crema"] {
-  --ink: #fbf7f0;
-  --deep: #ffffff;
-  --navy: #f4ecdc;
-  --navy-2: #ebdfc4;
-  --steel: #7a6f5d;
-  --mist: #5b6670;
-  --snow: #1f2933;
-  --brass: #2e6b57;
-  --brass-ink: #fbf7f0;
+  --ink: #ebe7de;
+  --deep: #fbfaf7;
+  --navy: #e3ded2;
+  --navy-2: #d8d1c2;
+  --steel: #6f7a76;
+  --mist: #5f6b68;
+  --snow: #182321;
+  --brass: #1f5c58;
+  --brass-ink: #fbfaf7;
   --paper: #fdf1cf;
   --paper-2: #f6e5b0;
   --paper-ink: #1f2933;

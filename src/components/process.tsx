@@ -4,7 +4,7 @@ import { T } from "@/components/t";
 import { Split } from "@/components/split";
 import { bocetoAcuarela } from "@/lib/images";
 
-const steps = [
+export const steps = [
   {
     title: { es: "Escuchamos", en: "We listen" },
     body: {

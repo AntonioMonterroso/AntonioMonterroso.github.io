@@ -3,7 +3,7 @@ import { T } from "@/components/t";
 import { Split } from "@/components/split";
 import { laptopEntrega } from "@/lib/images";
 
-const values = [
+export const values = [
   {
     title: { es: "Seguimos aprendiendo", en: "We keep learning" },
     body: {

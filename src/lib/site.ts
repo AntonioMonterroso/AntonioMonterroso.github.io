@@ -170,7 +170,7 @@ export const projectTypes = [
 export type ProjectType = (typeof projectTypes)[number]["id"];
 
 export const palettes = [
-  { id: "crema", es: "Crema", en: "Cream", ink: "#fbf7f0", accent: "#2e6b57" },
+  { id: "crema", es: "Piedra", en: "Stone", ink: "#ebe7de", accent: "#1f5c58" },
   { id: "salvia", es: "Salvia", en: "Sage", ink: "#f6faf4", accent: "#2f6a63" },
   { id: "rosa", es: "Rosa", en: "Blush", ink: "#fdf6f3", accent: "#a4455f" },
   { id: "lila", es: "Lila", en: "Lilac", ink: "#f8f6fd", accent: "#5b4bb0" },
