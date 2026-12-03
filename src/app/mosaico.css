@@ -987,3 +987,20 @@ html.js .mo-art-host[data-visible] .art .art-node { animation: art-pulse 2.8s va
   .mo-inc .mo-h4 { font-size: 0.98rem; line-height: 1.25; }
   .mo-inc-ico { width: 2.3rem; height: 2.3rem; margin-bottom: 0.4rem; }
 }
+@media (max-width: 639px) {
+  .mh { inset: 0 0 auto; padding: 0; }
+  .mh-bar, .mh[data-scrolled="true"] .mh-bar {
+    border-radius: 0; border: 0; gap: 0.75rem;
+    padding: calc(0.6rem + env(safe-area-inset-top)) 1rem 0.6rem;
+    background: var(--snow); color: var(--deep);
+    backdrop-filter: none;
+    box-shadow: 0 1px 0 color-mix(in oklab, var(--deep) 10%, transparent), 0 10px 24px -16px rgb(0 0 0 / 0.5);
+  }
+  .mh-bar .logo-m { width: 2.4rem; height: 2.4rem; border-radius: 0.7rem; background: #fbf8f2; }
+  .mh-bar .logo-m img { width: 78%; }
+  .mh-bar .logo-m + span > span:last-child { display: none; }
+  .mh-bar .logo-m + span > span:first-child { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .mh-cta { display: none; }
+  .mh-burger { border-color: color-mix(in oklab, var(--deep) 28%, transparent); color: var(--deep); }
+  main#main.mo { padding-top: 4.6rem; }
+}
