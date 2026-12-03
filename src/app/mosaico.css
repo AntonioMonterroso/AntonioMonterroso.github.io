@@ -880,7 +880,8 @@ html.js .mo-art-host[data-visible] .art .art-node { animation: art-pulse 2.8s va
   .mo-svl-tags { grid-column: 2; justify-content: flex-start; margin-top: 0.4rem; }
 }
 @media (max-width: 559px) {
-  .mo-svl-row { grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0.4rem 0.85rem; padding: 1.1rem 0; }
-  .mo-svl-ico { width: 2.4rem; height: 2.4rem; border-radius: 0.75rem; }
-  .mo-svl-tags li { font-size: 0.75rem; padding: 0.3rem 0.65rem; }
+  .mo-svl-row { grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0 1rem; padding: 1.4rem 0; }
+  .mo-svl-ico { width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; }
+  .mo-svl-text { margin-top: 0.4rem; }
+  .mo-svl-tags { display: none; }
 }
