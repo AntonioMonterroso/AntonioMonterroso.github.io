@@ -1,12 +1,12 @@
 import Image from "next/image";
 import { T } from "@/components/t";
 import { Split } from "@/components/split";
-import { ServiceArt } from "@/components/service-art";
+import { LayoutDashboard, MonitorSmartphone, Sheet, ShoppingBag, Workflow } from "lucide-react";
 import { services } from "@/components/services";
 import { sistemasIsometrico } from "@/lib/images";
 import { SectionHead } from "@/components/mosaico/section-head";
 
-const span = ["mo-s-7 mo-inverse", "mo-s-5", "mo-s-4 mo-accent", "mo-s-4", "mo-s-4 mo-svc-last"];
+const icons = { web: MonitorSmartphone, panel: LayoutDashboard, excel: Sheet, erp: Workflow, shop: ShoppingBag };
 
 export function MosaicoServices() {
   return (
@@ -26,21 +26,27 @@ export function MosaicoServices() {
           }
         />
 
-        {services.map((s, i) => (
-          <article key={s.n} className={`mo-tile mo-svc ${span[i]} mo-art-host`} data-reveal data-spot data-tilt style={{ ["--d" as string]: `${(i % 2) * 90}ms` }}>
-            <span className="mo-big-n" aria-hidden="true">{s.n}</span>
-            <div className="mo-svc-top">
-              <ServiceArt kind={s.art} />
-            </div>
-            <h3 className="mo-h3"><T es={s.title.es} en={s.title.en} /></h3>
-            <p className="mo-muted"><T es={s.body.es} en={s.body.en} /></p>
-            <ul className="mo-tags">
-              {s.tags.map((t) => (
-                <li key={t.es}><T es={t.es} en={t.en} /></li>
-              ))}
-            </ul>
-          </article>
-        ))}
+        <div className="mo-tile mo-s-12 mo-svl" data-reveal>
+          <ul>
+            {services.map((s) => {
+              const Icon = icons[s.art];
+              return (
+                <li key={s.n} className="mo-svl-row">
+                  <span className="mo-svl-ico"><Icon className="size-5" aria-hidden="true" /></span>
+                  <div className="mo-svl-copy">
+                    <h3 className="mo-svl-title"><T es={s.title.es} en={s.title.en} /></h3>
+                    <p className="mo-svl-text"><T es={s.short.es} en={s.short.en} /></p>
+                  </div>
+                  <ul className="mo-tags mo-svl-tags">
+                    {s.tags.map((t) => (
+                      <li key={t.es}><T es={t.es} en={t.en} /></li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
 
         <article className="mo-tile mo-s-12 mo-also" data-spot>
           <div className="mo-also-copy">

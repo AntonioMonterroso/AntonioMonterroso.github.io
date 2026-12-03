@@ -7,6 +7,7 @@ import { ServiceArt } from "@/components/service-art";
 export const services = [
   {
     n: "01",
+    short: { es: "Sitios rápidos que convierten visitas en mensajes y que Google encuentra.", en: "Fast sites that turn visits into messages and that Google can find." },
     art: "web" as const,
     title: { es: "Páginas web y landing pages", en: "Websites and landing pages" },
     body: {
@@ -22,6 +23,7 @@ export const services = [
   },
   {
     n: "02",
+    short: { es: "Ventas, clientes, pagos o citas en un solo lugar, cada quien con su usuario.", en: "Sales, clients, payments or appointments in one place, everyone with their own login." },
     art: "panel" as const,
     title: { es: "Paneles administrativos", en: "Admin panels" },
     body: {
@@ -37,6 +39,7 @@ export const services = [
   },
   {
     n: "03",
+    short: { es: "Macros, formularios y reportes que se arman solos, sin dejar tu Excel.", en: "Macros, forms and reports that build themselves, without leaving Excel." },
     art: "excel" as const,
     title: { es: "Excel y VBA a la medida", en: "Custom Excel and VBA" },
     body: {
@@ -52,6 +55,7 @@ export const services = [
   },
   {
     n: "04",
+    short: { es: "Inventario, ventas, compras, contabilidad y planillas en un solo sistema.", en: "Inventory, sales, purchasing, accounting and payroll in one system." },
     art: "erp" as const,
     title: { es: "ERP completo", en: "Full ERP" },
     body: {
@@ -66,6 +70,7 @@ export const services = [
   },
   {
     n: "05",
+    short: { es: "Catálogo, carrito, pagos con tarjeta y pedidos por WhatsApp, a la medida o en Shopify.", en: "Catalog, cart, card payments and WhatsApp orders, custom-built or on Shopify." },
     art: "shop" as const,
     title: { es: "Tiendas en línea (Ecommerce)", en: "Online stores (Ecommerce)" },
     body: {
