@@ -1354,3 +1354,41 @@ html.js [data-reveal="lines"] .w > span { transition: transform 820ms var(--ease
 .mm .pvs-row { gap: 0.4rem; }
 @media (prefers-reduced-motion: reduce) { .lv-line-erp { animation: none; stroke-dashoffset: 0; } }
 .mm .pvs-now { gap: 0.3rem; }
+
+
+:root {
+  --band: var(--snow);
+  --band-ink: var(--ink);
+  --band-muted: color-mix(in oklab, var(--ink) 74%, var(--snow));
+  --band-accent: color-mix(in oklab, var(--accent2, var(--brass)) 70%, var(--ink));
+  --funde: 400px;
+  --funde-pad: 240px;
+  --mo-sec-gap: calc(clamp(0.625rem, 0.45rem + 0.5vw, 0.875rem) + clamp(1.75rem, 1rem + 2.2vw, 3.25rem));
+}
+:root:is([data-palette="eucanoche"], [data-palette="marino"], [data-palette="medianoche"], [data-palette="noche"], [data-palette="abismo"], [data-palette="ciruela"], [data-palette="carbon"], [data-palette="grafito"]) {
+  --band: color-mix(in oklab, var(--brass) 14%, var(--ink));
+  --band-ink: var(--snow);
+  --band-muted: var(--mist);
+  --band-accent: var(--brass);
+}
+main#main.mo { row-gap: 0; }
+main#main.mo > * + *, main#main.mo > .mo-hero + * { margin-top: 0; padding-top: var(--mo-sec-gap); }
+.mo-footer { margin-top: 0; padding-top: var(--mo-sec-gap); }
+main#main.mo > .mo-band, .mo-footer.mo-band { background: var(--band); }
+main#main.mo > .mo-band:not(.mo-band-cont), main#main.mo > .mo-unband, .mo-footer.mo-band { background: linear-gradient(180deg, var(--de) 0%, color-mix(in oklab, var(--de) 98.0%, var(--a)) 8.33%, color-mix(in oklab, var(--de) 92.6%, var(--a)) 16.67%, color-mix(in oklab, var(--de) 84.4%, var(--a)) 25%, color-mix(in oklab, var(--de) 74.1%, var(--a)) 33.33%, color-mix(in oklab, var(--de) 62.4%, var(--a)) 41.67%, color-mix(in oklab, var(--de) 50.0%, var(--a)) 50%, color-mix(in oklab, var(--de) 37.6%, var(--a)) 58.33%, color-mix(in oklab, var(--de) 25.9%, var(--a)) 66.67%, color-mix(in oklab, var(--de) 15.6%, var(--a)) 75%, color-mix(in oklab, var(--de) 7.4%, var(--a)) 83.33%, color-mix(in oklab, var(--de) 2.0%, var(--a)) 91.67%, var(--a) 100%) top / 100% var(--funde) no-repeat, var(--a); }
+main#main.mo > .mo-band:not(.mo-band-cont), main#main.mo > .mo-unband, .mo-footer.mo-band { padding-top: calc(var(--mo-sec-gap) + var(--funde-pad)); }
+.mo-band:not(.mo-band-cont) { --de: var(--ink); --a: var(--band); }
+.mo-unband { --de: var(--band); --a: var(--ink); }
+.mo-band > .mo-grid > .mo-head { color: var(--band-ink); }
+.mo-band > .mo-grid > .mo-head .mo-kicker { color: var(--band-accent); }
+.mo-band > .mo-grid > .mo-head .mo-kicker::before { background: var(--band-accent); }
+.mo-band > .mo-grid > .mo-head .mo-lead { color: var(--band-muted); }
+.mo-band > .mo-grid > .mo-head .scribble path { stroke: var(--band-accent); }
+.mo-footer.mo-band { padding-bottom: clamp(1.25rem, 0.8rem + 1.6vw, 2.5rem); }
+@media (max-width: 760px) {
+  :root { --funde: 280px; --funde-pad: 170px; }
+}
+@media (max-width: 559px) {
+  :root { --mo-sec-gap: 4.25rem; }
+}
+main#main.mo > .mo-sec:is(.mo-band, .mo-unband), .mo-footer.mo-band { border-top: 0; }

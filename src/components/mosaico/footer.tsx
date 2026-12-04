@@ -13,7 +13,7 @@ const links: [string, string, string][] = [
 
 export function MosaicoFooter() {
   return (
-    <footer className="mo-sec mo-footer">
+    <footer className="mo-sec mo-footer mo-band">
       <div className="mo-grid">
         <div className="mo-tile mo-s-12 mo-foot">
           <div className="mo-foot-brand">

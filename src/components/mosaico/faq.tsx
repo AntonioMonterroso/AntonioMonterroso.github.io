@@ -47,7 +47,7 @@ export function MosaicoFaq() {
   const [open, setOpen] = useState<number | null>(0);
   const tr = (o: { es: string; en: string }) => (lang === "en" ? o.en : o.es);
   return (
-    <section id="preguntas" className="mo-sec" aria-labelledby="preguntas-title">
+    <section id="preguntas" className="mo-sec mo-unband" aria-labelledby="preguntas-title">
       <div className="mo-grid">
         <SectionHead
           id="preguntas-title"

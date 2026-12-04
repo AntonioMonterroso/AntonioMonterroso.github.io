@@ -12,7 +12,7 @@ import { site, whatsappLink } from "@/lib/site";
 
 export function MosaicoProcess() {
   return (
-    <section id="proceso" className="mo-sec" aria-labelledby="proceso-title">
+    <section id="proceso" className="mo-sec mo-band" aria-labelledby="proceso-title">
       <div className="mo-grid">
         <SectionHead
           id="proceso-title"
@@ -27,7 +27,7 @@ export function MosaicoProcess() {
 
 export function MosaicoPricing() {
   return (
-    <div className="mo-sec mo-pricing-wrap">
+    <div className="mo-sec mo-pricing-wrap mo-unband">
       <div className="mo-grid">
         <SectionHead
           kicker={<T es="Propuestas" en="Proposals" />}
@@ -51,7 +51,7 @@ export function MosaicoPricing() {
 
 export function MosaicoValues() {
   return (
-    <section id="estudio" className="mo-sec" aria-labelledby="estudio-title">
+    <section id="estudio" className="mo-sec mo-band mo-band-cont" aria-labelledby="estudio-title">
       <div className="mo-grid">
         <SectionHead
           id="estudio-title"

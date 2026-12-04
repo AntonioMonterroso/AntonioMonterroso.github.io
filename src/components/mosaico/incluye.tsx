@@ -16,7 +16,7 @@ const items = [
 
 export function MosaicoIncluye() {
   return (
-    <section id="incluye" className="mo-sec" aria-labelledby="incluye-title">
+    <section id="incluye" className="mo-sec mo-band" aria-labelledby="incluye-title">
       <div className="mo-grid">
         <SectionHead
           id="incluye-title"
