@@ -48,7 +48,7 @@ export const viewport: Viewport = {
 };
 
 // Aplica idioma y paleta guardados antes de pintar, para evitar un parpadeo.
-const prefsScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var l=localStorage.getItem('mds-lang');if(l==='en'||l==='es')d.lang=l;var p=localStorage.getItem('mds-palette');if(p==='crema'||p==='cielo'||p==='marino'||p==='grafito')d.dataset.palette=p;}catch(e){}})();`;
+const prefsScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var l=localStorage.getItem('mds-lang');if(l==='en'||l==='es')d.lang=l;var p=localStorage.getItem('mds-palette');if(p==='crema'||p==='cielo'||p==='esmeralda'||p==='uva'||p==='oceano'||p==='cereza'||p==='perla'||p==='marino'||p==='medianoche'||p==='noche'||p==='abismo'||p==='ciruela'||p==='carbon'||p==='grafito')d.dataset.palette=p;}catch(e){}})();`;
 
 const jsonLd = {
   "@context": "https://schema.org",

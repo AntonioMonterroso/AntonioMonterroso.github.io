@@ -171,10 +171,20 @@ export const projectTypes = [
 export type ProjectType = (typeof projectTypes)[number]["id"];
 
 export const palettes = [
-  { id: "crema", es: "Blanco", en: "White", ink: "#eef1f5", accent: "#1f3f72", a2: "#4f8fe0" },
-  { id: "cielo", es: "Cielo", en: "Sky", ink: "#e8f3fc", accent: "#1769b8", a2: "#7cc4f2" },
-  { id: "marino", es: "Marino", en: "Navy", ink: "#07111f", accent: "#6cb4ff", a2: "#1f3f72" },
-  { id: "grafito", es: "Grafito", en: "Graphite", ink: "#15171b", accent: "#8fb8ff", a2: "#3b4350" },
+  { id: "crema", es: "Blanco", en: "White", tone: "light", ink: "#eef1f5", accent: "#1f3f72", a2: "#4f8fe0" },
+  { id: "cielo", es: "Cielo", en: "Sky", tone: "light", ink: "#e8f3fc", accent: "#1769b8", a2: "#7cc4f2" },
+  { id: "esmeralda", es: "Esmeralda", en: "Emerald", tone: "light", ink: "#ecf6f2", accent: "#0f6e5a", a2: "#3fbf9b" },
+  { id: "uva", es: "Uva", en: "Grape", tone: "light", ink: "#f2effc", accent: "#5b3fd1", a2: "#a78bfa" },
+  { id: "oceano", es: "Océano", en: "Ocean", tone: "light", ink: "#e9f5f6", accent: "#0b6874", a2: "#2ec4c9" },
+  { id: "cereza", es: "Cereza", en: "Cherry", tone: "light", ink: "#fbf0f2", accent: "#b3203f", a2: "#e8577a" },
+  { id: "perla", es: "Perla", en: "Pearl", tone: "light", ink: "#f1f2f4", accent: "#2b2f36", a2: "#5b7fa6" },
+  { id: "marino", es: "Marino", en: "Navy", tone: "dark", ink: "#07111f", accent: "#6cb4ff", a2: "#1b3659" },
+  { id: "medianoche", es: "Medianoche", en: "Midnight", tone: "dark", ink: "#0a0b1e", accent: "#a78bfa", a2: "#262a58" },
+  { id: "noche", es: "Bosque nocturno", en: "Night forest", tone: "dark", ink: "#06140f", accent: "#6ee7b7", a2: "#1a3d2f" },
+  { id: "abismo", es: "Abismo", en: "Abyss", tone: "dark", ink: "#041418", accent: "#2dd4bf", a2: "#153e4b" },
+  { id: "ciruela", es: "Ciruela", en: "Plum", tone: "dark", ink: "#170a19", accent: "#f0abfc", a2: "#422249" },
+  { id: "carbon", es: "Carbón", en: "Charcoal", tone: "dark", ink: "#0e0e10", accent: "#ff5a75", a2: "#2d2d33" },
+  { id: "grafito", es: "Grafito", en: "Graphite", tone: "dark", ink: "#15171b", accent: "#8fb8ff", a2: "#323741" },
 ] as const;
 
 export type PaletteId = (typeof palettes)[number]["id"];

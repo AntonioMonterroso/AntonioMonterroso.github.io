@@ -108,7 +108,7 @@ const erp: Scene = {
       <div className="lv-erp">
         <svg viewBox="0 0 300 180" preserveAspectRatio="none" aria-hidden="true">
           {[[60, 40], [240, 40], [42, 140], [258, 140], [150, 162]].map(([x, y], k) => (
-            <path key={k} className="lv-line" d={`M150 85 L${x} ${y}`} pathLength={1} style={st(1 + k)} />
+            <path key={k} className="lv-line lv-line-erp" d={`M150 85 L${x} ${y}`} style={st(1 + k)} />
           ))}
         </svg>
         <span className="lv-hub lv-in" style={st(0)} data-target>ERP</span>
@@ -236,15 +236,16 @@ const puntos: Scene = {
   en: "Loyalty card",
   draw: () => (
     <div className="lv-loyal">
-      <div className="lv-card-w lv-in" style={st(0)}>
-        <div className="lv-card-top"><i /><span className="lv-bar lv-bar-sm" /></div>
+      <div className="lv-card-w">
+        <div className="lv-card-top"><i /><span className="lv-bar lv-bar-sm" /><em className="lv-pts">+1</em></div>
         <div className="lv-stamps">
           {Array.from({ length: 8 }, (_, k) => (
-            <i key={k} className="lv-in" style={st(1 + k)} data-on={k < 5 || undefined}>{k < 5 ? <Check size={10} aria-hidden /> : null}</i>
+            <i key={k} style={st(k)} data-on={k < 5 || undefined} data-new={k === 5 || undefined}><Check size={10} aria-hidden /></i>
           ))}
         </div>
+        <span className="lv-glare" aria-hidden />
       </div>
-      <span className="lv-pill lv-in" style={st(9)} data-target><Wallet size={12} aria-hidden /> Agregar a Wallet</span>
+      <span className="lv-pill lv-in" style={st(8)} data-target><Wallet size={12} aria-hidden /> Agregar a Wallet</span>
     </div>
   ),
 };
@@ -378,7 +379,6 @@ export function PreviewWindow({ i, label }: { i: number; label: string }) {
         {sc.draw()}
         <span className="lv-cursor" ref={cursor} aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L9.6 19z" /></svg>
-          <i />
         </span>
       </div>
     </figure>
