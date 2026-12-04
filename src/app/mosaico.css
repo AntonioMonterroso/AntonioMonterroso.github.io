@@ -687,8 +687,8 @@ html.js .mo-proj[data-reveal][data-visible] { transition: opacity 200ms ease, tr
 /* Logo: la M de Monterroso, siempre original sobre una placa marfil */
 .logo-m { display: grid; place-items: center; width: 2.9rem; height: 2.6rem; flex: none; }
 .logo-m img { display: block; width: 100%; height: auto; }
-:is([data-palette="marino"], [data-palette="medianoche"], [data-palette="noche"], [data-palette="abismo"], [data-palette="ciruela"], [data-palette="carbon"], [data-palette="grafito"]) .logo-m { width: 2.6rem; border-radius: 0.8rem; background: #fbf8f2; }
-:is([data-palette="marino"], [data-palette="medianoche"], [data-palette="noche"], [data-palette="abismo"], [data-palette="ciruela"], [data-palette="carbon"], [data-palette="grafito"]) .logo-m img { width: 78%; }
+:is([data-palette="marino"], [data-palette="medianoche"], [data-palette="noche"], [data-palette="abismo"], [data-palette="ciruela"], [data-palette="carbon"], [data-palette="grafito"], [data-palette="eucanoche"]) .logo-m { width: 2.6rem; border-radius: 0.8rem; background: #fbf8f2; }
+:is([data-palette="marino"], [data-palette="medianoche"], [data-palette="noche"], [data-palette="abismo"], [data-palette="ciruela"], [data-palette="carbon"], [data-palette="grafito"], [data-palette="eucanoche"]) .logo-m img { width: 78%; }
 
 /* ════════ Marino y arena: más color ════════ */
 body:has(main.mo) {
@@ -1248,6 +1248,8 @@ html.js .mo-art-host[data-visible] .art .art-node { animation: art-pulse 2.8s va
 [data-palette="ciruela"] .mm { --snow: #221026; --deep: #fbf3fc; }
 [data-palette="carbon"] .mm { --snow: #17171a; --deep: #f6f6f8; }
 [data-palette="grafito"] .mm { --snow: #1c1f24; --deep: #f3f5f8; }
+[data-palette="eucanoche"] .mm { --snow: #131d1a; --deep: #eef4f1; }
+[data-palette="eucanoche"] .mo-hero-dark { --accent2: #6f5a32; }
 @media (max-width: 639px) {
   [data-palette="marino"] .mh-bar { --snow: #0b1a2e; --deep: #f2f6fb; }
   [data-palette="medianoche"] .mh-bar { --snow: #111330; --deep: #f3f3fc; }
@@ -1256,6 +1258,7 @@ html.js .mo-art-host[data-visible] .art .art-node { animation: art-pulse 2.8s va
   [data-palette="ciruela"] .mh-bar { --snow: #221026; --deep: #fbf3fc; }
   [data-palette="carbon"] .mh-bar { --snow: #17171a; --deep: #f6f6f8; }
   [data-palette="grafito"] .mh-bar { --snow: #1c1f24; --deep: #f3f5f8; }
+  [data-palette="eucanoche"] .mh-bar { --snow: #131d1a; --deep: #eef4f1; }
 }
 
 /* animaciones v2 */

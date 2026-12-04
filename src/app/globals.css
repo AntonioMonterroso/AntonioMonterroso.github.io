@@ -74,7 +74,6 @@
 /* ─── Paletas pastel intercambiables. "crema" es la de la marca; las otras demuestran
        que cada sistema se viste con los colores del cliente. Todas son claras:
        --ink es el fondo de la página y --snow el texto principal. ─── */
-:root,
 [data-palette="crema"] {
   --ink: #eef1f5;
   --deep: #ffffff;
@@ -100,6 +99,14 @@
   --cta: var(--brass);
   --cta-ink: var(--brass-ink);
   --glow-a: #dce8f7; --glow-b: #d9e2ef; --glow-c: #e4eaf2; --glow-o: 0.45;
+}
+:root,
+[data-palette="eucalipto"] {
+  --ink: #eef2ef; --deep: #ffffff; --navy: #e0e8e4; --navy-2: #cddad4; --steel: #5d7a70; --mist: #4f625b; --snow: #14261f;
+  --brass: #3f6457; --brass-ink: #ffffff; --accent2: #a88b5c; --accent2-ink: #1f1608; --cta: var(--brass); --cta-ink: var(--brass-ink);
+  --paper: #e6eee9; --paper-2: #d5e2db; --paper-ink: #14261f; --paper-muted: #4f625b;
+  --pastel-a: #dde9e2; --pastel-b: #e6e9dc; --pastel-c: #e7eeea; --pastel-d: #ece6da; --tile-ink: #14261f; --tile-ok: #3f6457;
+  --glow-a: #dde9e2; --glow-b: #e6e9dc; --glow-c: #e7eeea; --glow-o: 0.5;
 }
 [data-palette="cielo"] {
   --ink: #e8f3fc; --deep: #ffffff; --navy: #d6e9f8; --navy-2: #c0dcf2; --steel: #4d7aa3; --mist: #4b6176; --snow: #0b2236;
@@ -184,6 +191,12 @@
   --brass: #8fb8ff; --brass-ink: #0d1626; --accent2: #5d8fe8; --accent2-ink: #ffffff; --cta: #8fb8ff; --cta-ink: #0d1626;
   --paper: #f3f5f8; --paper-2: #e4e8ee; --paper-ink: #15181d; --paper-muted: #545c68;
   --pastel-a: #e2e9f5; --pastel-b: #e4e8ee; --pastel-c: #e9ecf1; --pastel-d: #e1e5f0; --tile-ink: #15181d; --tile-ok: #2c5aa0; --glow-o: 0;
+}
+[data-palette="eucanoche"] {
+  --ink: #0c1311; --deep: #131d1a; --navy: #1a2824; --navy-2: #24362f; --steel: #6f9488; --mist: #b3c6bf; --snow: #eef4f1;
+  --brass: #8fb8aa; --brass-ink: #0c1a15; --accent2: #d6c6a3; --accent2-ink: #241c0c; --cta: #8fb8aa; --cta-ink: #0c1a15;
+  --paper: #f3f5f3; --paper-2: #e3e9e5; --paper-ink: #14261f; --paper-muted: #4f625b;
+  --pastel-a: #dde9e2; --pastel-b: #e6e9dc; --pastel-c: #e7eeea; --pastel-d: #ece6da; --tile-ink: #14261f; --tile-ok: #3f6457; --glow-o: 0;
 }
 
 :root {
@@ -1361,9 +1374,9 @@ body { background: transparent; position: relative; }
 [style*="--pastel-"] .px-ticks svg { color: var(--tile-ok); }
 
 /* En los temas oscuros el recuadro del precio es pastel: el precio es lo único claro de la tarjeta y atrae la mirada */
-:is([data-palette="marino"], [data-palette="medianoche"], [data-palette="noche"], [data-palette="abismo"], [data-palette="ciruela"], [data-palette="carbon"], [data-palette="grafito"]) .px-pricebox { background: var(--pastel-a); color: var(--tile-ink); }
-:is([data-palette="marino"], [data-palette="medianoche"], [data-palette="noche"], [data-palette="abismo"], [data-palette="ciruela"], [data-palette="carbon"], [data-palette="grafito"]) .px-pricebox :where(p, b, small, span) { color: var(--tile-ink); }
-:is([data-palette="marino"], [data-palette="medianoche"], [data-palette="noche"], [data-palette="abismo"], [data-palette="ciruela"], [data-palette="carbon"], [data-palette="grafito"]) .px-pricebox .px-mode.on { background: var(--tile-ink); color: var(--pastel-a); }
+:is([data-palette="marino"], [data-palette="medianoche"], [data-palette="noche"], [data-palette="abismo"], [data-palette="ciruela"], [data-palette="carbon"], [data-palette="grafito"], [data-palette="eucanoche"]) .px-pricebox { background: var(--pastel-a); color: var(--tile-ink); }
+:is([data-palette="marino"], [data-palette="medianoche"], [data-palette="noche"], [data-palette="abismo"], [data-palette="ciruela"], [data-palette="carbon"], [data-palette="grafito"], [data-palette="eucanoche"]) .px-pricebox :where(p, b, small, span) { color: var(--tile-ink); }
+:is([data-palette="marino"], [data-palette="medianoche"], [data-palette="noche"], [data-palette="abismo"], [data-palette="ciruela"], [data-palette="carbon"], [data-palette="grafito"], [data-palette="eucanoche"]) .px-pricebox .px-mode.on { background: var(--tile-ink); color: var(--pastel-a); }
 
 /* Celular angosto: el código se acomoda en vez de moverse a los lados */
 @media (max-width: 479px) {

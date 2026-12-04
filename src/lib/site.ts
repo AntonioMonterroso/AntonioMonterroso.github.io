@@ -171,6 +171,7 @@ export const projectTypes = [
 export type ProjectType = (typeof projectTypes)[number]["id"];
 
 export const palettes = [
+  { id: "eucalipto", es: "Eucalipto", en: "Eucalyptus", tone: "light", ink: "#eef2ef", accent: "#3f6457", a2: "#a88b5c" },
   { id: "crema", es: "Blanco", en: "White", tone: "light", ink: "#eef1f5", accent: "#1f3f72", a2: "#4f8fe0" },
   { id: "cielo", es: "Cielo", en: "Sky", tone: "light", ink: "#e8f3fc", accent: "#1769b8", a2: "#7cc4f2" },
   { id: "esmeralda", es: "Esmeralda", en: "Emerald", tone: "light", ink: "#ecf6f2", accent: "#0f6e5a", a2: "#3fbf9b" },
@@ -178,6 +179,7 @@ export const palettes = [
   { id: "oceano", es: "Océano", en: "Ocean", tone: "light", ink: "#e9f5f6", accent: "#0b6874", a2: "#2ec4c9" },
   { id: "cereza", es: "Cereza", en: "Cherry", tone: "light", ink: "#fbf0f2", accent: "#b3203f", a2: "#e8577a" },
   { id: "perla", es: "Perla", en: "Pearl", tone: "light", ink: "#f1f2f4", accent: "#2b2f36", a2: "#5b7fa6" },
+  { id: "eucanoche", es: "Eucalipto de noche", en: "Night eucalyptus", tone: "dark", ink: "#0c1311", accent: "#8fb8aa", a2: "#24362f" },
   { id: "marino", es: "Marino", en: "Navy", tone: "dark", ink: "#07111f", accent: "#6cb4ff", a2: "#1b3659" },
   { id: "medianoche", es: "Medianoche", en: "Midnight", tone: "dark", ink: "#0a0b1e", accent: "#a78bfa", a2: "#262a58" },
   { id: "noche", es: "Bosque nocturno", en: "Night forest", tone: "dark", ink: "#06140f", accent: "#6ee7b7", a2: "#1a3d2f" },

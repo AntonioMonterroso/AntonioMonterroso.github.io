@@ -44,11 +44,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#eef1f5",
+  themeColor: "#eef2ef",
 };
 
 // Aplica idioma y paleta guardados antes de pintar, para evitar un parpadeo.
-const prefsScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var l=localStorage.getItem('mds-lang');if(l==='en'||l==='es')d.lang=l;var p=localStorage.getItem('mds-palette');if(p==='crema'||p==='cielo'||p==='esmeralda'||p==='uva'||p==='oceano'||p==='cereza'||p==='perla'||p==='marino'||p==='medianoche'||p==='noche'||p==='abismo'||p==='ciruela'||p==='carbon'||p==='grafito')d.dataset.palette=p;}catch(e){}})();`;
+const prefsScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var l=localStorage.getItem('mds-lang');if(l==='en'||l==='es')d.lang=l;var p=localStorage.getItem('mds-palette');if(p==='eucalipto'||p==='eucanoche'||p==='crema'||p==='cielo'||p==='esmeralda'||p==='uva'||p==='oceano'||p==='cereza'||p==='perla'||p==='marino'||p==='medianoche'||p==='noche'||p==='abismo'||p==='ciruela'||p==='carbon'||p==='grafito')d.dataset.palette=p;}catch(e){}})();`;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -66,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      data-palette="crema"
+      data-palette="eucalipto"
       suppressHydrationWarning
       className={`${display.variable} ${body.variable} ${code.variable} h-full antialiased`}
     >
