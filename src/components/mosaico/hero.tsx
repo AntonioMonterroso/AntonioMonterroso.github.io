@@ -64,6 +64,15 @@ export function MosaicoHero() {
           </div>
         </div>
 
+      </div>
+    </section>
+  );
+}
+
+export function MosaicoVitrina() {
+  return (
+    <section className="mo-sec mo-band mo-band-full" aria-label="Lo que hacemos">
+      <div className="mo-grid">
         <div className="mo-tile mo-t-vitrina hero-fade" style={{ ["--d" as string]: "380ms" }}>
           <Vitrina />
         </div>

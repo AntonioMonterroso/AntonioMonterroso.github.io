@@ -8,7 +8,7 @@ import { SectionHead } from "@/components/mosaico/section-head";
 
 export function MosaicoServices() {
   return (
-    <section id="servicios" className="mo-sec" aria-labelledby="servicios-title">
+    <section id="servicios" className="mo-sec mo-unband" aria-labelledby="servicios-title">
       <div className="mo-grid">
         <SectionHead
           id="servicios-title"
