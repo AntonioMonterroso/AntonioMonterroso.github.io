@@ -57,8 +57,8 @@ export function MosaicoHero() {
                 <T es="Cotizar mi proyecto" en="Quote my project" />
                 <span className="mo-btn-round"><ArrowRight className="size-4" aria-hidden="true" /></span>
               </QuoteLink>
-              <PricingLink tab="precios" className="mo-btn mo-btn-line">
-                <T es="Ver precios" en="See prices" />
+              <PricingLink tab="ejemplos" className="mo-btn mo-btn-line">
+                <T es="Ver ejemplos" en="See examples" />
               </PricingLink>
             </div>
           </div>

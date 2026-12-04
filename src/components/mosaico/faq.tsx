@@ -10,7 +10,7 @@ import { PricingLink } from "@/components/pricing-link";
 const faqs = [
   {
     q: { es: "¿Cuánto cuesta una página o un sistema?", en: "How much does a site or system cost?" },
-    a: { es: "Depende de lo que necesites. En «Precios» ves los paquetes y puedes pedir una propuesta por escrito, sin compromiso.", en: "It depends on what you need. Under «Pricing» you'll see the packages and can ask for a written proposal, no strings attached." },
+    a: { es: "Depende de lo que necesites. Cuéntanos tu idea y te enviamos una propuesta por escrito con el precio, sin compromiso.", en: "It depends on what you need. Tell us your idea and we'll send a written proposal with the price, no strings attached." },
   },
   {
     q: { es: "¿Cuánto tarda?", en: "How long does it take?" },

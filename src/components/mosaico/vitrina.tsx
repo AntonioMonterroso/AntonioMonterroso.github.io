@@ -1,20 +1,29 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Boxes, ChevronLeft, ChevronRight, FileText, LayoutDashboard, MonitorSmartphone, Sheet, ShoppingBag, Workflow } from "lucide-react";
+import { Bot, Boxes, CalendarDays, Calculator, ChevronLeft, ChevronRight, FileText, FolderOpen, Gift, LayoutDashboard, MonitorSmartphone, Receipt, Sheet, ShoppingBag, Smartphone, Users, UtensilsCrossed, Workflow } from "lucide-react";
 import { usePrefs } from "@/components/prefs";
 import { PreviewWindow } from "@/components/mosaico/live-preview";
 
 const STEP = 4800;
 
 const tabs = [
-  { icon: MonitorSmartphone, es: "Páginas web", en: "Websites", d: { es: "Que explican lo que haces y te traen mensajes.", en: "That explain what you do and bring you messages." } },
-  { icon: ShoppingBag, es: "Tienda en línea", en: "Online store", d: { es: "Tu catálogo con carrito y pagos.", en: "Your catalog with cart and payments." } },
-  { icon: LayoutDashboard, es: "Paneles", en: "Admin panels", d: { es: "Ventas, clientes y pagos en un solo lugar.", en: "Sales, clients and payments in one place." } },
-  { icon: Sheet, es: "Excel y VBA", en: "Excel & VBA", d: { es: "Tu Excel de siempre, trabajando solo.", en: "Your usual Excel, running itself." } },
+  { icon: MonitorSmartphone, es: "Páginas web", en: "Websites", d: { es: "Explican lo que haces y te traen mensajes.", en: "They explain what you do and bring you messages." } },
+  { icon: ShoppingBag, es: "Tienda en línea", en: "Online store", d: { es: "Catálogo con carrito y pagos.", en: "Catalog with cart and payments." } },
+  { icon: UtensilsCrossed, es: "Menú digital", en: "Digital menu", d: { es: "Con código QR y pedidos.", en: "With a QR code and orders." } },
+  { icon: CalendarDays, es: "Citas y reservas", en: "Bookings", d: { es: "Tu cliente elige día y hora.", en: "Clients pick the day and time." } },
+  { icon: Calculator, es: "Cotizador", en: "Quote builder", d: { es: "Precios armados al momento.", en: "Prices built on the spot." } },
+  { icon: Gift, es: "Tarjeta de puntos", en: "Loyalty card", d: { es: "Sellos en la Wallet del celular.", en: "Stamps in the phone's wallet." } },
+  { icon: Smartphone, es: "Apps de celular", en: "Phone apps", d: { es: "Tu sistema en el teléfono.", en: "Your system on the phone." } },
+  { icon: FolderOpen, es: "Portal de clientes", en: "Client portal", d: { es: "Cada cliente ve lo suyo.", en: "Each client sees their own." } },
+  { icon: LayoutDashboard, es: "Paneles", en: "Admin panels", d: { es: "Ventas, clientes y pagos juntos.", en: "Sales, clients and payments together." } },
+  { icon: Sheet, es: "Excel y VBA", en: "Excel & VBA", d: { es: "Tu Excel, trabajando solo.", en: "Your Excel, running itself." } },
   { icon: Workflow, es: "ERP", en: "ERP", d: { es: "Toda tu empresa conectada.", en: "Your whole company, connected." } },
-  { icon: Boxes, es: "Inventario", en: "Inventory", d: { es: "Qué tienes, qué apartaron y qué se vendió.", en: "What you have, what's reserved, what sold." } },
+  { icon: Boxes, es: "Inventario", en: "Inventory", d: { es: "Qué tienes y qué se vendió.", en: "What you have and what sold." } },
+  { icon: Receipt, es: "Facturación FEL", en: "E-invoicing", d: { es: "Facturas sin entrar a la SAT.", en: "Invoices without the tax portal." } },
+  { icon: Users, es: "Planillas", en: "Payroll", d: { es: "Sueldos, IGSS y boletas.", en: "Salaries, social security, slips." } },
   { icon: FileText, es: "Reportes", en: "Reports", d: { es: "El reporte del mes en un clic.", en: "The monthly report in one click." } },
+  { icon: Bot, es: "Automatización", en: "Automation", d: { es: "Robots para tareas repetidas.", en: "Bots for repetitive tasks." } },
 ];
 
 /** Vitrina de la portada: servicios a la izquierda y la pantalla de ese servicio dibujándose a la derecha. */
@@ -85,9 +94,7 @@ export function Vitrina() {
         </button>
         <div className="vt-mini-mid" aria-live="polite">
           <b>{lang === "en" ? tabs[i].en : tabs[i].es}</b>
-          <span className="vt-mini-dots" aria-hidden="true">
-            {tabs.map((t, k) => <i key={t.es} data-on={k === i || undefined} />)}
-          </span>
+          <span className="vt-mini-count">{String(i + 1).padStart(2, "0")} / {tabs.length}</span>
         </div>
         <button type="button" className="vt-mini-btn" aria-label={lang === "en" ? "Next" : "Siguiente"} onClick={() => pick((i + 1) % tabs.length)}>
           <ChevronRight className="size-5" aria-hidden="true" />

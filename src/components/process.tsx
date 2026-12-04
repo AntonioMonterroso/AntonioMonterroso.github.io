@@ -15,8 +15,8 @@ export const steps = [
   {
     title: { es: "Diseñamos", en: "We design" },
     body: {
-      es: "Bocetos, colores, tipografía y el recorrido de cada pantalla. Tú lo apruebas antes de que escribamos una línea de código.",
-      en: "Sketches, colors, type and the flow of every screen. You sign off before we write a single line of code.",
+      es: "Diseñamos en pantalla los colores, la letra y el recorrido de cada página. Tú lo apruebas antes de programar.",
+      en: "We design the colors, type and flow of every screen on screen. You sign off before we code.",
     },
   },
   {

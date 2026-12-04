@@ -11,7 +11,7 @@ import {
   DEFAULT_PAGE, FALLBACK_EXTRAS, FALLBACK_PACKAGES, GOALS, PERIOD_LABEL, fetchPricing, linesFromPick, money, payOptions, recommendPkg, totals,
   type Extra, type Goal, type Page, type PayMode, type Pkg, type Pricing,
 } from "@/lib/pricing";
-import type { PricingTab } from "@/lib/pricing-nav";
+import { SHOW_PRICES, type PricingTab } from "@/lib/pricing-nav";
 
 const BUSINESS = ["Barbería o salón", "Restaurante o cafetería", "Tienda o comercio", "Servicios profesionales", "Iglesia u organización", "Otro"];
 const TINT = ["var(--pastel-a)", "var(--pastel-b)", "var(--pastel-c)", "var(--pastel-d)"];
@@ -58,7 +58,7 @@ export function PricingSection() {
     void fetchPricing().then((d) => alive && setData(d ?? "fail"));
     const onTab = (e: Event) => setTab((e as CustomEvent<PricingTab>).detail);
     window.addEventListener("mds-pricing", onTab);
-    if (location.hash === "#precios") setTab("precios");
+    if (SHOW_PRICES && location.hash === "#precios") setTab("precios");
     return () => { alive = false; window.removeEventListener("mds-pricing", onTab); };
   }, []);
 
@@ -94,7 +94,7 @@ export function PricingSection() {
   const tabs: { id: PricingTab; es: string; en: string }[] = [
     { id: "propuesta", es: "Mi propuesta", en: "My proposal" },
     { id: "ejemplos", es: "Ejemplos", en: "Examples" },
-    { id: "precios", es: "Precios", en: "Prices" },
+    ...(SHOW_PRICES ? [{ id: "precios" as PricingTab, es: "Precios", en: "Prices" }] : []),
   ];
 
   return (
@@ -106,8 +106,8 @@ export function PricingSection() {
         </h2>
         <p className="lead mt-5 max-w-[40rem]" data-reveal style={{ ["--d" as string]: "100ms" }}>
           <T
-            es="Cuéntanos de tu negocio y te preparamos una propuesta, mira ejemplos de problemas que ya resolvemos o ve directo a los precios. Sin compromiso."
-            en="Tell us about your business and we'll prepare a proposal, browse problems we've already solved, or go straight to the prices. No strings attached."
+            es={SHOW_PRICES ? "Cuéntanos de tu negocio y te preparamos una propuesta, mira ejemplos de problemas que ya resolvemos o ve directo a los precios. Sin compromiso." : "Cuéntanos de tu negocio y te preparamos una propuesta, o mira ejemplos de problemas que ya resolvemos. Sin compromiso."}
+            en={SHOW_PRICES ? "Tell us about your business and we'll prepare a proposal, browse problems we've already solved, or go straight to the prices. No strings attached." : "Tell us about your business and we'll prepare a proposal, or browse problems we've already solved. No strings attached."}
           />
         </p>
 
@@ -158,7 +158,7 @@ export function PricingSection() {
                     )}
                     <div className="px-box" style={{ background: "var(--pastel-b)" }}><b><T es="Lo que incluye" en="What's included" /></b><ul className="px-ticks">{rec.features.filter((f) => f.included).slice(0, 7).map((f, i) => <li key={i}><Check className="size-4" aria-hidden="true" />{f.text}</li>)}</ul></div>
 
-                    <details className="px-invest">
+                    {SHOW_PRICES && <details className="px-invest">
                       <summary><T es="Ver la inversión" en="See the investment" /></summary>
                       {rec.kind === "custom" ? (
                         <p>{rec.price_note ?? "Se cotiza"}. <T es="Primero conocemos tu caso y te preparamos una propuesta formal por escrito. Hasta entonces no pagas nada." en="First we get to know your case and prepare a written proposal. You pay nothing until then." /></p>
@@ -172,7 +172,7 @@ export function PricingSection() {
                           <p className="px-fine">{sum.once > 0 && <>{money(sum.once)} <T es="para empezar" en="to start" /></>}{sum.once > 0 && sum.month > 0 && " · "}{sum.month > 0 && <>{money(sum.month)} <T es="al mes" en="per month" /></>}. <T es="Puedes empezar cuando estés listo y ajustar lo que necesites." en="Start whenever you're ready and adjust whatever you need." /></p>
                         </>
                       )}
-                    </details>
+                    </details>}
                   </>
                 ) : (
                   <p className="lead mt-8"><T es="Cuéntanos tu idea y te preparamos una propuesta a tu medida." en="Tell us your idea and we'll prepare a proposal for you." /></p>
@@ -215,7 +215,7 @@ export function PricingSection() {
                 </dd>
               </div>
             </dl>
-            {rec && rec.kind === "closed" && rec.show_price !== false && (goals.length || forced || step === 3) ? (
+            {SHOW_PRICES && rec && rec.kind === "closed" && rec.show_price !== false && (goals.length || forced || step === 3) ? (
               <p className="px-ticket-total">
                 {sum.once > 0 && <span><b><CountUp value={sum.once} /></b> <T es="para empezar" en="to start" /></span>}
                 {sum.month > 0 && <span><b><CountUp value={sum.month} /></b> <T es="al mes" en="per month" /></span>}
@@ -249,7 +249,7 @@ export function PricingSection() {
         )}
 
         {/* ───────── Precios ───────── */}
-        {tab === "precios" && (
+        {SHOW_PRICES && tab === "precios" && (
           <div role="tabpanel" className="px-prices">
             <div className="px-prices-head">
               <div><h3 className="px-h3">{page.pricesTitle}</h3><p className="lead mt-2 max-w-[36rem]">{page.pricesSub}</p></div>

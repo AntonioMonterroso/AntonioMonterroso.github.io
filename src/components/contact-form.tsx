@@ -10,7 +10,8 @@ type Status = { kind: "error"; text: string } | { kind: "sent"; text: string } |
 // TODO: cambiar a Formspree o Supabase (tabla contact_leads) cuando quieras guardar los mensajes.
 // Por ahora el formulario arma el mensaje y lo abre en el correo o en WhatsApp del visitante.
 export function ContactForm() {
-  const { projectType, setProjectType, quoteSignal } = usePrefs();
+  const { projectType, setProjectType, quoteSignal, quoteNote } = usePrefs();
+  const msgRef = useRef<HTMLTextAreaElement>(null);
   const t = useT();
   const [status, setStatus] = useState<Status>(null);
   const [invalid, setInvalid] = useState<{ name?: boolean; message?: boolean }>({});
@@ -30,6 +31,16 @@ export function ContactForm() {
     clear(field)();
   };
   useEffect(() => () => clearTimeout(typingTimer.current), []);
+
+  const noteRef = useRef(quoteNote);
+  useEffect(() => { noteRef.current = quoteNote; }, [quoteNote]);
+  useEffect(() => {
+    const el = msgRef.current;
+    const note = noteRef.current.trim();
+    if (!quoteSignal || !el || !note) return;
+    el.value = note;
+    setLive((l) => ({ ...l, message: note }));
+  }, [quoteSignal]);
 
   // Al llegar desde un botón "Cotizar", el campo de tipo de proyecto se ilumina un momento:
   // así se nota que ya viene elegido. Espera a que termine el desplazamiento para que se vea.
@@ -168,6 +179,7 @@ export function ContactForm() {
       <div className="field sm:col-span-2">
         <label htmlFor="message">{t("Cuéntanos del proyecto", "Tell us about the project")}</label>
         <textarea
+          ref={msgRef}
           id="message"
           name="message"
           required

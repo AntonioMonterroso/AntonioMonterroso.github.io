@@ -171,13 +171,10 @@ export const projectTypes = [
 export type ProjectType = (typeof projectTypes)[number]["id"];
 
 export const palettes = [
-  { id: "crema", es: "Blanco", en: "White", ink: "#eef1f5", accent: "#1f3f72" },
-  { id: "salvia", es: "Salvia", en: "Sage", ink: "#f6faf4", accent: "#2f6a63" },
-  { id: "rosa", es: "Rosa", en: "Blush", ink: "#fdf6f3", accent: "#a4455f" },
-  { id: "lila", es: "Lila", en: "Lilac", ink: "#f8f6fd", accent: "#5b4bb0" },
-  { id: "marino", es: "Marino", en: "Navy", ink: "#07111f", accent: "#c8a96a" },
-  { id: "bosque", es: "Bosque", en: "Forest", ink: "#08120d", accent: "#c9a56b" },
-  { id: "vino", es: "Vino", en: "Wine", ink: "#14080c", accent: "#d2a77a" },
+  { id: "crema", es: "Blanco", en: "White", ink: "#eef1f5", accent: "#1f3f72", a2: "#4f8fe0" },
+  { id: "cielo", es: "Cielo", en: "Sky", ink: "#e8f3fc", accent: "#1769b8", a2: "#7cc4f2" },
+  { id: "marino", es: "Marino", en: "Navy", ink: "#07111f", accent: "#6cb4ff", a2: "#1f3f72" },
+  { id: "grafito", es: "Grafito", en: "Graphite", ink: "#15171b", accent: "#8fb8ff", a2: "#3b4350" },
 ] as const;
 
 export type PaletteId = (typeof palettes)[number]["id"];

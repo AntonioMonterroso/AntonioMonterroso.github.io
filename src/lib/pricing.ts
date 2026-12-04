@@ -151,7 +151,7 @@ export const FALLBACK_PACKAGES: Pkg[] = [
     features: [{ text: "Análisis de lo que necesitas", included: true }, { text: "Módulos a tu elección", included: true }, { text: "Instalación, adecuación y capacitación", included: true }, { text: "Soporte y garantía inicial", included: true }, { text: "Propuesta formal por escrito", included: true }] },
 ];
 export const FALLBACK_EXTRAS: Extra[] = [
-  { id: "fe1", name: "Dominio propio (.com)", detail: "Tu cliente entra escribiendo tunegocio.com. Se registra a tu nombre y se paga al registrador; ronda entre US$10 y US$11 al año.", amount: 85, period: "year", approx: true, published: true, position: 1 },
+  { id: "fe1", name: "Dominio propio (.com)", detail: "Tu cliente entra escribiendo tunegocio.com. Se registra a tu nombre y se paga al registrador; ronda los Q 150 al año.", amount: 150, period: "year", approx: true, published: true, position: 1 },
 ];
 
 // ───────── Seguimiento y pagos (página del cliente) ─────────

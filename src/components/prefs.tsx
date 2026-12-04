@@ -19,6 +19,8 @@ type Prefs = {
   requestQuote: (t?: ProjectType) => void;
   /** Sube cada vez que se pide una cotización; el formulario lo usa para señalar el campo que cambió. */
   quoteSignal: number;
+  quoteNote: string;
+  setQuoteNote: (s: string) => void;
 };
 
 const PrefsContext = createContext<Prefs | null>(null);
@@ -88,6 +90,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   );
   const [projectType, setProjectType] = useState<ProjectType>("web");
   const [quoteSignal, setQuoteSignal] = useState(0);
+  const [quoteNote, setQuoteNote] = useState("");
 
   const setLang = useCallback((l: Lang) => {
     if (document.documentElement.lang === l) return;
@@ -123,8 +126,8 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ lang, setLang, palette, setPalette, projectType, setProjectType, requestQuote, quoteSignal }),
-    [lang, setLang, palette, setPalette, projectType, requestQuote, quoteSignal],
+    () => ({ lang, setLang, palette, setPalette, projectType, setProjectType, requestQuote, quoteSignal, quoteNote, setQuoteNote }),
+    [lang, setLang, palette, setPalette, projectType, requestQuote, quoteSignal, quoteNote],
   );
 
   return <PrefsContext.Provider value={value}>{children}</PrefsContext.Provider>;

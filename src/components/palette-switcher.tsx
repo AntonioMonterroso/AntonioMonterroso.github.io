@@ -1,6 +1,7 @@
 "use client";
 
 import type { MouseEvent } from "react";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { palettes } from "@/lib/site";
 import { usePrefs, useT } from "@/components/prefs";
@@ -8,47 +9,32 @@ import { usePrefs, useT } from "@/components/prefs";
 export function PaletteSwitcher({ size = "sm", className }: { size?: "sm" | "lg"; className?: string }) {
   const { palette, setPalette } = usePrefs();
   const t = useT();
-  // El círculo nace en el centro de la muestra de color, se haya usado mouse, dedo o teclado
   const choose = (id: (typeof palettes)[number]["id"]) => (e: MouseEvent<HTMLButtonElement>) => {
-    const swatch = e.currentTarget.querySelector(".swatch") ?? e.currentTarget;
+    const swatch = e.currentTarget.querySelector(".pv") ?? e.currentTarget;
     const r = swatch.getBoundingClientRect();
     setPalette(id, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
   };
   return (
-    <div role="group" aria-label={t("Colores de la página", "Page colors")} className={cn("flex items-center", className)}>
-      {palettes.map((p) =>
-        size === "sm" ? (
-          <button
-            key={p.id}
-            type="button"
-            className="swatch-hit"
-            aria-pressed={palette === p.id}
-            aria-label={t(`Paleta ${p.es}`, `${p.en} palette`)}
-            onClick={choose(p.id)}
-          >
-            <span
-              className="swatch"
-              aria-hidden="true"
-              style={{ background: `linear-gradient(135deg, ${p.accent} 50%, ${p.ink} 50%)` }}
-            />
-          </button>
-        ) : (
-          <button
-            key={p.id}
-            type="button"
-            aria-pressed={palette === p.id}
-            onClick={choose(p.id)}
-            className="group flex min-h-11 items-center gap-3 rounded-full border border-[var(--line)] py-2 pr-5 pl-2 text-[length:var(--step--1)] transition-[border-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] aria-pressed:border-[var(--brass)]"
-          >
-            <span
-              className="swatch !size-8"
-              aria-hidden="true"
-              style={{ background: `linear-gradient(135deg, ${p.accent} 50%, ${p.ink} 50%)` }}
-            />
-            {t(p.es, p.en)}
-          </button>
-        ),
-      )}
+    <div role="group" aria-label={t("Colores de la página", "Page colors")} className={cn("pvs", size === "lg" ? "pvs-lg" : "pvs-sm", className)}>
+      {palettes.map((p) => (
+        <button
+          key={p.id}
+          type="button"
+          className="pv-opt"
+          aria-pressed={palette === p.id}
+          aria-label={size === "sm" ? t(`Colores ${p.es}`, `${p.en} colors`) : undefined}
+          onClick={choose(p.id)}
+        >
+          <span className="pv" aria-hidden="true" style={{ ["--pv-ink" as string]: p.ink, ["--pv-ac" as string]: p.accent, ["--pv-a2" as string]: p.a2 }}>
+            <i className="pv-bar" />
+            <i className="pv-l1" />
+            <i className="pv-l2" />
+            <i className="pv-btn" />
+            <b className="pv-check"><Check aria-hidden="true" /></b>
+          </span>
+          <span className="pv-name">{t(p.es, p.en)}</span>
+        </button>
+      ))}
     </div>
   );
 }

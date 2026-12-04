@@ -4,10 +4,10 @@ import { T } from "@/components/t";
 import { Split } from "@/components/split";
 import { PricingSection } from "@/components/pricing-section";
 import { ContactForm } from "@/components/contact-form";
-import { steps } from "@/components/process";
+import { ProcessShow } from "@/components/mosaico/process-show";
 import { values } from "@/components/values";
 import { SectionHead } from "@/components/mosaico/section-head";
-import { bocetoAcuarela, laptopEntrega } from "@/lib/images";
+import { laptopEntrega } from "@/lib/images";
 import { site, whatsappLink } from "@/lib/site";
 
 export function MosaicoProcess() {
@@ -17,31 +17,9 @@ export function MosaicoProcess() {
         <SectionHead
           id="proceso-title"
           kicker={<T es="Cómo trabajamos" en="How we work" />}
-          title={<T es={<Split text="Todo empieza con un boceto a mano." mark="mano" />} en={<Split text="Everything starts with a hand sketch." mark="sketch" />} />}
-          aside={
-            <p className="mo-lead">
-              <T
-                es="Antes de programar, dibujamos. Corregir un papel sale mucho más barato que corregir un sistema, y así ves tu proyecto desde el primer día."
-                en="Before we code, we draw. Fixing paper is far cheaper than fixing software, and you get to see your project from day one."
-              />
-            </p>
-          }
+          title={<T es={<Split text="De tu idea a tu sistema, paso a paso." mark="paso" />} en={<Split text="From your idea to your system, step by step." mark="step" />} />}
         />
-        <figure className="mo-tile mo-s-5 mo-proc-photo">
-          <Image src={bocetoAcuarela.src} width={bocetoAcuarela.width} height={bocetoAcuarela.height} alt="Bocetos a mano de tres pantallas de una página web, pintados con acuarela" sizes="(min-width: 1024px) 40vw, 100vw" />
-          <figcaption><T es="Así se ve un proyecto el primer día." en="This is what a project looks like on day one." /></figcaption>
-        </figure>
-        <ol className="mo-s-7 mo-steps">
-          {steps.map((s, i) => (
-            <li key={s.title.es} className={`mo-tile mo-step ${s.highlight ? "mo-accent" : ""}`} data-reveal data-spot data-tilt style={{ ["--d" as string]: `${i * 60}ms` }}>
-              <span className="mo-step-n">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <h3 className="mo-h4"><T es={s.title.es} en={s.title.en} /></h3>
-                <p><T es={s.body.es} en={s.body.en} /></p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <ProcessShow />
       </div>
     </section>
   );
@@ -52,13 +30,13 @@ export function MosaicoPricing() {
     <div className="mo-sec mo-pricing-wrap">
       <div className="mo-grid">
         <SectionHead
-          kicker={<T es="Precios y propuestas" en="Pricing & proposals" />}
+          kicker={<T es="Propuestas" en="Proposals" />}
           title={<T es={<Split text="Elige con calma. Te proponemos lo que te convenga." mark="calma" />} en={<Split text="Take your time. We'll propose what suits you." mark="time" />} />}
           aside={
             <p className="mo-lead">
               <T
-                es="Cuéntanos de tu negocio y te preparamos una propuesta, mira ejemplos de problemas que ya resolvemos o ve directo a los precios. Sin compromiso."
-                en="Tell us about your business and we'll prepare a proposal, browse problems we've already solved, or go straight to the prices. No strings attached."
+                es="Cuéntanos de tu negocio y te preparamos una propuesta, o mira ejemplos de problemas que ya resolvemos. Sin compromiso."
+                en="Tell us about your business and we'll prepare a proposal, or browse problems we've already solved. No strings attached."
               />
             </p>
           }

@@ -1,13 +1,14 @@
 "use client";
 
 import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import { BarChart3, Boxes, FileText, LayoutDashboard, Package, Plus, ShoppingBag, ShoppingCart, Sheet, Users, Wallet } from "lucide-react";
+import { BadgeCheck, BarChart3, Bell, Bot, Boxes, Calculator, CalendarDays, Check, Clock, Download, FileText, FolderOpen, LayoutDashboard, Package, Plus, Receipt, Send, ShoppingBag, ShoppingCart, Sheet, Users, UtensilsCrossed, Wallet } from "lucide-react";
 
 /** Escalón de la animación: cada pieza entra un poco después de la anterior. */
 const st = (i: number) => ({ ["--i" as string]: i }) as CSSProperties;
 
-export const scenes: { url: string; es: string; en: string; draw: () => ReactNode }[] = [
-  {
+type Scene = { url: string; es: string; en: string; draw: () => ReactNode };
+
+const web: Scene = {
     url: "tuempresa.com",
     es: "Una página web que vende",
     en: "A website that sells",
@@ -30,8 +31,8 @@ export const scenes: { url: string; es: string; en: string; draw: () => ReactNod
         </div>
       </div>
     ),
-  },
-  {
+  };
+const shop: Scene = {
     url: "tienda.tuempresa.com",
     es: "Una tienda en línea",
     en: "An online store",
@@ -57,8 +58,8 @@ export const scenes: { url: string; es: string; en: string; draw: () => ReactNod
         </div>
       </div>
     ),
-  },
-  {
+  };
+const panel: Scene = {
     url: "panel.tuempresa.com",
     es: "Un panel administrativo",
     en: "An admin panel",
@@ -83,8 +84,8 @@ export const scenes: { url: string; es: string; en: string; draw: () => ReactNod
         </div>
       </div>
     ),
-  },
-  {
+  };
+const xls: Scene = {
     url: "Ventas.xlsm",
     es: "Excel que trabaja solo",
     en: "Excel that runs itself",
@@ -98,8 +99,8 @@ export const scenes: { url: string; es: string; en: string; draw: () => ReactNod
         </div>
       </div>
     ),
-  },
-  {
+  };
+const erp: Scene = {
     url: "erp.tuempresa.com",
     es: "Un ERP completo",
     en: "A full ERP",
@@ -118,8 +119,8 @@ export const scenes: { url: string; es: string; en: string; draw: () => ReactNod
         ))}
       </div>
     ),
-  },
-  {
+  };
+const inv: Scene = {
     url: "inventario.tuempresa.com",
     es: "Control de inventario",
     en: "Inventory control",
@@ -135,8 +136,8 @@ export const scenes: { url: string; es: string; en: string; draw: () => ReactNod
         ))}
       </div>
     ),
-  },
-  {
+  };
+const rep: Scene = {
     url: "Reporte mensual.pdf",
     es: "Reportes en un clic",
     en: "One-click reports",
@@ -154,8 +155,193 @@ export const scenes: { url: string; es: string; en: string; draw: () => ReactNod
         <span className="lv-pill lv-in" style={st(7)} data-target><FileText size={12} aria-hidden /> Descargar PDF</span>
       </div>
     ),
-  },
-];
+  };
+
+const menu: Scene = {
+  url: "menu.turestaurante.com",
+  es: "Un menú digital",
+  en: "A digital menu",
+  draw: () => (
+    <div className="lv-menu">
+      <div className="lv-qr lv-in" style={st(0)}>
+        {Array.from({ length: 49 }, (_, k) => (
+          <i key={k} data-on={[0, 1, 2, 4, 5, 6, 7, 13, 14, 20, 9, 11, 17, 23, 25, 31, 33, 35, 39, 41, 42, 43, 44, 46, 47, 48, 28, 34, 22, 16].includes(k) || undefined} />
+        ))}
+      </div>
+      <div className="lv-menu-list">
+        {[0, 1, 2].map((k) => (
+          <div key={k} className="lv-dish lv-in" style={st(1 + k)}>
+            <div className="lv-thumb" />
+            <span className="lv-bar" />
+            <b />
+          </div>
+        ))}
+        <span className="lv-pill lv-in" style={st(5)} data-target><UtensilsCrossed size={12} aria-hidden /> Pedir</span>
+      </div>
+    </div>
+  ),
+};
+
+const citas: Scene = {
+  url: "citas.tuempresa.com",
+  es: "Citas en línea",
+  en: "Online booking",
+  draw: () => (
+    <div className="lv-cal">
+      <div className="lv-month lv-in" style={st(0)}>
+        <div className="lv-cal-head"><CalendarDays size={14} aria-hidden /><span className="lv-bar lv-bar-sm" /></div>
+        <div className="lv-days">
+          {Array.from({ length: 28 }, (_, k) => (
+            <i key={k} data-on={k === 17 || undefined} data-off={[0, 6, 7, 13, 14, 20, 21, 27].includes(k) || undefined} />
+          ))}
+        </div>
+      </div>
+      <div className="lv-slots">
+        {["9:00", "10:30", "12:00", "15:30"].map((h, k) => (
+          <span key={h} className="lv-slot lv-in" style={st(1 + k)} data-on={k === 1 || undefined}><Clock size={11} aria-hidden /> {h}</span>
+        ))}
+        <span className="lv-pill lv-in" style={st(6)} data-target><Check size={12} aria-hidden /> Reservar</span>
+      </div>
+    </div>
+  ),
+};
+
+const cotiza: Scene = {
+  url: "cotiza.tuempresa.com",
+  es: "Un cotizador",
+  en: "A quote builder",
+  draw: () => (
+    <div className="lv-quote">
+      <div className="lv-opts">
+        {[true, false, true, true].map((on, k) => (
+          <div key={k} className="lv-opt lv-in" style={st(k)} data-on={on || undefined}>
+            <i>{on ? <Check size={10} aria-hidden /> : null}</i>
+            <span className="lv-bar" />
+          </div>
+        ))}
+      </div>
+      <div className="lv-total lv-in" style={st(4)}>
+        <Calculator size={14} aria-hidden />
+        <span className="lv-bar lv-bar-sm" />
+        <span className="lv-bar lv-bar-num" />
+        <span className="lv-pill" data-target><Send size={12} aria-hidden /> Enviar</span>
+      </div>
+    </div>
+  ),
+};
+
+const puntos: Scene = {
+  url: "Tarjeta de puntos",
+  es: "Tarjeta de puntos",
+  en: "Loyalty card",
+  draw: () => (
+    <div className="lv-loyal">
+      <div className="lv-card-w lv-in" style={st(0)}>
+        <div className="lv-card-top"><i /><span className="lv-bar lv-bar-sm" /></div>
+        <div className="lv-stamps">
+          {Array.from({ length: 8 }, (_, k) => (
+            <i key={k} className="lv-in" style={st(1 + k)} data-on={k < 5 || undefined}>{k < 5 ? <Check size={10} aria-hidden /> : null}</i>
+          ))}
+        </div>
+      </div>
+      <span className="lv-pill lv-in" style={st(9)} data-target><Wallet size={12} aria-hidden /> Agregar a Wallet</span>
+    </div>
+  ),
+};
+
+const app: Scene = {
+  url: "App de tu negocio",
+  es: "Una app para el celular",
+  en: "A phone app",
+  draw: () => (
+    <div className="lv-app">
+      <div className="lv-phone lv-in" style={st(0)}>
+        <span className="lv-bar lv-bar-sm" />
+        {[0, 1, 2].map((k) => (
+          <div key={k} className="lv-phone-card lv-in" style={st(1 + k)}><i /><span className="lv-bar" /></div>
+        ))}
+      </div>
+      <div className="lv-toast lv-in" style={st(5)} data-target>
+        <Bell size={13} aria-hidden />
+        <span><b>Nuevo pedido</b><span className="lv-bar" /></span>
+      </div>
+    </div>
+  ),
+};
+
+const portal: Scene = {
+  url: "portal.tuempresa.com",
+  es: "Un portal para tus clientes",
+  en: "A client portal",
+  draw: () => (
+    <div className="lv-inv">
+      <div className="lv-inv-head lv-in" style={st(0)}><FolderOpen size={14} aria-hidden /><span className="lv-bar lv-bar-sm" /><i className="lv-avatar" /></div>
+      {[0, 1, 2, 3].map((k) => (
+        <div key={k} className="lv-row lv-in" style={st(1 + k)}>
+          <FileText size={15} aria-hidden className="lv-row-ico" />
+          <span className="lv-bar" />
+          <span className="lv-dl" data-target={k === 1 ? "" : undefined}><Download size={12} aria-hidden /></span>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+const fel: Scene = {
+  url: "Factura FEL",
+  es: "Facturación electrónica",
+  en: "E-invoicing",
+  draw: () => (
+    <div className="lv-rep">
+      <div className="lv-doc lv-in" style={st(0)}>
+        <div className="lv-doc-head"><Receipt size={14} aria-hidden /><span className="lv-bar lv-bar-sm" /><em className="lv-badge lv-in" style={st(6)}><BadgeCheck size={11} aria-hidden /> FEL</em></div>
+        {[0, 1, 2].map((k) => (
+          <div key={k} className="lv-line-item lv-in" style={st(1 + k)}><span className="lv-bar" /><b /></div>
+        ))}
+        <div className="lv-line-item lv-line-total lv-in" style={st(4)}><span className="lv-bar lv-bar-sm" /><b /></div>
+      </div>
+      <span className="lv-pill lv-in" style={st(7)} data-target><Send size={12} aria-hidden /> Enviar al cliente</span>
+    </div>
+  ),
+};
+
+const planilla: Scene = {
+  url: "Planilla del mes",
+  es: "Planillas",
+  en: "Payroll",
+  draw: () => (
+    <div className="lv-inv">
+      <div className="lv-inv-head lv-in" style={st(0)}><Users size={14} aria-hidden /><span className="lv-bar lv-bar-sm" /><b data-target>Generar boletas</b></div>
+      {[0, 1, 2, 3].map((k) => (
+        <div key={k} className="lv-row lv-row-pay lv-in" style={st(1 + k)}>
+          <i className="lv-dot lv-dot-round" />
+          <span className="lv-bar" />
+          <span className="lv-bar lv-bar-sm" />
+          <em className="lv-state lv-state-i">IGSS</em>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+const robot: Scene = {
+  url: "Tareas automáticas",
+  es: "Automatización",
+  en: "Automation",
+  draw: () => (
+    <div className="lv-inv">
+      <div className="lv-inv-head lv-in" style={st(0)}><Bot size={15} aria-hidden /><span className="lv-bar lv-bar-sm" /><b data-target>▶ Iniciar</b></div>
+      {[2, 4, 6, 8].map((d, k) => (
+        <div key={k} className="lv-row lv-row-task" data-last={k === 3 || undefined}>
+          <span className="lv-tick" style={st(d)}><Check size={11} aria-hidden /></span>
+          <span className="lv-bar lv-in" style={st(k)} />
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+export const scenes: Scene[] = [web, shop, menu, citas, cotiza, puntos, app, portal, panel, xls, erp, inv, fel, planilla, rep, robot];
 
 /** Ventana de navegador que dibuja la escena `i`; un cursor va y «hace clic» en el botón de la escena. */
 export function PreviewWindow({ i, label }: { i: number; label: string }) {
