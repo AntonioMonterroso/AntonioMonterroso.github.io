@@ -306,7 +306,20 @@ export function PricingSection() {
               </div>
               </>
             )}
-            {rubro && extras.length > 0 && closed.length > 0 && <p className="px-extras"><b><T es="Extras:" en="Extras:" /></b> {extras.map((e) => `${e.name} ${e.approx ? "≈ " : ""}${money(e.amount * mul)} ${PERIOD_LABEL[e.period].es}`).join(" · ")}</p>}
+            {rubro && extras.length > 0 && closed.length > 0 && (
+              <div className="px-extras">
+                <p className="px-extras-title"><b><T es="Extras que puedes sumar" en="Extras you can add" /></b></p>
+                <ul className="px-extras-list">
+                  {extras.map((e) => (
+                    <li key={e.id}>
+                      <span className="px-extra-name">{e.name}</span>
+                      <span className="px-extra-price">{e.approx ? "≈ " : ""}{money(e.amount * mul)} <small><T es={PERIOD_LABEL[e.period].es} en={PERIOD_LABEL[e.period].en} /></small></span>
+                      {e.detail && <span className="px-extra-detail">{e.detail}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <p className="px-fine mt-4">{page.footer}</p>
           </div>
         )}
