@@ -708,11 +708,11 @@ body:has(main.mo) {
     radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--accent2, var(--brass)) 22%, transparent), transparent 55%),
     linear-gradient(150deg, var(--brass), color-mix(in oklab, var(--brass) 72%, var(--snow)));
 }
-.mo-kicker { color: var(--brass); }
+.mo-kicker { color: var(--mark, var(--brass)); }
 .mo-kicker::before { content: ""; width: 1.4rem; height: 2px; border-radius: 2px; background: var(--accent2, var(--brass)); }
 .mo-t-title .mo-kicker::before, .mo-accent .mo-kicker::before, .mo-inverse .mo-kicker::before { display: none; }
-.mo-num, .mo-step-n { color: var(--accent2, var(--brass)); }
-.mo-step-n { background: color-mix(in oklab, var(--accent2, var(--brass)) 14%, var(--deep)); }
+.mo-num, .mo-step-n { color: var(--mark, color-mix(in oklab, var(--accent2, var(--brass)) 45%, var(--snow))); }
+.mo-step-n { background: color-mix(in oklab, var(--mark, var(--accent2, var(--brass))) 12%, var(--deep)); }
 .mo-inverse .mo-big-n { color: color-mix(in oklab, var(--accent2, var(--brass)) 30%, transparent); }
 .mo-accent .mo-big-n { color: rgb(255 255 255 / 0.14); }
 .mo-tags li { background: color-mix(in oklab, var(--brass) 9%, var(--deep)); }
@@ -1248,7 +1248,7 @@ html.js .mo-art-host[data-visible] .art .art-node { animation: art-pulse 2.8s va
 [data-palette="ciruela"] .mm { --snow: #221026; --deep: #fbf3fc; }
 [data-palette="carbon"] .mm { --snow: #17171a; --deep: #f6f6f8; }
 [data-palette="grafito"] .mm { --snow: #1c1f24; --deep: #f3f5f8; }
-[data-palette="eucanoche"] .mm { --snow: #131d1a; --deep: #eef4f1; }
+[data-palette="eucanoche"] .mm { --snow: #1a1d1a; --deep: #f2ece2; }
 @media (max-width: 639px) {
   [data-palette="marino"] .mh-bar { --snow: #0b1a2e; --deep: #f2f6fb; }
   [data-palette="medianoche"] .mh-bar { --snow: #111330; --deep: #f3f3fc; }
@@ -1257,7 +1257,7 @@ html.js .mo-art-host[data-visible] .art .art-node { animation: art-pulse 2.8s va
   [data-palette="ciruela"] .mh-bar { --snow: #221026; --deep: #fbf3fc; }
   [data-palette="carbon"] .mh-bar { --snow: #17171a; --deep: #f6f6f8; }
   [data-palette="grafito"] .mh-bar { --snow: #1c1f24; --deep: #f3f5f8; }
-  [data-palette="eucanoche"] .mh-bar { --snow: #131d1a; --deep: #eef4f1; }
+  [data-palette="eucanoche"] .mh-bar { --snow: #1a1d1a; --deep: #f2ece2; }
 }
 
 /* animaciones v2 */
@@ -1411,3 +1411,5 @@ main#main.mo > .mo-band .mo-tile.mo-accent { box-shadow: 0 0 0 1px color-mix(in 
     main#main.mo > .mo-band.mo-band-full { animation-name: mo-funde-full; animation-range: entry 10% cover 70%; }
   }
 }
+[data-palette="eucalipto"] .mo-hero-dark { background: radial-gradient(70% 90% at 92% 8%, color-mix(in oklab, var(--mark) 55%, transparent), transparent 62%), radial-gradient(55% 70% at 8% 100%, color-mix(in oklab, var(--accent2) 24%, transparent), transparent 60%), #173a2d; border-color: #173a2d; }
+[data-palette="eucalipto"] .mo-hero-dark .mo-kicker, [data-palette="eucalipto"] .mo-hero-dark .mo-h1 em { color: #e3c999; }
