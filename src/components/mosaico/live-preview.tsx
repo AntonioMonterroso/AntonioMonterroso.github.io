@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { BadgeCheck, BarChart3, Bell, Bot, Boxes, Calculator, CalendarDays, Check, Clock, Download, FileText, FolderOpen, LayoutDashboard, Package, Plus, Receipt, Send, ShoppingBag, ShoppingCart, Sheet, Users, UtensilsCrossed, Wallet } from "lucide-react";
 
 /** Escalón de la animación: cada pieza entra un poco después de la anterior. */
@@ -362,9 +362,21 @@ export const scenes: Scene[] = [web, shop, menu, citas, cotiza, puntos, app, por
 
 /** Ventana de navegador que dibuja la escena `i`; un cursor va y «hace clic» en el botón de la escena. */
 export function PreviewWindow({ i, label, lang }: { i: number; label: string; lang: string }) {
-  const sc = scenes[i];
+  const [cur, setCur] = useState(i);
+  const [old, setOld] = useState<number | null>(null);
+  if (i !== cur) {
+    setOld(cur);
+    setCur(i);
+  }
+  const sc = scenes[cur];
   const stage = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (old === null) return;
+    const t = setTimeout(() => setOld(null), 420);
+    return () => clearTimeout(t);
+  }, [old, cur]);
 
   useLayoutEffect(() => {
     const st = stage.current;
@@ -382,21 +394,31 @@ export function PreviewWindow({ i, label, lang }: { i: number; label: string; la
     const ro = new ResizeObserver(place);
     ro.observe(st);
     return () => ro.disconnect();
-  }, [i]);
+  }, [cur]);
+
+  const shown = old === null || old === cur ? [cur] : [old, cur];
 
   return (
     <figure className="lv" aria-label={label}>
       <div className="lv-chrome">
         <span className="lv-dots" aria-hidden="true"><i /><i /><i /></span>
-        <span className="lv-url">{sc.url}</span>
+        <span className="lv-url" key={cur}>{sc.url}</span>
         <span className="lv-live"><i aria-hidden="true" />{label}</span>
       </div>
-      <div className="lv-stage" key={i} ref={stage}>
-        {sc.draw()}
-        <span className="lv-cursor" ref={cursor} aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L9.6 19z" /></svg>
-        </span>
-        <span className="lv-done" aria-hidden="true"><i><Check size={11} /></i>{lang === "en" ? sc.ok.en : sc.ok.es}</span>
+      <div className="lv-body">
+        {shown.map((k) => {
+          const on = k === cur;
+          const s = scenes[k];
+          return (
+            <div className={on ? "lv-stage" : "lv-stage lv-leave"} key={k} ref={on ? stage : undefined} aria-hidden={on ? undefined : true}>
+              {s.draw()}
+              <span className="lv-cursor" ref={on ? cursor : undefined} aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L9.6 19z" /></svg>
+              </span>
+              <span className="lv-done" aria-hidden="true"><i><Check size={11} /></i>{lang === "en" ? s.ok.en : s.ok.es}</span>
+            </div>
+          );
+        })}
       </div>
     </figure>
   );

@@ -587,13 +587,13 @@ html.js .mo-proj[data-reveal][data-visible] { transition: opacity 200ms ease, tr
   border-radius: 1.1rem;
   text-align: left;
   color: var(--mist);
-  transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease-out);
+  transition: background-color 320ms var(--ease-out), color 320ms var(--ease-out), transform 160ms var(--ease-out);
   overflow: hidden;
 }
 .vt-tab:active { transform: scale(0.985); }
 .vt-tab[aria-selected="true"] { background: var(--navy); color: var(--snow); }
 @media (hover: hover) and (pointer: fine) { .vt-tab:hover { color: var(--snow); } }
-.vt-ico { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 0.85rem; background: var(--navy); color: var(--brass); transition: background-color 200ms ease, color 200ms ease; }
+.vt-ico { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 0.85rem; background: var(--navy); color: var(--brass); transition: background-color 320ms var(--ease-out), color 320ms var(--ease-out); }
 .vt-tab[aria-selected="true"] .vt-ico { background: var(--brass); color: var(--brass-ink); }
 .vt-txt b { display: block; font-family: var(--font-display), sans-serif; font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; }
 .vt-txt small { display: block; font-size: 0.86rem; line-height: 1.4; margin-top: 0.15rem; opacity: 0.85; }
@@ -1420,4 +1420,12 @@ main#main.mo > .mo-band .mo-tile.mo-accent { box-shadow: 0 0 0 1px color-mix(in 
 @keyframes lv-done-fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .lv-done { animation: lv-done-fade 300ms linear 1380ms both; }
+}
+
+.lv-body { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.lv-stage.lv-leave { position: absolute; inset: 0; z-index: 5; pointer-events: none; animation: lv-leave 340ms var(--ease-out) forwards; }
+@keyframes lv-leave { to { opacity: 0; filter: blur(6px); transform: scale(0.985); } }
+.lv-url { animation: lv-swap 350ms var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  .lv-stage.lv-leave { animation: lv-done-fade 250ms linear reverse forwards; }
 }
