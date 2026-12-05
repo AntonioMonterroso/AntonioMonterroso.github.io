@@ -1380,7 +1380,7 @@ main#main.mo > * + *, main#main.mo > .mo-hero + * { margin-top: 0; padding-top: 
 .mo-band:not(.mo-band-cont) { --de: var(--ink); --m: var(--band-mid); --a: var(--band); }
 .mo-unband { --de: var(--band); --m: var(--band-mid); --a: var(--ink); }
 main#main.mo > .mo-band, .mo-footer.mo-band { background: var(--band); }
-main#main.mo > .mo-band:not(.mo-band-cont), main#main.mo > .mo-unband, .mo-footer.mo-band { background: linear-gradient(180deg, var(--de) 0.00%, color-mix(in oklab, var(--de) 95.7%, var(--m)) 6.25%, color-mix(in oklab, var(--de) 84.4%, var(--m)) 12.50%, color-mix(in oklab, var(--de) 68.4%, var(--m)) 18.75%, color-mix(in oklab, var(--de) 50.0%, var(--m)) 25.00%, color-mix(in oklab, var(--de) 31.6%, var(--m)) 31.25%, color-mix(in oklab, var(--de) 15.6%, var(--m)) 37.50%, color-mix(in oklab, var(--de) 4.3%, var(--m)) 43.75%, var(--m) 50.00%, color-mix(in oklab, var(--m) 95.7%, var(--a)) 56.25%, color-mix(in oklab, var(--m) 84.4%, var(--a)) 62.50%, color-mix(in oklab, var(--m) 68.4%, var(--a)) 68.75%, color-mix(in oklab, var(--m) 50.0%, var(--a)) 75.00%, color-mix(in oklab, var(--m) 31.6%, var(--a)) 81.25%, color-mix(in oklab, var(--m) 15.6%, var(--a)) 87.50%, color-mix(in oklab, var(--m) 4.3%, var(--a)) 93.75%, var(--a) 100.00%) top / 100% var(--funde) no-repeat, var(--a); }
+main#main.mo > .mo-band:not(.mo-band-cont), main#main.mo > .mo-unband, .mo-footer.mo-band { background: linear-gradient(180deg, var(--de) 0%, var(--de) var(--p0), color-mix(in oklab, var(--de) 84.4%, var(--m)) calc(var(--p0) + (var(--p1) - var(--p0)) * 0.25), color-mix(in oklab, var(--de) 50.0%, var(--m)) calc(var(--p0) + (var(--p1) - var(--p0)) * 0.5), color-mix(in oklab, var(--de) 15.6%, var(--m)) calc(var(--p0) + (var(--p1) - var(--p0)) * 0.75), var(--m) var(--p1), color-mix(in oklab, var(--m) 84.4%, var(--a)) calc(var(--p1) + (var(--p2) - var(--p1)) * 0.25), color-mix(in oklab, var(--m) 50.0%, var(--a)) calc(var(--p1) + (var(--p2) - var(--p1)) * 0.5), color-mix(in oklab, var(--m) 15.6%, var(--a)) calc(var(--p1) + (var(--p2) - var(--p1)) * 0.75), var(--a) var(--p2), var(--a) 100%) top / 100% var(--funde) no-repeat, var(--a); }
 main#main.mo > .mo-band:not(.mo-band-cont):not(.mo-band-full), main#main.mo > .mo-unband, .mo-footer.mo-band { padding-top: calc(var(--mo-sec-gap) + var(--funde-pad)); }
 main#main.mo > .mo-band.mo-band-full { padding-top: var(--mo-gap); padding-bottom: clamp(2rem, 1rem + 3vw, 4rem); background-size: 100% 100%, auto; }
 main#main.mo > .mo-band.mo-band-full .mo-grid { row-gap: var(--mo-gap); }
@@ -1398,3 +1398,16 @@ main#main.mo > .mo-sec:is(.mo-band, .mo-unband), .mo-footer.mo-band { border-top
   :root { --mo-sec-gap: 4.25rem; }
 }
 main#main.mo > .mo-band .mo-tile.mo-accent { box-shadow: 0 0 0 1px color-mix(in oklab, var(--band-ink) 22%, transparent); }
+@property --p0 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --p1 { syntax: "<percentage>"; inherits: false; initial-value: 50%; }
+@property --p2 { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+:root[data-palette="eucalipto"] { --band: #173a2d; --band-mid: #4f8f75; }
+:root[data-palette="eucanoche"] { --band: #12302a; --band-mid: #163a31; }
+@keyframes mo-funde { from { --p0: 18%; --p1: 62%; --p2: 100%; } to { --p0: 0%; --p1: 34%; --p2: 78%; } }
+@keyframes mo-funde-full { from { --p0: 22%; --p1: 66%; --p2: 100%; } to { --p0: 0%; --p1: 30%; --p2: 72%; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main#main.mo > .mo-band:not(.mo-band-cont), main#main.mo > .mo-unband, .mo-footer.mo-band { animation: mo-funde linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+    main#main.mo > .mo-band.mo-band-full { animation-name: mo-funde-full; animation-range: entry 10% cover 70%; }
+  }
+}
