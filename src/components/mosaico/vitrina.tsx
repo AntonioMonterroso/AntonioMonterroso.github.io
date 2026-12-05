@@ -97,7 +97,7 @@ export function Vitrina() {
         </button>
       </div>
       <div id="vt-panel" role="tabpanel" aria-labelledby={`vt-tab-${i}`} className="vt-panel">
-        <PreviewWindow i={i} label={lang === "en" ? "Live" : "En vivo"} />
+        <PreviewWindow i={i} lang={lang} label={lang === "en" ? "Live" : "En vivo"} />
       </div>
     </div>
   );

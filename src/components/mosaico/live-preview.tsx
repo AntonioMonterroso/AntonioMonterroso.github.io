@@ -6,12 +6,13 @@ import { BadgeCheck, BarChart3, Bell, Bot, Boxes, Calculator, CalendarDays, Chec
 /** Escalón de la animación: cada pieza entra un poco después de la anterior. */
 const st = (i: number) => ({ ["--i" as string]: i }) as CSSProperties;
 
-type Scene = { url: string; es: string; en: string; draw: () => ReactNode };
+type Scene = { url: string; es: string; en: string; ok: { es: string; en: string }; draw: () => ReactNode };
 
 const web: Scene = {
     url: "tuempresa.com",
     es: "Una página web que vende",
     en: "A website that sells",
+    ok: { es: "Pedido recibido", en: "Order received" },
     draw: () => (
       <div className="lv-web">
         <div className="lv-nav lv-in" style={st(0)}><i /><span /><span /><span /><b /></div>
@@ -36,6 +37,7 @@ const shop: Scene = {
     url: "tienda.tuempresa.com",
     es: "Una tienda en línea",
     en: "An online store",
+    ok: { es: "Agregado al carrito", en: "Added to cart" },
     draw: () => (
       <div className="lv-shop">
         <div className="lv-shop-head lv-in" style={st(0)}>
@@ -63,6 +65,7 @@ const panel: Scene = {
     url: "panel.tuempresa.com",
     es: "Un panel administrativo",
     en: "An admin panel",
+    ok: { es: "Inventario abierto", en: "Inventory opened" },
     draw: () => (
       <div className="lv-panel">
         <aside className="lv-side lv-in" style={st(0)}>
@@ -89,6 +92,7 @@ const xls: Scene = {
     url: "Ventas.xlsm",
     es: "Excel que trabaja solo",
     en: "Excel that runs itself",
+    ok: { es: "Reporte generado", en: "Report generated" },
     draw: () => (
       <div className="lv-xls">
         <div className="lv-xls-bar lv-in" style={st(0)}><Sheet size={13} aria-hidden /> <span className="lv-macro" data-target>▶ Generar reporte</span></div>
@@ -104,6 +108,7 @@ const erp: Scene = {
     url: "erp.tuempresa.com",
     es: "Un ERP completo",
     en: "A full ERP",
+    ok: { es: "Todo sincronizado", en: "Everything synced" },
     draw: () => (
       <div className="lv-erp">
         <svg viewBox="0 0 300 180" preserveAspectRatio="none" aria-hidden="true">
@@ -124,6 +129,7 @@ const inv: Scene = {
     url: "inventario.tuempresa.com",
     es: "Control de inventario",
     en: "Inventory control",
+    ok: { es: "Producto agregado", en: "Product added" },
     draw: () => (
       <div className="lv-inv">
         <div className="lv-inv-head lv-in" style={st(0)}><Boxes size={14} aria-hidden /><span className="lv-bar lv-bar-sm" /><b data-target>+ Nuevo</b></div>
@@ -141,6 +147,7 @@ const rep: Scene = {
     url: "Reporte mensual.pdf",
     es: "Reportes en un clic",
     en: "One-click reports",
+    ok: { es: "PDF descargado", en: "PDF downloaded" },
     draw: () => (
       <div className="lv-rep">
         <div className="lv-doc lv-in" style={st(0)}>
@@ -161,6 +168,7 @@ const menu: Scene = {
   url: "menu.turestaurante.com",
   es: "Un menú digital",
   en: "A digital menu",
+  ok: { es: "Pedido enviado a cocina", en: "Order sent to the kitchen" },
   draw: () => (
     <div className="lv-menu">
       <div className="lv-qr lv-in" style={st(0)}>
@@ -186,6 +194,7 @@ const citas: Scene = {
   url: "citas.tuempresa.com",
   es: "Citas en línea",
   en: "Online booking",
+  ok: { es: "Cita reservada", en: "Booking confirmed" },
   draw: () => (
     <div className="lv-cal">
       <div className="lv-month lv-in" style={st(0)}>
@@ -210,6 +219,7 @@ const cotiza: Scene = {
   url: "cotiza.tuempresa.com",
   es: "Un cotizador",
   en: "A quote builder",
+  ok: { es: "Cotización enviada", en: "Quote sent" },
   draw: () => (
     <div className="lv-quote">
       <div className="lv-opts">
@@ -234,6 +244,7 @@ const puntos: Scene = {
   url: "Tarjeta de puntos",
   es: "Tarjeta de puntos",
   en: "Loyalty card",
+  ok: { es: "Tarjeta en tu Wallet", en: "Card added to Wallet" },
   draw: () => (
     <div className="lv-loyal">
       <div className="lv-card-w">
@@ -254,6 +265,7 @@ const app: Scene = {
   url: "App de tu negocio",
   es: "Una app para el celular",
   en: "A phone app",
+  ok: { es: "Pedido aceptado", en: "Order accepted" },
   draw: () => (
     <div className="lv-app">
       <div className="lv-phone lv-in" style={st(0)}>
@@ -274,6 +286,7 @@ const portal: Scene = {
   url: "portal.tuempresa.com",
   es: "Un portal para tus clientes",
   en: "A client portal",
+  ok: { es: "Documento descargado", en: "Document downloaded" },
   draw: () => (
     <div className="lv-inv">
       <div className="lv-inv-head lv-in" style={st(0)}><FolderOpen size={14} aria-hidden /><span className="lv-bar lv-bar-sm" /><i className="lv-avatar" /></div>
@@ -292,6 +305,7 @@ const fel: Scene = {
   url: "Factura FEL",
   es: "Facturación electrónica",
   en: "E-invoicing",
+  ok: { es: "Factura enviada", en: "Invoice sent" },
   draw: () => (
     <div className="lv-rep">
       <div className="lv-doc lv-in" style={st(0)}>
@@ -310,6 +324,7 @@ const planilla: Scene = {
   url: "Planilla del mes",
   es: "Planillas",
   en: "Payroll",
+  ok: { es: "Boletas listas", en: "Pay slips ready" },
   draw: () => (
     <div className="lv-inv">
       <div className="lv-inv-head lv-in" style={st(0)}><Users size={14} aria-hidden /><span className="lv-bar lv-bar-sm" /><b data-target>Generar boletas</b></div>
@@ -329,6 +344,7 @@ const robot: Scene = {
   url: "Tareas automáticas",
   es: "Automatización",
   en: "Automation",
+  ok: { es: "Robot trabajando", en: "Bot running" },
   draw: () => (
     <div className="lv-inv">
       <div className="lv-inv-head lv-in" style={st(0)}><Bot size={15} aria-hidden /><span className="lv-bar lv-bar-sm" /><b data-target>▶ Iniciar</b></div>
@@ -345,7 +361,7 @@ const robot: Scene = {
 export const scenes: Scene[] = [web, shop, menu, citas, cotiza, puntos, app, portal, panel, xls, erp, inv, fel, planilla, rep, robot];
 
 /** Ventana de navegador que dibuja la escena `i`; un cursor va y «hace clic» en el botón de la escena. */
-export function PreviewWindow({ i, label }: { i: number; label: string }) {
+export function PreviewWindow({ i, label, lang }: { i: number; label: string; lang: string }) {
   const sc = scenes[i];
   const stage = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLSpanElement>(null);
@@ -380,6 +396,7 @@ export function PreviewWindow({ i, label }: { i: number; label: string }) {
         <span className="lv-cursor" ref={cursor} aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L9.6 19z" /></svg>
         </span>
+        <span className="lv-done" aria-hidden="true"><i><Check size={11} /></i>{lang === "en" ? sc.ok.en : sc.ok.es}</span>
       </div>
     </figure>
   );
