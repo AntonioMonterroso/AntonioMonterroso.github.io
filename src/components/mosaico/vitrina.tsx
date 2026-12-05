@@ -5,7 +5,7 @@ import { Bot, Boxes, CalendarDays, Calculator, ChevronLeft, ChevronRight, FileTe
 import { usePrefs } from "@/components/prefs";
 import { PreviewWindow } from "@/components/mosaico/live-preview";
 
-const STEP = 4800;
+const STEP = 3600;
 
 const tabs = [
   { icon: MonitorSmartphone, es: "Páginas web", en: "Websites", d: { es: "Explican lo que haces y te traen mensajes.", en: "They explain what you do and bring you messages." } },

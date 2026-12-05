@@ -45,12 +45,6 @@ export function MosaicoHero() {
                 en="We design and build websites, admin panels, automated Excel and ERP in your colors, with your logo and your way of working."
               />
             </p>
-            <ul className="mo-chips hero-fade" style={{ ["--d" as string]: "300ms" }}>
-              <li><T es="Sin plantillas" en="No templates" /></li>
-              <li><T es="Con tu marca" en="Your brand" /></li>
-              <li><T es="En el celular" en="Mobile-first" /></li>
-              <li><T es="Español / inglés" en="Spanish / English" /></li>
-            </ul>
             </div>
             <div className="mo-actions hero-fade" style={{ ["--d" as string]: "320ms" }}>
               <QuoteLink className="mo-btn mo-btn-solid">

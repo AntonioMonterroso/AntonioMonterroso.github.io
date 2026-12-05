@@ -1411,5 +1411,5 @@ main#main.mo > .mo-band .mo-tile.mo-accent { box-shadow: 0 0 0 1px color-mix(in 
     main#main.mo > .mo-band.mo-band-full { animation-name: mo-funde-full; animation-range: entry 10% cover 70%; }
   }
 }
-[data-palette="eucalipto"] .mo-hero-dark { background: radial-gradient(70% 90% at 92% 8%, color-mix(in oklab, var(--mark) 55%, transparent), transparent 62%), radial-gradient(55% 70% at 8% 100%, color-mix(in oklab, var(--accent2) 24%, transparent), transparent 60%), #173a2d; border-color: #173a2d; }
+[data-palette="eucalipto"] .mo-hero-dark { background: radial-gradient(70% 90% at 92% 8%, color-mix(in oklab, var(--brass) 70%, transparent), transparent 62%), radial-gradient(55% 70% at 8% 100%, color-mix(in oklab, var(--accent2) 24%, transparent), transparent 60%), #173a2d; border-color: #173a2d; }
 [data-palette="eucalipto"] .mo-hero-dark .mo-kicker, [data-palette="eucalipto"] .mo-hero-dark .mo-h1 em { color: #e3c999; }
