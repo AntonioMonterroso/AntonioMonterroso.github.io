@@ -129,7 +129,6 @@ export function ProcessShow() {
   };
 
   const sc = screens[i];
-  const running = !paused && inView;
   return (
     <div className="ps mo-s-12" ref={box} style={{ ["--step" as string]: `${STEP}ms` }}>
       <figure className="mo-tile ps-screen" aria-label={lang === "en" ? "The current step on screen" : "El paso en pantalla"}>
@@ -150,9 +149,6 @@ export function ProcessShow() {
                 <span className="ps-step-txt">
                   <span className="mo-h4">{lang === "en" ? s.title.en : s.title.es}</span>
                   <span className="ps-step-p">{lang === "en" ? s.body.en : s.body.es}</span>
-                </span>
-                <span className="ps-progress" aria-hidden="true">
-                  {on ? <i key={`${k}-${running}`} data-run={running || undefined} /> : null}
                 </span>
               </button>
             </li>

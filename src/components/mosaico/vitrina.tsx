@@ -58,7 +58,6 @@ export function Vitrina() {
     resume.current = setTimeout(() => setPaused(false), 12000);
   };
 
-  const running = !paused && inView;
   return (
     <div className="vt" ref={box} style={{ ["--step" as string]: `${STEP}ms` }}>
       <div className="vt-tabs" role="tablist" aria-label={lang === "en" ? "What we build" : "Lo que hacemos"}>
@@ -80,9 +79,6 @@ export function Vitrina() {
               <span className="vt-txt">
                 <b>{lang === "en" ? t.en : t.es}</b>
                 <small>{lang === "en" ? t.d.en : t.d.es}</small>
-              </span>
-              <span className="vt-progress" aria-hidden="true">
-                {on ? <i key={`${k}-${running}`} data-run={running || undefined} /> : null}
               </span>
             </button>
           );
