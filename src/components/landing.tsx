@@ -1,6 +1,7 @@
 import { PrefsProvider } from "@/components/prefs";
 import { MosaicoHeader } from "@/components/mosaico/header";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
+import { ChatAsistente } from "@/components/chat-asistente";
 import { RevealObserver } from "@/components/reveal-observer";
 import { MosaicoHero, MosaicoVitrina } from "@/components/mosaico/hero";
 import { MosaicoServices } from "@/components/mosaico/services";
@@ -33,6 +34,7 @@ export function Landing() {
       </main>
       <MosaicoFooter />
       <WhatsAppFab />
+      <ChatAsistente />
       <RevealObserver />
     </PrefsProvider>
   );
