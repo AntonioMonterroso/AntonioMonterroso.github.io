@@ -54,14 +54,14 @@ export function ChatAsistente() {
   // Pregunta si el chat está encendido cuando la página ya terminó de cargar, para no estorbarla.
   useEffect(() => {
     let vivo = true;
-    const g = leerGuardado();
-    if (g) setConv(g);
     const revisar = () => {
       pedir({ tarea: "inicio" })
         .then(({ ok, datos }) => {
           if (!vivo || !ok || datos.activo !== true) return;
           if (typeof datos.nombre === "string") setNombre(datos.nombre);
           if (typeof datos.bienvenida === "string") setBienvenida(datos.bienvenida);
+          const g = leerGuardado();
+          if (g) setConv(g);
           setListo(true);
           document.documentElement.dataset.chat = "1";
         })
