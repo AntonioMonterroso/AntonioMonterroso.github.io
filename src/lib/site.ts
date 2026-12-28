@@ -156,3 +156,35 @@ export const palettes = [
 ] as const;
 
 export type PaletteId = (typeof palettes)[number]["id"];
+
+export const portada = {
+  titulo: {
+    es: "Tu negocio vende, agenda y cobra hasta cuando duermes.",
+    en: "Your business sells, books and gets paid even while you sleep.",
+  },
+  texto: {
+    es: "Tus papeles ya dicen cómo trabajas. Hacemos el sistema con esa forma.",
+    en: "Your paperwork already shows how you work. We build the system around it.",
+  },
+  papeles: [
+    { es: ["Pedidos lunes", "2 pasteles, 10 am", "12 panes, ya", "docena, fiado", "1 pastel, ¿quién?"], en: ["Monday orders", "2 cakes, 10 am", "12 rolls, done", "a dozen, on credit", "1 cake, for who?"] },
+    { es: ["Citas", "jue: catering", "vie: 2 a la misma", "hora, mover una", "sáb: no me acuerdo"], en: ["Bookings", "Thu: catering", "Fri: 2 at the same", "time, move one", "Sat: can't recall"] },
+    { es: ["Recibo", "pastel 3 leches", "abono", "falta: ???"], en: ["Receipt", "tres leches cake", "part paid", "owed: ???"] },
+  ],
+  pedidos: [
+    { es: "2 pasteles", en: "2 cakes", dato: { es: "10:00", en: "10:00" } },
+    { es: "12 panes", en: "12 rolls", dato: { es: "Entregado", en: "Delivered" } },
+    { es: "1 docena", en: "1 dozen", dato: { es: "Por cobrar", en: "Unpaid" } },
+  ],
+  pedidosNuevos: [
+    { es: "1 pastel", en: "1 cake", dato: { es: "11:15", en: "11:15" } },
+    { es: "24 panes", en: "24 rolls", dato: { es: "13:00", en: "13:00" } },
+    { es: "3 docenas", en: "3 dozen", dato: { es: "16:30", en: "16:30" } },
+    { es: "Pan para evento", en: "Event bread", dato: { es: "17:00", en: "17:00" } },
+  ],
+  citas: [
+    { dia: 14, es: "Jueves 14", en: "Thursday 14", dato: { es: "Catering, 9:00", en: "Catering, 9:00" } },
+    { dia: 15, es: "Viernes 15", en: "Friday 15", dato: { es: "Prueba, 14:00", en: "Tasting, 14:00" } },
+    { dia: 16, es: "Sábado 16", en: "Saturday 16", dato: { es: "Libre", en: "Open" } },
+  ],
+};

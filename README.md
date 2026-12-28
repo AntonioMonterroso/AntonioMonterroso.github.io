@@ -10,6 +10,7 @@ Todo lo que se actualiza seguido está en un solo archivo: **`src/lib/site.ts`**
 - Link de tu GitHub y redes sociales
 - El link de demo de cada proyecto (sección "Trabajos")
 - Precios de los planes
+- Textos de la portada (`portada`: titular, frase, papeles y tarjetas)
 
 Desde github.com:
 

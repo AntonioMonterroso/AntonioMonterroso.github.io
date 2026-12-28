@@ -2,7 +2,8 @@ import { PrefsProvider } from "@/components/prefs";
 import { MosaicoHeader } from "@/components/mosaico/header";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { RevealObserver } from "@/components/reveal-observer";
-import { MosaicoHero, MosaicoVitrina } from "@/components/mosaico/hero";
+import { HeroPapel } from "@/components/mosaico/hero-papel";
+import { MosaicoVitrina } from "@/components/mosaico/hero";
 import { MosaicoServices } from "@/components/mosaico/services";
 import { MosaicoFooter } from "@/components/mosaico/footer";
 import { MosaicoIncluye } from "@/components/mosaico/incluye";
@@ -20,7 +21,7 @@ export function Landing() {
       </a>
       <MosaicoHeader />
       <main id="main" className="mo">
-        <MosaicoHero />
+        <HeroPapel />
         <MosaicoVitrina />
         <MosaicoServices />
         <MosaicoProcess />

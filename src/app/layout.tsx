@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, JetBrains_Mono, Sora } from "next/font/google";
+import { Figtree, Gochi_Hand, JetBrains_Mono, Sora } from "next/font/google";
 import Script from "next/script";
 import { site } from "@/lib/site";
 import "./globals.css";
 import "./mosaico.css";
+import "./portada.css";
 
 const display = Sora({
   variable: "--font-display",
@@ -19,6 +20,13 @@ const body = Figtree({
 
 const code = JetBrains_Mono({
   variable: "--font-code",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const mano = Gochi_Hand({
+  variable: "--font-mano",
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
@@ -67,7 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       data-palette="eucalipto"
       suppressHydrationWarning
-      className={`${display.variable} ${body.variable} ${code.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable} ${code.variable} ${mano.variable} h-full antialiased`}
     >
       <head>
         <Script id="prefs" strategy="beforeInteractive">
