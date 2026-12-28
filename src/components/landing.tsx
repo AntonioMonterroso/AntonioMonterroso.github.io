@@ -4,11 +4,15 @@ import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { RevealObserver } from "@/components/reveal-observer";
 import { HeroPapel } from "@/components/mosaico/hero-papel";
 import { MosaicoVitrina } from "@/components/mosaico/hero";
-import { MosaicoServices } from "@/components/mosaico/services";
-import { MosaicoFooter } from "@/components/mosaico/footer";
-import { MosaicoIncluye } from "@/components/mosaico/incluye";
-import { MosaicoFaq } from "@/components/mosaico/faq";
-import { MosaicoContact, MosaicoPricing, MosaicoProcess, MosaicoValues } from "@/components/mosaico/rest";
+import { Servicios } from "@/components/sistema/servicios";
+import { AMano } from "@/components/sistema/a-mano";
+import { Proceso } from "@/components/sistema/proceso";
+import { Propuesta } from "@/components/sistema/propuesta";
+import { Incluye } from "@/components/sistema/incluye";
+import { Estudio } from "@/components/sistema/estudio";
+import { Preguntas } from "@/components/sistema/preguntas";
+import { Contacto } from "@/components/sistema/contacto";
+import { Pie } from "@/components/sistema/pie";
 
 export function Landing() {
   return (
@@ -23,15 +27,16 @@ export function Landing() {
       <main id="main" className="mo">
         <HeroPapel />
         <MosaicoVitrina />
-        <MosaicoServices />
-        <MosaicoProcess />
-        <MosaicoPricing />
-        <MosaicoIncluye />
-        <MosaicoValues />
-        <MosaicoFaq />
-        <MosaicoContact />
+        <Servicios />
+        <AMano />
+        <Proceso />
+        <Propuesta />
+        <Incluye />
+        <Estudio />
+        <Preguntas />
+        <Contacto />
       </main>
-      <MosaicoFooter />
+      <Pie />
       <WhatsAppFab />
       <RevealObserver />
     </PrefsProvider>

@@ -7,7 +7,7 @@ import { Split } from "@/components/split";
 import { SectionHead } from "@/components/mosaico/section-head";
 import { PricingLink } from "@/components/pricing-link";
 
-const faqs = [
+export const faqs = [
   {
     q: { es: "¿Cuánto cuesta una página o un sistema?", en: "How much does a site or system cost?" },
     a: { es: "Depende de lo que necesites. Cuéntanos tu idea y te enviamos una propuesta por escrito con el precio, sin compromiso.", en: "It depends on what you need. Tell us your idea and we'll send a written proposal with the price, no strings attached." },

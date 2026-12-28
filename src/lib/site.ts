@@ -188,3 +188,43 @@ export const portada = {
     { dia: 16, es: "Sábado 16", en: "Saturday 16", dato: { es: "Libre", en: "Open" } },
   ],
 };
+
+export const sistema = {
+  servicios: [
+    { nombre: { es: "Páginas web", en: "Websites" }, texto: { es: "Sitios rápidos que convierten visitas en mensajes y que Google encuentra.", en: "Fast sites that turn visits into messages and that Google can find." } },
+    { nombre: { es: "Paneles administrativos", en: "Admin panels" }, texto: { es: "Ventas, clientes, pagos o citas en un solo lugar, cada quien con su usuario.", en: "Sales, clients, payments or bookings in one place, each person with their own login." } },
+    { nombre: { es: "Excel y VBA a la medida", en: "Custom Excel and VBA" }, texto: { es: "Macros, formularios y reportes que se arman solos, sin dejar tu Excel.", en: "Macros, forms and reports that build themselves, without leaving your Excel." } },
+    { nombre: { es: "ERP completo", en: "Full ERP" }, texto: { es: "Inventario, ventas, compras, contabilidad y planillas en un solo sistema.", en: "Inventory, sales, purchasing, accounting and payroll in a single system." } },
+    { nombre: { es: "Tiendas en línea", en: "Online stores" }, texto: { es: "Catálogo, carrito, pagos con tarjeta y pedidos por WhatsApp, a la medida o en Shopify.", en: "Catalog, cart, card payments and WhatsApp orders, custom built or on Shopify." } },
+  ],
+  aMano: [
+    { antes: { es: "Anotar las citas", en: "Writing down bookings" }, ahora: { es: "Agenda en línea", en: "Online calendar" } },
+    { antes: { es: "Calcular cada precio", en: "Working out every price" }, ahora: { es: "Cotizador", en: "Quote builder" } },
+    { antes: { es: "Avisar uno por uno", en: "Messaging one by one" }, ahora: { es: "Avisos por WhatsApp", en: "WhatsApp alerts" } },
+    { antes: { es: "Sumar las ventas", en: "Adding up sales" }, ahora: { es: "Tablero de indicadores", en: "KPI dashboard" } },
+    { antes: { es: "Mandar cada estado de cuenta", en: "Sending every statement" }, ahora: { es: "Portal de clientes", en: "Client portal" } },
+  ],
+  pasos: [
+    { titulo: { es: "Escuchamos", en: "We listen" }, texto: { es: "Una llamada o una reunión para entender qué haces hoy, qué te quita tiempo y adónde quieres llegar.", en: "A call or a meeting to understand what you do today, what eats your time and where you want to go." } },
+    { titulo: { es: "Diseñamos", en: "We design" }, texto: { es: "Colores, letra y recorrido de cada página, en pantalla. Tú lo apruebas antes de programar.", en: "Colors, type and the flow of every page, on screen. You approve it before we code." } },
+    { titulo: { es: "Cotizamos", en: "We quote" }, texto: { es: "Precio claro y por escrito. Te recomendamos el plan que resuelve tu problema, no el más caro.", en: "A clear price in writing. We suggest the plan that solves your problem, not the priciest one." } },
+    { titulo: { es: "Construimos", en: "We build" }, texto: { es: "Programamos por etapas. Lo pruebas en tu celular, tu tablet y tu computadora.", en: "We code in stages. You try it on your phone, your tablet and your computer." } },
+    { titulo: { es: "Entregamos y seguimos", en: "We deliver and stay" }, texto: { es: "Publicamos, te enseñamos a usarlo y seguimos a la mano. El sistema crece con tu negocio.", en: "We launch, show you how to use it and stay close. The system grows with your business." } },
+  ],
+  negocios: [
+    { es: "una barbería o salón", en: "a barbershop or salon" },
+    { es: "un restaurante o cafetería", en: "a restaurant or café" },
+    { es: "una tienda o comercio", en: "a shop" },
+    { es: "un negocio de servicios", en: "a service business" },
+    { es: "una iglesia u organización", en: "a church or organization" },
+    { es: "otro negocio", en: "another business" },
+  ],
+  necesidades: [
+    { id: "web", es: "una página web", en: "a website", propuesta: { es: "Una página web con tu marca, formularios y WhatsApp", en: "A website with your brand, forms and WhatsApp" } },
+    { id: "tienda", es: "una tienda en línea", en: "an online store", propuesta: { es: "Una tienda con catálogo, carrito y pagos", en: "A store with catalog, cart and payments" } },
+    { id: "panel", es: "un panel administrativo", en: "an admin panel", propuesta: { es: "Un panel con ventas, clientes y pagos juntos", en: "A panel with sales, clients and payments together" } },
+    { id: "excel", es: "automatizar mi Excel", en: "to automate my Excel", propuesta: { es: "Macros y reportes que se arman solos", en: "Macros and reports that build themselves" } },
+    { id: "erp", es: "un ERP", en: "an ERP", propuesta: { es: "Un ERP por módulos que crece contigo", en: "A modular ERP that grows with you" } },
+    { id: "otro", es: "otra cosa", en: "something else", propuesta: { es: "Lo platicamos y lo armamos a tu medida", en: "We talk it over and build it to fit" } },
+  ] satisfies { id: ProjectType; es: string; en: string; propuesta: { es: string; en: string } }[],
+};

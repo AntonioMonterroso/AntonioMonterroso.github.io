@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 import "./globals.css";
 import "./mosaico.css";
 import "./portada.css";
+import "./sistema.css";
 
 const display = Sora({
   variable: "--font-display",

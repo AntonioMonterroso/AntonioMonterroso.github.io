@@ -28,12 +28,15 @@ export function ContactForm() {
   };
   useEffect(() => () => clearTimeout(typingTimer.current), []);
 
+  const lastNote = useRef("");
   const noteRef = useRef(quoteNote);
   useEffect(() => { noteRef.current = quoteNote; }, [quoteNote]);
   useEffect(() => {
     const el = msgRef.current;
     const note = noteRef.current.trim();
     if (!quoteSignal || !el || !note) return;
+    if (el.value.trim() && el.value !== lastNote.current) return;
+    lastNote.current = note;
     el.value = note;
     setLive((l) => ({ ...l, message: note }));
   }, [quoteSignal]);
@@ -217,13 +220,13 @@ export function ContactForm() {
             <path className="ct-plane-fold" d="M44 6 24 28 22 40 18 30" />
           </svg>
         )}
-        <button type="submit" className="btn btn-solid">
-          <Mail className="size-4" aria-hidden="true" />
-          {t("Enviar por correo", "Send by email")}
-        </button>
-        <button type="button" onClick={onWhatsApp} className="btn btn-ghost">
+        <button type="button" onClick={onWhatsApp} className="btn btn-solid">
           <MessageCircle className="size-4" aria-hidden="true" />
           {t("Enviar por WhatsApp", "Send via WhatsApp")}
+        </button>
+        <button type="submit" className="btn btn-ghost">
+          <Mail className="size-4" aria-hidden="true" />
+          {t("Enviar por correo", "Send by email")}
         </button>
       </div>
     </form>

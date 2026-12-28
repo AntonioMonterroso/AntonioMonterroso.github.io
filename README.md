@@ -11,6 +11,7 @@ Todo lo que se actualiza seguido está en un solo archivo: **`src/lib/site.ts`**
 - El link de demo de cada proyecto (sección "Trabajos")
 - Precios de los planes
 - Textos de la portada (`portada`: titular, frase, papeles y tarjetas)
+- Textos de las secciones nuevas (`sistema`: servicios, lo que hoy se hace a mano, pasos, negocios y necesidades de la propuesta)
 
 Desde github.com:
 
