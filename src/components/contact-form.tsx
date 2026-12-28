@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, CheckCheck, Mail, MessageCircle } from "lucide-react";
 import { projectTypes, site, whatsappLink } from "@/lib/site";
+import { Lista } from "@/components/sistema/lista";
 import { usePrefs, useT } from "@/components/prefs";
 
 type Status = { kind: "error"; text: string } | { kind: "sent"; text: string } | null;
@@ -157,19 +158,14 @@ export function ContactForm() {
       <div className="field">
         <label htmlFor="type">{t("¿Qué necesitas?", "What do you need?")}</label>
         <div className="relative">
-          <select
+          <Lista
             id="type"
-            name="type"
-            className="field-input"
-            value={projectType}
-            onChange={(e) => setProjectType(e.target.value as typeof projectType)}
-          >
-            {projectTypes.map((p) => (
-              <option key={p.id} value={p.id}>
-                {t(p.es, p.en)}
-              </option>
-            ))}
-          </select>
+            tono="campo"
+            etiqueta={t("¿Qué necesitas?", "What do you need?")}
+            valor={projectTypes.findIndex((p) => p.id === projectType)}
+            opciones={projectTypes.map((p) => t(p.es, p.en))}
+            alCambiar={(i) => setProjectType(projectTypes[i].id)}
+          />
           <span ref={ringRef} aria-hidden="true" className="field-ring" />
         </div>
       </div>

@@ -1,11 +1,13 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
-import { Plus } from "lucide-react";
+import { useState, type MouseEvent, type CSSProperties, type ReactNode } from "react";
+import { flushSync } from "react-dom";
+import { ChevronDown, LayoutDashboard, MonitorSmartphone, Plus, Sheet, ShoppingBag, Workflow } from "lucide-react";
 import { useT } from "@/components/prefs";
 import { sistema } from "@/lib/site";
 
 const n = (i: number, extra?: Record<string, string | number>) => ({ "--n": i, ...extra }) as CSSProperties;
+const iconos = [MonitorSmartphone, LayoutDashboard, Sheet, Workflow, ShoppingBag];
 const barras = [42, 58, 36, 70, 54, 82, 100];
 
 function Mensajes() {
@@ -85,6 +87,14 @@ const demos: (() => ReactNode)[] = [Mensajes, Panel, Hoja, Red, Carrito];
 export function Servicios() {
   const t = useT();
   const [k, setK] = useState(0);
+  const tocar = (e: MouseEvent<HTMLButtonElement>, i: number) => {
+    const boton = e.currentTarget;
+    const celular = window.matchMedia("(max-width: 899px)").matches;
+    const antes = boton.getBoundingClientRect().top;
+    flushSync(() => setK(celular && i === k ? -1 : i));
+    const salto = boton.getBoundingClientRect().top - antes;
+    if (celular && Math.abs(salto) > 1) window.scrollBy({ top: salto, behavior: "instant" });
+  };
   return (
     <section id="servicios" className="ss ss-servicios" aria-labelledby="servicios-title">
       <div className="ss-an">
@@ -92,12 +102,13 @@ export function Servicios() {
           <h2 id="servicios-title">{t("Una página web tiene que verse bien. Y también trabajar.", "A website has to look good. And it has to work, too.")}</h2>
           <p className="ss-lead">{t("El diseño es lo primero que ve tu cliente. Detrás, la misma página puede cobrar, agendar, llevar tu inventario y ahorrarte horas de Excel.", "Design is the first thing your customer sees. Behind it, the same site can take payments, book appointments, track inventory and save you hours of Excel.")}</p>
         </div>
-        <div className="ss-serv" data-c={k}>
+        <div className="ss-serv">
           {sistema.servicios.map((s, i) => {
             const Demo = demos[i];
+            const Icono = iconos[i];
             return (
               <div key={s.nombre.es} className="ss-sv" data-on={i === k || undefined}>
-                <h3><button type="button" aria-expanded={i === k} aria-controls={`servicio-${i}`} title={t("Ver este servicio", "See this service")} onClick={() => setK(i)}>{t(s.nombre.es, s.nombre.en)}</button></h3>
+                <h3><button type="button" aria-expanded={i === k} aria-controls={`servicio-${i}`} title={t("Ver este servicio", "See this service")} onClick={(e) => tocar(e, i)}><Icono aria-hidden="true" /><span>{t(s.nombre.es, s.nombre.en)}</span><ChevronDown aria-hidden="true" /></button></h3>
                 <div className="ss-pan" id={`servicio-${i}`}>
                   <Demo />
                   <p>{t(s.texto.es, s.texto.en)}</p>

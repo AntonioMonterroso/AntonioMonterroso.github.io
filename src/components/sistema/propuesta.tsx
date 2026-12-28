@@ -1,23 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Lista } from "@/components/sistema/lista";
 import { usePrefs, useT } from "@/components/prefs";
 import { DEFAULT_PAGE, fetchPricing, type Page } from "@/lib/pricing";
 import type { PricingTab } from "@/lib/pricing-nav";
 import { sistema } from "@/lib/site";
-
-function Elige({ valor, opciones, etiqueta, fuerte, alCambiar }: { valor: number; opciones: string[]; etiqueta: string; fuerte?: boolean; alCambiar: (i: number) => void }) {
-  return (
-    <span className="ss-el" data-fuerte={fuerte || undefined}>
-      <span key={valor} className="ss-nu">{opciones[valor]}</span>
-      <ChevronDown aria-hidden="true" />
-      <select aria-label={etiqueta} title={etiqueta} value={valor} onChange={(e) => alCambiar(Number(e.target.value))}>
-        {opciones.map((o, i) => <option key={o} value={i}>{o}</option>)}
-      </select>
-    </span>
-  );
-}
 
 export function Propuesta() {
   const t = useT();
@@ -71,7 +60,7 @@ export function Propuesta() {
         <div id="propuesta-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} key={tab} className="ss-nu">
           {tab === "ejemplos" && ej ? (
             <>
-              <p className="ss-fr">{t("Muéstrame", "Show me")} <Elige valor={ei} opciones={ejemplos.map((e) => e.sector)} etiqueta={t("Elige un ejemplo", "Pick an example")} alCambiar={setEjemplo} /></p>
+              <p className="ss-fr">{t("Muéstrame", "Show me")} <Lista tono="oro" valor={ei} opciones={ejemplos.map((e) => e.sector)} etiqueta={t("Elige un ejemplo", "Pick an example")} alCambiar={setEjemplo} /></p>
               <div className="ss-ad" key={ej.sector}>
                 <div><h3>{t("Antes", "Before")}</h3><p>{ej.problem}</p></div>
                 <div><h3>{t("Con un sistema", "With a system")}</h3><p>{ej.solution}</p></div>
@@ -81,8 +70,8 @@ export function Propuesta() {
           ) : (
             <>
               <p className="ss-fr">
-                {t("Tengo", "I have")} <Elige valor={negocio} opciones={sistema.negocios.map((x) => t(x.es, x.en))} etiqueta={t("¿A qué se dedica tu negocio?", "What does your business do?")} alCambiar={setNegocio} />{" "}
-                {t("y necesito", "and I need")} <Elige valor={que} fuerte opciones={sistema.necesidades.map((x) => t(x.es, x.en))} etiqueta={t("¿Qué necesitas?", "What do you need?")} alCambiar={(i) => setProjectType(sistema.necesidades[i].id)} />
+                {t("Tengo", "I have")} <Lista tono="oro" valor={negocio} opciones={sistema.negocios.map((x) => t(x.es, x.en))} etiqueta={t("¿A qué se dedica tu negocio?", "What does your business do?")} alCambiar={setNegocio} />{" "}
+                {t("y necesito", "and I need")} <Lista tono="bosque" valor={que} opciones={sistema.necesidades.map((x) => t(x.es, x.en))} etiqueta={t("¿Qué necesitas?", "What do you need?")} alCambiar={(i) => setProjectType(sistema.necesidades[i].id)} />
               </p>
               <div className="ss-res">
                 <div aria-live="polite">{t("Te proponemos", "We suggest")}<strong key={que} className="ss-nu">{t(necesidad.propuesta.es, necesidad.propuesta.en)}</strong></div>
