@@ -1,11 +1,5 @@
 import { Fragment } from "react";
 
-/**
- * Parte un texto en palabras enmascaradas para el revelado por líneas
- * ([data-reveal="lines"]). RevealObserver agrupa las palabras por renglón
- * al momento de revelar, así el escalonado sigue las líneas reales en cualquier ancho.
- * `mark`: palabra que, al aparecer, se subraya con un trazo hecho a mano.
- */
 export function Split({ text, mark }: { text: string; mark?: string }) {
   const words = text.split(" ");
   const clean = (w: string) => w.replace(/[.,;:!?¿¡]/g, "").toLowerCase();

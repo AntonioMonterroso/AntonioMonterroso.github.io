@@ -17,7 +17,6 @@ const STATUS: Record<SharedQuote["status"], { es: string; en: string }> = {
 const fmtDate = (iso?: string | null) => (iso ? new Date(iso.slice(0, 10) + "T12:00:00").toLocaleDateString("es-GT", { day: "numeric", month: "long", year: "numeric" }) : "");
 const TINT = ["var(--pastel-a)", "var(--pastel-b)", "var(--pastel-c)", "var(--pastel-d)"];
 
-/** Página privada del cliente: su propuesta y el avance de su sistema, en un solo lugar. Se abre con un enlace secreto. */
 export function ClientPortal() {
   const t = useT();
   const [q, setQ] = useState<SharedQuote | null>(null);

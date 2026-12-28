@@ -17,12 +17,10 @@ const BUSINESS = ["Barbería o salón", "Restaurante o cafetería", "Tienda o co
 const TINT = ["var(--pastel-a)", "var(--pastel-b)", "var(--pastel-c)", "var(--pastel-d)"];
 const TAX = 1.12;
 
-/** Precios y propuestas: tres pestañas (mi propuesta, ejemplos, precios) para no saturar la página. Lee los datos de Monterroso World. */
 export function PricingSection() {
   const t = useT();
   const [tab, setTab] = useState<PricingTab>("propuesta");
   const [data, setData] = useState<Pricing | null | "fail">(null);
-  // propuesta guiada
   const [step, setStep] = useState(1);
   const [biz, setBiz] = useState("");
   const [goals, setGoals] = useState<Goal[]>([]);
@@ -30,11 +28,9 @@ export function PricingSection() {
   const [forced, setForced] = useState("");
   const [taxes, setTaxes] = useState(false);
   const [mode, setMode] = useState<PayMode | undefined>(undefined);
-  // ejemplos y precios
   const [exIdx, setExIdx] = useState(0);
-  const [catF, setCatF] = useState<string | null>(null); // rubro elegido (null = aún no)
+  const [catF, setCatF] = useState<string | null>(null);
   const [modes, setModes] = useState<Record<string, PayMode>>({});
-  // fondo de la pestaña elegida que se desliza
   const tabsRef = useRef<HTMLDivElement>(null);
   const [clip, setClip] = useState<string | undefined>(undefined);
   useEffect(() => {
@@ -71,7 +67,7 @@ export function PricingSection() {
   const GENERAL = "General";
   const catOf = (p: Pkg) => p.category?.trim() || GENERAL;
   const cats = [...new Set(closed.map(catOf))];
-  const rubro = cats.length === 1 ? cats[0] : catF; // con un solo rubro no hace falta elegir
+  const rubro = cats.length === 1 ? cats[0] : catF;
   const inRubro = rubro ? closed.filter((p) => catOf(p) === rubro) : [];
   const fromPrice = (r: string) => { const v = closed.filter((p) => catOf(p) === r && p.show_price !== false).map((p) => { const o = payOptions(p); return Math.min(...o.map((x) => (x.mode === "once" ? x.once : x.monthly))); }).filter((n) => n > 0); return v.length ? Math.min(...v) : 0; };
 
@@ -117,13 +113,11 @@ export function PricingSection() {
               <T es={x.es} en={x.en} />
             </button>
           ))}
-          {/* Copia de las pestañas en «activo»: se recorta hasta la elegida y el recorte se desliza */}
           <div className="px-tabs-on" aria-hidden="true" style={{ clipPath: clip }}>
             {tabs.map((x) => <span key={x.id} className="px-tab"><T es={x.es} en={x.en} /></span>)}
           </div>
         </div>
 
-        {/* ───────── Mi propuesta ───────── */}
         {tab === "propuesta" && (
           <div className="px-propwrap">
           <div id="propuesta-guiada" className="px-prop" role="tabpanel">
@@ -185,7 +179,6 @@ export function PricingSection() {
             )}
           </div>
 
-          {/* Hojita de propuesta que se llena sola mientras eligen (solo en pantallas anchas) */}
           <aside className="px-ticket" aria-label={t("Así va tu propuesta", "Your proposal so far")}>
             <div className="px-ticket-head">
               <span className="px-l"><T es="Propuesta" en="Proposal" /></span>
@@ -226,7 +219,6 @@ export function PricingSection() {
           </div>
         )}
 
-        {/* ───────── Ejemplos ───────── */}
         {tab === "ejemplos" && (
           <div className="px-ex" role="tabpanel">
             <h3 className="px-h3">{page.examplesTitle}</h3>
@@ -248,7 +240,6 @@ export function PricingSection() {
           </div>
         )}
 
-        {/* ───────── Precios ───────── */}
         {SHOW_PRICES && tab === "precios" && (
           <div role="tabpanel" className="px-prices">
             <div className="px-prices-head">

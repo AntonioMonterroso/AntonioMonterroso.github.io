@@ -14,7 +14,6 @@ const rail = [
   { href: "#contacto", icon: Mail, es: "Contacto", en: "Contact" },
 ];
 
-/** Portada como la referencia: foto del Lago de Atitlán, barra lateral, titular fino y tres tarjetas abajo. */
 export function HeroCalido() {
   return (
     <section id="inicio" className="hero hr" aria-labelledby="hero-title">
@@ -25,7 +24,6 @@ export function HeroCalido() {
         </picture>
         <div aria-hidden="true" className="hr-veil" />
 
-        {/* Barra lateral: accesos, foto redonda y «ver trabajos» */}
         <nav className="hr-rail hero-fade" aria-label="Accesos" style={{ ["--d" as string]: "500ms" }}>
           <div className="hr-rail-icons">
             {rail.map(({ href, icon: Icon, es, en }) => (
@@ -81,7 +79,6 @@ export function HeroCalido() {
           <CodeWindow />
         </div>
 
-        {/* Tarjetas de abajo, como la referencia */}
         <div className="hr-cards hero-fade" style={{ ["--d" as string]: "520ms" }}>
           <ul className="hr-card hr-what" aria-label="Lo que hacemos / What we do">
             <li><MonitorSmartphone className="size-6" aria-hidden="true" /><b><T es="Páginas web" en="Websites" /></b><span><T es="Que venden" en="That sell" /></span></li>

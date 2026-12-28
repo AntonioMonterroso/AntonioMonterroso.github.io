@@ -26,7 +26,6 @@ const tabs = [
   { icon: Bot, es: "Automatización", en: "Automation", d: { es: "Robots para tareas repetidas.", en: "Bots for repetitive tasks." } },
 ];
 
-/** Vitrina de la portada: servicios a la izquierda y la pantalla de ese servicio dibujándose a la derecha. */
 export function Vitrina() {
   const { lang } = usePrefs();
   const [i, setI] = useState(0);

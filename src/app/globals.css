@@ -48,7 +48,6 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ─── Tokens shadcn: apuntan a la paleta activa (ver [data-palette] abajo) ─── */
 :root {
   --background: var(--ink);
   --foreground: var(--snow);
@@ -71,9 +70,6 @@
   --radius: 0.75rem;
 }
 
-/* ─── Paletas pastel intercambiables. "crema" es la de la marca; las otras demuestran
-       que cada sistema se viste con los colores del cliente. Todas son claras:
-       --ink es el fondo de la página y --snow el texto principal. ─── */
 [data-palette="crema"] {
   --ink: #eef1f5;
   --deep: #ffffff;
@@ -209,7 +205,6 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-  /* Escala tipográfica fluida (razón ~1.25 → 1.333) */
   --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
   --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
   --step-1: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
@@ -218,7 +213,6 @@
   --step-4: clamp(2.25rem, 1.6rem + 3vw, 4rem);
   --step-5: clamp(2.75rem, 1.7rem + 4.8vw, 5.75rem);
 
-  /* Espaciado 4pt */
   --section-y: clamp(5rem, 3.5rem + 7vw, 10rem);
   --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
 }
@@ -237,9 +231,6 @@
     @apply font-sans;
   }
 }
-/* ════════════════════════════════════════════════════════════════
-   Monterroso Dev Studio — estilos de la página
-   ════════════════════════════════════════════════════════════════ */
 
 html {
   scroll-behavior: smooth;
@@ -261,13 +252,11 @@ body {
   outline: 2px solid var(--brass);
   outline-offset: 3px;
 }
-/* El panel del menú recibe el foco al abrirse solo para contenerlo; no necesita anillo */
 [data-slot="sheet-content"]:focus,
 [data-slot="sheet-content"]:focus-visible {
   outline: none;
 }
 
-/* Bilingüe sin JS: el texto de ambos idiomas se renderiza y CSS muestra uno */
 html:not([lang="en"]) .l-en,
 html[lang="en"] .l-es {
   display: none;
@@ -321,8 +310,6 @@ html[lang="en"] .l-es {
   padding-block: var(--section-y);
 }
 
-/* ─── Botones ─── */
-/* En @layer components para que las utilidades (hidden, sm:inline-flex…) ganen sobre display:inline-flex */
 @layer components {
 .btn {
   display: inline-flex;
@@ -384,7 +371,6 @@ html[lang="en"] .l-es {
 }
 }
 
-/* ─── Header ─── */
 .site-header {
   position: fixed;
   inset: 0 0 auto 0;
@@ -400,7 +386,6 @@ html[lang="en"] .l-es {
   border-color: var(--line);
 }
 @media (max-width: 1023px) {
-  /* En celular el encabezado va sólido: el desenfoque dejaba leer el texto de atrás */
   .site-header[data-scrolled="true"] {
     background: var(--ink);
     backdrop-filter: none;
@@ -494,7 +479,6 @@ html[lang="en"] .l-es {
   transform: scale(0.97);
 }
 
-/* ─── Hero ─── */
 .hero {
   position: relative;
   padding: 0.75rem;
@@ -510,7 +494,6 @@ html[lang="en"] .l-es {
   background: var(--deep);
 }
 .hero-frame::after {
-  /* borde claro del marco, por encima del paisaje */
   content: "";
   position: absolute;
   inset: 0;
@@ -528,7 +511,6 @@ html[lang="en"] .l-es {
 }
 @media (max-width: 1023px) {
   .hero-frame {
-    /* el cielo continúa el degradado del SVG hacia arriba */
     background: linear-gradient(180deg, var(--navy-2) 0%, var(--navy-2) 40%, var(--navy) 100%);
   }
   .hero-landscape {
@@ -541,7 +523,6 @@ html[lang="en"] .l-es {
     transform: translateX(-54%);
   }
   .hero-sky {
-    /* en celular el cielo lo pinta el marco; así no queda una costura donde empieza el dibujo */
     display: none;
   }
 }
@@ -575,7 +556,6 @@ html[lang="en"] .l-es {
   background: var(--brass);
 }
 
-/* Líneas del titular: entran desde abajo, escalonadas */
 .hero-line {
   display: block;
   overflow: hidden;
@@ -601,7 +581,6 @@ html[lang="en"] .l-es {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Entrada de la ventana de código: pasa de desenfocada y un poco chica a nítida */
 .code-enter {
   opacity: 0;
   transform: scale(0.97);
@@ -614,7 +593,6 @@ html[lang="en"] .l-es {
   to { opacity: 1; transform: none; filter: none; }
 }
 
-/* Ventana de código (fija en el hero, con efecto de escritura) */
 .code-window {
   border-radius: 1.125rem;
   border: 1px solid rgb(255 255 255 / 0.1);
@@ -659,7 +637,6 @@ html[lang="en"] .l-es {
   50% { opacity: 0; }
 }
 
-/* Barra "¿Qué necesitas?" que cruza el borde inferior del marco */
 .picker {
   position: relative;
   z-index: 4;
@@ -724,7 +701,6 @@ html[lang="en"] .l-es {
   }
 }
 
-/* ─── Grupo con indicador deslizante (components/segmented.tsx) ─── */
 .seg {
   position: relative;
 }
@@ -734,10 +710,8 @@ html[lang="en"] .l-es {
   pointer-events: none;
 }
 .seg[data-ready="true"] > .seg-active {
-  /* se mueve en pantalla → ease-in-out; UI → por debajo de 300 ms */
   transition: clip-path 260ms var(--ease-in-out);
 }
-/* Antes de hidratar (o sin JS) el botón activo se marca solo */
 .seg:not([data-ready="true"]) > .picker-opt[aria-pressed="true"] {
   background: var(--ink);
   color: var(--snow);
@@ -759,7 +733,6 @@ html[lang="en"] .l-es {
   }
 }
 
-/* ─── Servicios ─── */
 .service-row {
   display: grid;
   gap: 1rem 2.5rem;
@@ -792,7 +765,6 @@ html[lang="en"] .l-es {
   color: var(--paper-muted);
 }
 
-/* ─── Foto con marco ─── */
 .photo {
   position: relative;
   overflow: hidden;
@@ -805,7 +777,6 @@ html[lang="en"] .l-es {
   object-fit: cover;
 }
 .photo-tint::after {
-  /* Integra la foto a la paleta activa */
   content: "";
   position: absolute;
   inset: 0;
@@ -815,7 +786,6 @@ html[lang="en"] .l-es {
   pointer-events: none;
 }
 
-/* ─── Proceso ─── */
 .step {
   position: relative;
   display: grid;
@@ -872,7 +842,6 @@ html[lang="en"] .l-es {
   border-color: var(--paper-ink);
 }
 
-/* ─── Planes ─── */
 .plan {
   display: flex;
   flex-direction: column;
@@ -892,7 +861,6 @@ html[lang="en"] .l-es {
   padding-block: 0.4rem;
 }
 
-/* ─── Trabajos ─── */
 .filter-btn {
   min-height: 2.75rem;
   padding: 0 1.1rem;
@@ -934,8 +902,6 @@ html[lang="en"] .l-es {
 }
 @media (min-width: 768px) {
   .work-row {
-    /* la última columna tiene ancho fijo para que las descripciones queden alineadas
-       aunque unas filas tengan "Ver demo" y otras no */
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr) 14.5rem;
     align-items: baseline;
   }
@@ -956,7 +922,6 @@ html[lang="en"] .l-es {
   white-space: nowrap;
 }
 
-/* ─── Formulario ─── */
 .field label {
   display: block;
   font-size: var(--step--1);
@@ -1022,7 +987,6 @@ select.field-input {
   background-repeat: no-repeat;
 }
 
-/* ─── Menú móvil: los enlaces entran en cascada (40 ms entre cada uno) ─── */
 .sheet-item {
   opacity: 0;
   transform: translateX(12px);
@@ -1036,7 +1000,6 @@ select.field-input {
   }
 }
 
-/* ─── Cambio de paleta e idioma (View Transitions) ─── */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 220ms;
@@ -1063,7 +1026,6 @@ html[data-vt="reveal"]::view-transition-new(root) {
   z-index: 1;
 }
 
-/* ─── Aparición al hacer scroll (solo con JS; sin JS todo se ve) ─── */
 html.js [data-reveal] {
   opacity: 0;
   transition: opacity 400ms var(--ease-out);
@@ -1073,7 +1035,6 @@ html.js [data-reveal][data-visible] {
   opacity: 1;
   transform: none;
 }
-/* Títulos: cada renglón sube desde detrás de su propia máscara, 60 ms después del anterior */
 html.js [data-reveal="lines"] {
   opacity: 1;
   transition: none;
@@ -1097,14 +1058,12 @@ html.js [data-reveal="lines"][data-visible] .w > span {
   transform: none;
 }
 
-/* Las fotos no se animan: ya están en su lugar cuando llegas a ellas */
 html.js .photo[data-reveal] {
   opacity: 1;
   transform: none;
   transition: none;
 }
 
-/* ─── WhatsApp flotante ─── */
 .wa-fab {
   position: fixed;
   right: 1rem;
@@ -1145,7 +1104,6 @@ html.js .photo[data-reveal] {
   }
 }
 
-/* Menos movimiento: se conservan opacidad y color, se quita el desplazamiento */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1214,7 +1172,6 @@ html.js .photo[data-reveal] {
   }
 }
 
-/* Cierre de la sección de planes: invitación a ver los precios completos */
 .price-cta {
   display: flex;
   flex-direction: column;
@@ -1233,7 +1190,6 @@ html.js .photo[data-reveal] {
   }
 }
 
-/* ─── Precios y propuestas ─── */
 .px-tabs { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 0.25rem; margin-top: 2.25rem; padding: 0.25rem; border-radius: 999px; background: var(--navy); }
 .px-tab { min-height: 2.75rem; padding: 0 clamp(0.75rem, 3.5vw, 1.25rem); border-radius: 999px; font-weight: 500; color: var(--mist); transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
 .px-tab.on { background: var(--deep); color: var(--snow); box-shadow: 0 1px 2px rgb(31 41 51 / 0.12), 0 6px 14px -8px rgb(31 41 51 / 0.25); }
@@ -1302,7 +1258,6 @@ html.js .photo[data-reveal] {
 .px-extra-price small { color: var(--mist); font-size: 0.8em; }
 .px-extra-detail { grid-column: 1 / -1; font-size: 0.85em; line-height: 1.45; }
 
-/* ─── Página del cliente: propuesta y seguimiento ─── */
 .cp { min-height: 100dvh; padding-bottom: 3rem; }
 .cp-top { border-bottom: 1px solid var(--line); background: color-mix(in oklab, var(--ink) 92%, transparent); }
 .cp-pill { padding: 0.3rem 0.9rem; border-radius: 999px; background: var(--navy); font-size: var(--step--1); font-weight: 500; color: var(--mist); }
@@ -1332,7 +1287,6 @@ html.js .photo[data-reveal] {
 .cp-accepted { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1rem; border-radius: 999px; background: var(--pastel-b); font-weight: 600; }
 .cp-foot { padding-top: 3rem; color: var(--mist); font-size: var(--step--1); } .cp-foot a { text-decoration: underline; }
 
-/* ─── Precios por rubro ─── */
 .px-step-label { display: flex; align-items: center; gap: 0.7rem; margin-top: 1.75rem; font-weight: 600; }
 .px-step-label > span:first-child { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: var(--brass); color: var(--brass-ink); font-size: 0.85rem; }
 .px-rubros { display: grid; gap: 0.75rem; margin-top: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); }
@@ -1343,7 +1297,6 @@ html.js .photo[data-reveal] {
 .px-rubro:active { transform: scale(0.97); }
 @media (hover: hover) and (pointer: fine) { .px-rubro:hover { transform: translateY(-2px); } }
 
-/* ─── Fondo vivo: resplandores que se mueven despacio y un foco que sigue al cursor ─── */
 html { background: var(--ink); }
 body { background: transparent; position: relative; }
 .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
@@ -1362,7 +1315,6 @@ body { background: transparent; position: relative; }
 [data-spot] > * { position: relative; z-index: 1; }
 @media (hover: hover) and (pointer: fine) { [data-spot]:hover::before { opacity: 1; } }
 
-/* El color de acción: precios y botón principal destacan sobre todo lo demás */
 .px-price b, .cp-sum p:first-child b { color: var(--cta); }
 .btn-brass { position: relative; overflow: hidden; }
 .btn-brass::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%); transform: translateX(-120%); animation: sheen 6s var(--ease-out) 2s infinite; pointer-events: none; }
@@ -1371,21 +1323,17 @@ body { background: transparent; position: relative; }
 
 
 
-/* Texto sobre mosaicos pastel: siempre oscuro, también dentro de los temas oscuros */
 [style*="--pastel-"] :where(p, li, b, h2, h3, h4, small, span, dt, dd, em, strong) { color: var(--tile-ink); }
 [style*="--pastel-"] .px-ticks svg { color: var(--tile-ok); }
 
-/* En los temas oscuros el recuadro del precio es pastel: el precio es lo único claro de la tarjeta y atrae la mirada */
 :is([data-palette="marino"], [data-palette="medianoche"], [data-palette="noche"], [data-palette="abismo"], [data-palette="ciruela"], [data-palette="carbon"], [data-palette="grafito"], [data-palette="eucanoche"]) .px-pricebox { background: var(--pastel-a); color: var(--tile-ink); }
 :is([data-palette="marino"], [data-palette="medianoche"], [data-palette="noche"], [data-palette="abismo"], [data-palette="ciruela"], [data-palette="carbon"], [data-palette="grafito"], [data-palette="eucanoche"]) .px-pricebox :where(p, b, small, span) { color: var(--tile-ink); }
 :is([data-palette="marino"], [data-palette="medianoche"], [data-palette="noche"], [data-palette="abismo"], [data-palette="ciruela"], [data-palette="carbon"], [data-palette="grafito"], [data-palette="eucanoche"]) .px-pricebox .px-mode.on { background: var(--tile-ink); color: var(--pastel-a); }
 
-/* Celular angosto: el código se acomoda en vez de moverse a los lados */
 @media (max-width: 479px) {
   .code-body { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
 }
 
-/* ═══ Portadas para comparar: «cálida» (hc) y «de cine» (hk) ═══ */
 .hc-frame,
 .hk-frame {
   position: relative;
@@ -1415,14 +1363,12 @@ body { background: transparent; position: relative; }
   pointer-events: none;
 }
 
-/* ── Cálida ── */
 .hc-frame { background: var(--navy-2); color: var(--snow); }
 .hc-frame::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   border: 1.5px solid color-mix(in oklab, var(--snow) 22%, transparent);
 }
 .hc-veil {
-  /* el mismo velo de la portada anterior: deja leer el texto sobre los volcanes */
   background: linear-gradient(180deg, color-mix(in oklab, var(--ink) 35%, transparent) 0%, transparent 45%);
 }
 @media (min-width: 1024px) {
@@ -1516,7 +1462,6 @@ body { background: transparent; position: relative; }
   .hc-card-what li > span { justify-self: end; text-align: right; }
 }
 
-/* ── De cine ── */
 .hk-frame { background: #0b0c0f; color: #f6efe4; }
 .hk-photo { object-position: 58% 40%; filter: brightness(0.82) saturate(1.05); }
 .hk-veil {
@@ -1584,7 +1529,6 @@ body:has([data-hero-dark]) .site-header:not([data-scrolled="true"]) a[aria-label
   fill: rgb(246 239 228 / 0.14);
 }
 
-/* ═══ Rediseño cálido (2026-11-12): marcos redondeados, píldoras y tarjetas claras ═══ */
 @layer components {
   .btn { min-height: 3rem; padding: 0 1.5rem; }
   .btn-brass,
@@ -1607,10 +1551,8 @@ body:has([data-hero-dark]) .site-header:not([data-scrolled="true"]) a[aria-label
 }
 .btn-brass::after { display: none; }
 
-/* Títulos más finos, como la referencia */
 .display { font-weight: 400; letter-spacing: -0.035em; }
 
-/* Cada sección es un marco redondeado dentro de la página */
 main#main { display: flex; flex-direction: column; gap: 0.75rem; padding-bottom: 0.75rem; }
 main#main > section:not(.hero) {
   margin-inline: 0.75rem;
@@ -1624,7 +1566,6 @@ main#main > .section:not(.on-paper):not(#trabajos) {
 main#main > section[aria-labelledby="demo-title"] { border-block: 1px solid var(--line); }
 .site-footer-frame { margin: 0 0.75rem 0.75rem; border-radius: clamp(1.25rem, 2vw, 2rem); border: 1px solid var(--line); overflow: clip; }
 
-/* Menú en píldora con la sección activa rellena */
 .nav-pill {
   gap: 0.125rem; padding: 0.3125rem; border-radius: 999px;
   background: color-mix(in oklab, var(--ink) 72%, transparent);
@@ -1641,7 +1582,6 @@ main#main > section[aria-labelledby="demo-title"] { border-block: 1px solid var(
   .nav-pill .nav-link { padding: 0 0.7rem; }
 }
 
-/* Servicios en tarjetas */
 .service-row {
   display: flex; flex-direction: column; gap: 1rem;
   padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
@@ -1656,14 +1596,11 @@ main#main > section[aria-labelledby="demo-title"] { border-block: 1px solid var(
 }
 .tag { background: color-mix(in oklab, var(--ink) 70%, transparent); border-color: transparent; padding: 0.35rem 0.85rem; }
 
-/* Fotos: esquinas grandes y el mismo tono cálido */
 .photo { border-radius: clamp(1.25rem, 2vw, 1.75rem); }
 
-/* Proceso: números en círculo oscuro */
 .step-num { background: var(--deep); }
 .step-highlight .step-num { background: var(--snow); color: var(--ink); border-color: var(--snow); }
 
-/* Trabajos: lista dentro de una tarjeta y rubros en píldoras */
 .work-list {
   padding: 0.5rem clamp(1.25rem, 0.8rem + 1.5vw, 2rem);
   border-radius: 1.75rem; border: 1px solid var(--line);
@@ -1676,7 +1613,6 @@ main#main > section[aria-labelledby="demo-title"] { border-block: 1px solid var(
 }
 .rubro-pill-you { background: var(--snow); color: var(--ink); border-color: var(--snow); }
 
-/* Contacto: tarjeta con foto y texto encima */
 .contact-photo { position: relative; overflow: hidden; border-radius: 1.75rem; aspect-ratio: 16 / 10; }
 .contact-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(0.14) saturate(0.92); }
 .contact-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(20 22 26 / 0.72) 0%, transparent 60%); }
@@ -1684,10 +1620,8 @@ main#main > section[aria-labelledby="demo-title"] { border-block: 1px solid var(
 .contact-photo figcaption b { font-family: var(--font-display), ui-sans-serif, sans-serif; font-weight: 500; font-size: var(--step-2); line-height: 1.1; }
 .contact-photo figcaption span { font-size: var(--step--1); opacity: 0.85; }
 
-/* Campos del formulario redondeados */
 .field-input { border-radius: 1rem; }
 
-/* ═══ Portada como la referencia (hr): foto del Lago de Atitlán, barra lateral y tarjetas ═══ */
 .hr-frame {
   position: relative;
   display: flex;
@@ -1745,7 +1679,6 @@ main#main > section[aria-labelledby="demo-title"] { border-block: 1px solid var(
 .hr-rail, .hr-tags { display: none; }
 .hr-code { width: 100%; max-width: 27rem; }
 
-/* Tarjetas de abajo */
 .hr-cards { display: grid; gap: 0.75rem; }
 @media (min-width: 768px) { .hr-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hr-dark { grid-column: 1 / -1; } }
 @media (min-width: 1100px) { .hr-cards { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.05fr) minmax(0, 0.75fr); } .hr-dark { grid-column: auto; } }
@@ -1793,7 +1726,6 @@ main#main > section[aria-labelledby="demo-title"] { border-block: 1px solid var(
   .hr-what li > span { justify-self: end; text-align: right; }
 }
 
-/* Escritorio: barra lateral, lista a la derecha y la ventana de código flotando sobre la foto */
 @media (min-width: 1024px) {
   .hr-frame { padding: 6.5rem 2rem 1.5rem 7.5rem; }
   .hr-veil {
@@ -1828,7 +1760,6 @@ main#main > section[aria-labelledby="demo-title"] { border-block: 1px solid var(
   .hr-code { position: absolute; right: 2rem; top: 46%; translate: 0 -50%; width: 24rem; }
 }
 
-/* Encabezado sobre la foto: logo e idioma en claro; el menú en píldora sigue claro con texto oscuro, como la referencia */
 body:has([data-hero-dark]) .site-header:not([data-scrolled="true"]) :is(a[aria-label="Monterroso Dev Studio"], .lang-btn) {
   --snow: #f7f3ec;
   --mist: rgb(247 243 236 / 0.78);
@@ -1841,7 +1772,6 @@ body:has([data-hero-dark]) .site-header:not([data-scrolled="true"]) button[aria-
   backdrop-filter: blur(8px);
 }
 
-/* ═══ Secciones minimalistas: fondo plano, sin sombras, líneas finas y mucho aire ═══ */
 main#main > section:not(.hero) { border-color: transparent; }
 main#main > .section:not(.on-paper) { background: var(--ink); }
 main#main > section.on-paper { background: color-mix(in oklab, var(--paper) 55%, var(--ink)); }
@@ -1851,15 +1781,12 @@ main#main > section.on-paper { background: color-mix(in oklab, var(--paper) 55%,
 .work-list .work-row:first-child { border-top: 1px solid var(--line); }
 .tag { background: transparent; border-color: var(--line); }
 
-/* Portada sin marco: la foto llega a las orillas de la pantalla (sin borde claro alrededor) */
 .hero.hr { padding: 0; }
 .hr-frame { border-radius: 0; min-height: min(100svh, 64rem); }
 
-/* Sin «Proyecto destacado»: quedan dos tarjetas abajo */
 @media (min-width: 768px) { .hr-cards { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } .hr-dark { grid-column: auto; } }
 @media (min-width: 1100px) { .hr-cards { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); max-width: 64rem; } }
 
-/* ═══ Celular: más limpio y más corto (2026-11-13) ═══ */
 @media (max-width: 767px) {
   :root {
     --section-y: 3.5rem;
@@ -1867,19 +1794,16 @@ main#main > section.on-paper { background: color-mix(in oklab, var(--paper) 55%,
     --step-4: 2rem;
     --step-5: 2.375rem;
   }
-  /* Portada: solo foto, titular, botones y la ventana de código */
   .hr-cards { display: none; }
   .hr-frame { min-height: 0; padding-bottom: 1.5rem; gap: 1.5rem; }
   .hr-title { font-size: 2.5rem; }
   .hr-lead { font-size: 1rem; }
-  /* Sin caja dentro de caja: las secciones ocupan todo el ancho */
   main#main { gap: 0; padding-bottom: 0; }
   main#main > section:not(.hero) { margin-inline: 0; border: 0; border-radius: 0; }
   main#main > section:not(.hero) + section:not(.hero) { border-top: 1px solid var(--line); }
   .site-footer-frame { margin: 0; border: 0; border-radius: 0; border-top: 1px solid var(--line); }
   .service-row { padding: 1.25rem; gap: 0.75rem; border-radius: 1.25rem; }
   .service-num { width: 2.25rem; height: 2.25rem; }
-  /* «¿Qué necesitas?»: opciones en fila, chicas */
   .picker { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem; }
   .picker-label { width: 100%; padding: 0 0.25rem; }
   .picker-options { display: flex; flex-wrap: wrap; gap: 0.375rem; }
@@ -1887,9 +1811,7 @@ main#main > section.on-paper { background: color-mix(in oklab, var(--paper) 55%,
   .picker-opt-on { border-color: transparent; }
 }
 
-/* Trabajos sin demos: dos columnas en pantalla grande */
 @media (min-width: 768px) { .work-row { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); } .work-row > :last-child { justify-self: auto; } }
-/* Trabajos en el celular: filtros chicos, solo se ven los del filtro, rubros compactos */
 @media (max-width: 767px) {
   #trabajos .filter-btn { min-height: 2.75rem; padding: 0 0.875rem; font-size: 0.875rem; }
   #trabajos .mt-12 { margin-top: 2rem; }
@@ -1902,9 +1824,6 @@ main#main > section.on-paper { background: color-mix(in oklab, var(--paper) 55%,
   #trabajos .rubro-pill + .rubro-pill, #trabajos ul.flex { gap: 0.375rem; }
 }
 
-/* ═══ Movimiento creativo, sin fotos (2026-11-13) ═══ */
-
-/* 1 · Títulos: una palabra se subraya con un trazo a mano */
 .w-mark { position: relative; padding-bottom: 0.3em; margin-bottom: -0.3em; }
 .scribble {
   position: absolute; left: -0.04em; right: -0.04em; bottom: 0.1em; width: calc(100% + 0.08em); height: 0.26em;
@@ -1917,7 +1836,6 @@ main#main > section.on-paper { background: color-mix(in oklab, var(--paper) 55%,
 html:not(.js) .scribble path, [data-visible] .scribble path { stroke-dashoffset: 0; }
 [data-reveal="lines"] .scribble path { transition: stroke-dashoffset 700ms var(--ease-out) 650ms; }
 
-/* 2 · Dibujitos de cada servicio */
 .art { width: 9.5rem; height: auto; flex: none; overflow: visible; }
 .art .art-frame { fill: none; stroke: var(--line-strong); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .art .art-soft { fill: var(--line-strong); }
@@ -1938,14 +1856,12 @@ html.js .service-row .art :is(.art-line, .art-bar, .art-pop, .art-node, .art-cel
   transition-delay: calc(250ms + var(--i, 0) * 70ms);
 }
 html.js .service-row .art .art-draw { transition: stroke-dashoffset 700ms var(--ease-out); transition-delay: calc(250ms + var(--i, 0) * 90ms); }
-/* Al pasar el mouse, las barras y celdas respiran un poco */
 @media (hover: hover) and (pointer: fine) {
   .service-row[data-visible]:hover .art-bar { animation: art-breathe 1.6s var(--ease-out) infinite alternate; animation-delay: calc(var(--i, 0) * 90ms); }
 }
 @keyframes art-breathe { to { transform: scaleY(0.82); } }
 @media (max-width: 767px) { .art { width: 7.5rem; } }
 
-/* 3 · Franja que corre */
 .marquee {
   overflow: hidden; padding-block: clamp(1rem, 0.6rem + 1.5vw, 1.75rem);
   border-block: 1px solid var(--line); background: var(--ink); color: var(--snow);
@@ -1965,7 +1881,6 @@ html.js .service-row .art .art-draw { transition: stroke-dashoffset 700ms var(--
 @keyframes marquee { to { transform: translateX(-100%); } }
 @media (hover: hover) and (pointer: fine) { .marquee:hover .marquee-group { animation-play-state: paused; } }
 
-/* 4 · Pasos con línea que avanza y se encienden al llegar */
 .step:not(:last-child)::after {
   content: ""; position: absolute; left: calc(1.5rem - 1px); top: 3rem; bottom: 0.25rem; width: 2px;
   background: var(--brass); transform-origin: top; transform: scaleY(0);
@@ -1977,7 +1892,6 @@ html.js .service-row .art .art-draw { transition: stroke-dashoffset 700ms var(--
 .step h3 { transition: color 300ms var(--ease-out); }
 html.js .step:not([data-on]) h3 { color: color-mix(in oklab, currentColor 55%, transparent); }
 
-/* Menos movimiento: todo queda en su lugar, solo cambian colores */
 @media (prefers-reduced-motion: reduce) {
   .scribble path { stroke-dashoffset: 0 !important; transition: none !important; }
   .art * { transform: none !important; stroke-dashoffset: 0 !important; transition: opacity 300ms linear !important; animation: none !important; }
@@ -1986,16 +1900,12 @@ html.js .step:not([data-on]) h3 { color: color-mix(in oklab, currentColor 55%, t
   .step[data-on] .step-num { transform: none; }
 }
 
-/* ═══ Precios y Contacto con movimiento (2026-11-13) ═══ */
-
-/* Subrayado a mano: se revela con recorte (más fiable que el trazo punteado en Safari) */
 .scribble path { stroke-dasharray: none; stroke-dashoffset: 0; }
 .scribble { clip-path: inset(-60% 100% -60% 0); }
 html:not(.js) .scribble, [data-visible] .scribble { clip-path: inset(-60% 0 -60% 0); }
 [data-reveal="lines"] .scribble { transition: clip-path 700ms var(--ease-out) 650ms; }
 .art .art-draw { vector-effect: none; stroke-width: 2; }
 
-/* Pestañas: el fondo blanco se desliza hasta la elegida */
 .px-tabs { position: relative; }
 .px-tabs-on {
   position: absolute; inset: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem;
@@ -2007,7 +1917,6 @@ html:not(.js) .scribble, [data-visible] .scribble { clip-path: inset(-60% 0 -60%
 .px-tabs.has-on .px-tab.on { background: transparent; box-shadow: none; }
 .px-tab { display: inline-flex; align-items: center; }
 
-/* Mi propuesta + hojita que se llena sola */
 .px-propwrap { display: grid; gap: 1.5rem; align-items: start; }
 .px-propwrap .px-prop { width: 100%; }
 .px-ticket { display: none; }
@@ -2021,7 +1930,6 @@ html:not(.js) .scribble, [data-visible] .scribble { clip-path: inset(-60% 0 -60%
     animation: px-in 420ms var(--ease-out) 120ms backwards;
     background-image: repeating-linear-gradient(transparent 0 1.9rem, color-mix(in oklab, var(--paper-ink) 7%, transparent) 1.9rem calc(1.9rem + 1px));
   }
-  /* Borde de papel cortado abajo */
   .px-ticket::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 8px;
     background: radial-gradient(circle at 6px 0, transparent 5px, var(--paper) 5.5px) 0 0 / 12px 8px repeat-x;
@@ -2056,7 +1964,6 @@ html:not(.js) .scribble, [data-visible] .scribble { clip-path: inset(-60% 0 -60%
 .px-ticket-line path { fill: none; stroke: var(--brass); stroke-width: 2; stroke-linecap: round; }
 @keyframes px-pop { from { opacity: 0; transform: translateY(4px); } }
 
-/* Precios más compactos en el celular */
 @media (max-width: 767px) {
   .px-prop { padding: 0; border-radius: 0; background: none; box-shadow: none; }
   .px-prop, .px-ex, .px-prices { margin-top: 1.5rem; }
@@ -2071,7 +1978,6 @@ html:not(.js) .scribble, [data-visible] .scribble { clip-path: inset(-60% 0 -60%
   .px-price b { font-size: 1.8rem; }
 }
 
-/* Contacto: renglones grandes y tocables */
 .ct-list { display: grid; margin-inline: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .ct-list > li { border-bottom: 1px solid var(--line); }
 .ct-row { display: flex; align-items: center; gap: 1rem; min-height: 4.5rem; padding-block: 0.85rem; color: inherit; text-decoration: none; }
@@ -2091,7 +1997,6 @@ a.ct-row:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; b
   a.ct-row:hover .ct-arrow { transform: translate(3px, -3px); color: var(--brass); }
 }
 
-/* Contacto: el mensaje se arma en vivo */
 .ct-live { display: grid; justify-items: end; gap: 0.4rem; animation: px-pop 300ms var(--ease-out) backwards; }
 .ct-live-l { justify-self: start; font-size: var(--step--1); color: var(--mist); }
 .ct-bubble {
@@ -2108,7 +2013,6 @@ a.ct-row:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; b
 .ct-typing i:nth-child(2) { animation-delay: 150ms; } .ct-typing i:nth-child(3) { animation-delay: 300ms; }
 @keyframes ct-dot { 0%, 100% { transform: translateY(0); opacity: 0.4; } 50% { transform: translateY(-3px); opacity: 1; } }
 
-/* Contacto: avioncito que sale volando al enviar */
 .ct-plane {
   position: absolute; left: 1rem; top: -0.5rem; width: 2.6rem; height: 2.6rem; pointer-events: none; z-index: 2;
   animation: ct-fly 900ms var(--ease-out) forwards;
@@ -2122,7 +2026,6 @@ a.ct-row:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; b
   100% { opacity: 0; transform: translate(min(60vw, 28rem), -9rem) rotate(-12deg) scale(0.8); }
 }
 
-/* Formulario más corto en el celular */
 @media (max-width: 639px) {
   .ct-card { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
   .ct-card form { grid-template-columns: 1fr 1fr; gap: 0.9rem 0.75rem; }
@@ -2144,7 +2047,6 @@ a.ct-row:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; b
   .ct-typing i { animation: none; }
   .ct-plane { display: none; }
 }
-/* La etiqueta «La más elegida» flota sobre el borde, sin estirarse */
 .px-pc > .px-badge { position: absolute; top: -0.8rem; left: 1.4rem; width: max-content; z-index: 2; }
 
 .pvs { display: grid; gap: 0.6rem; }

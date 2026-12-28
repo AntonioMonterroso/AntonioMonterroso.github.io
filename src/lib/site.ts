@@ -1,47 +1,20 @@
-/* ═══════════════════════════════════════════════════════════════════════════
-   CONTENIDO EDITABLE DE LA PÁGINA — Monterroso Dev Studio
-
-   Aquí cambias contacto, links de GitHub, redes, horario, precios y proyectos.
-   Reglas sencillas:
-     • El texto va entre comillas: "así".
-     • Donde dice null significa "todavía no hay". Cámbialo por "el-link-entre-comillas".
-     • No borres las comas del final de cada línea.
-   Si editas este archivo en github.com y guardas (Commit changes), la página
-   se vuelve a publicar sola en uno o dos minutos.
-   ═══════════════════════════════════════════════════════════════════════════ */
-
 export const site = {
   name: "Monterroso Dev Studio",
 
-  // ── Contacto ──────────────────────────────────────────────────────────────
   email: "Jocetony02@gmail.com",
-  phoneDisplay: "+502 3764 5139", // como se ve en la página
-  whatsapp: "50237645139", // solo números, con código de país (502)
+  phoneDisplay: "+502 3764 5139",
+  whatsapp: "50237645139",
   location: { es: "Guatemala · clientes de cualquier país", en: "Guatemala · clients anywhere" },
 
-  // Horario de atención. Ejemplo: { es: "Lunes a viernes, 8:00 a 17:00", en: "Monday to Friday, 8am to 5pm" }
   hours: null as null | { es: string; en: string },
 
-  // ── GitHub y redes ────────────────────────────────────────────────────────
-  // Tu perfil de GitHub. Ejemplo: "https://github.com/tu-usuario"
   github: null as null | string,
 
-  // Redes sociales. Ejemplo:
-  // social: [
-  //   { label: "Instagram", href: "https://instagram.com/tu-cuenta" },
-  //   { label: "LinkedIn", href: "https://linkedin.com/in/tu-perfil" },
-  // ],
   social: [] as { label: string; href: string }[],
 
-  // Dirección pública de la página. La publicación en GitHub la llena sola;
-  // dominio propio: studiomonterroso.com (comprado en Porkbun, 2026-11-11).
   url: process.env.SITE_URL || "https://studiomonterroso.com",
 };
 
-/* ── Monterroso World (tu app y tus precios) ─────────────────────────────────
-   Los precios de abajo se editan en la app (Trabajo → Precios públicos) y se
-   leen en vivo: no hace falta tocar esta página para cambiarlos.
-   La llave "anon" es pública por diseño (solo permite leer lo publicado).   */
 export const world = {
   home: "https://world.studiomonterroso.com/",
   prices: "https://world.studiomonterroso.com/precios",
@@ -49,11 +22,6 @@ export const world = {
   anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1ydWp4Zmtydnpmb3R2eGdmYWRnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA4MTY0MzEsImV4cCI6MjEwNjM5MjQzMX0.ldBJ-n8u1sjMK5RuzI7hngoc_EocwA3_y4WnPAS_-ys",
 };
 
-/* ── Proyectos (sección "Trabajos") ──────────────────────────────────────────
-   Para cada proyecto, cambia  demo: null  por el link de su demo, por ejemplo
-   demo: "https://github.com/tu-usuario/promad-cloud",
-   Mientras diga null, la página muestra "(demo en GitHub, próximamente)".
-   cat puede ser: "web", "panel", "erp" o "esp" (especializado).            */
 export const projects: {
   cat: "web" | "panel" | "erp" | "esp";
   name: { es: string; en: string };
@@ -151,8 +119,6 @@ export const projects: {
     demo: null,
   },
 ];
-
-/* ─────────────── De aquí para abajo no hace falta tocar nada ─────────────── */
 
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 

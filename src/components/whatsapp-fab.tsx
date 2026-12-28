@@ -5,12 +5,6 @@ import { MessageCircle } from "lucide-react";
 import { site, whatsappLink } from "@/lib/site";
 import { useT } from "@/components/prefs";
 
-/**
- * Botón flotante de WhatsApp. Aparece al dejar atrás el hero (ahí ya hay botones de contacto)
- * y se retira en la sección de contacto, donde WhatsApp ya está a la vista.
- * En celular además se esconde mientras bajas leyendo (tapaba el final de los renglones)
- * y regresa en cuanto subes.
- */
 export function WhatsAppFab() {
   const t = useT();
   const [inHero, setInHero] = useState(true);

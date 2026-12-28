@@ -9,7 +9,6 @@ import { MosaicoIncluye } from "@/components/mosaico/incluye";
 import { MosaicoFaq } from "@/components/mosaico/faq";
 import { MosaicoContact, MosaicoPricing, MosaicoProcess, MosaicoValues } from "@/components/mosaico/rest";
 
-/** La página completa en bloques (Mosaico). */
 export function Landing() {
   return (
     <PrefsProvider>

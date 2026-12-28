@@ -7,8 +7,6 @@ import { usePrefs, useT } from "@/components/prefs";
 
 type Status = { kind: "error"; text: string } | { kind: "sent"; text: string } | null;
 
-// TODO: cambiar a Formspree o Supabase (tabla contact_leads) cuando quieras guardar los mensajes.
-// Por ahora el formulario arma el mensaje y lo abre en el correo o en WhatsApp del visitante.
 export function ContactForm() {
   const { projectType, setProjectType, quoteSignal, quoteNote } = usePrefs();
   const msgRef = useRef<HTMLTextAreaElement>(null);
@@ -16,11 +14,9 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>(null);
   const [invalid, setInvalid] = useState<{ name?: boolean; message?: boolean }>({});
   const ringRef = useRef<HTMLSpanElement>(null);
-  // Mensaje en vivo: lo que escriben se va armando en una burbuja
   const [live, setLive] = useState({ name: "", message: "" });
   const [typing, setTyping] = useState(false);
   const typingTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  // Avioncito: cada envío lo hace volar una vez
   const [fly, setFly] = useState(0);
   const onType = (field: "name" | "message") => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const v = e.target.value;
@@ -42,8 +38,6 @@ export function ContactForm() {
     setLive((l) => ({ ...l, message: note }));
   }, [quoteSignal]);
 
-  // Al llegar desde un botón "Cotizar", el campo de tipo de proyecto se ilumina un momento:
-  // así se nota que ya viene elegido. Espera a que termine el desplazamiento para que se vea.
   useEffect(() => {
     const ring = ringRef.current;
     if (!quoteSignal || !ring) return;
@@ -58,7 +52,7 @@ export function ContactForm() {
       });
     };
     window.addEventListener("scrollend", flash, { once: true });
-    const fallback = setTimeout(flash, 900); // navegadores sin scrollend, o si no hubo que desplazarse
+    const fallback = setTimeout(flash, 900);
     return () => {
       window.removeEventListener("scrollend", flash);
       clearTimeout(fallback);

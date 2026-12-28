@@ -36,7 +36,6 @@ export function SiteHeader() {
   const [active, setActive] = useState<string | null>(null);
   const t = useT();
 
-  // Marca en el menú la sección que está en el centro de la pantalla
   useEffect(() => {
     const ids = [...links.map((l) => l.href.slice(1)), "contacto"];
     const sections = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
@@ -80,7 +79,6 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <div className="hidden items-center gap-1 min-[900px]:flex">
-            {/* Entre 1024 y 1439 el menú completo ocupa el espacio: ahí solo queda el idioma */}
             <div className="flex items-center gap-1 lg:max-[1439px]:hidden">
               <PaletteSwitcher />
               <span aria-hidden="true" className="mx-1 h-5 w-px bg-[var(--line-strong)]" />
@@ -107,7 +105,6 @@ export function SiteHeader() {
             <SheetContent
               side="right"
               showCloseButton={false}
-              // Al abrir, el foco va al panel (no a la ✕): con teclado, Tab entra al menú; con el dedo no aparece un anillo suelto
               onOpenAutoFocus={(e) => {
                 e.preventDefault();
                 (e.currentTarget as HTMLElement).focus();

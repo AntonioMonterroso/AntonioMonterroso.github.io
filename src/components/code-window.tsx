@@ -8,7 +8,6 @@ const needs = {
   en: ["a website that sells", "an admin panel", "Excel that runs itself", "a full ERP", "inventory control", "one-click reports"],
 };
 
-/** Avisa qué servicio se está escribiendo (índice en `needs`), para que la vista previa lo dibuje. */
 export const NEED_EVENT = "mds-need";
 const announce = (i: number) => window.dispatchEvent(new CustomEvent(NEED_EVENT, { detail: i }));
 
@@ -62,7 +61,6 @@ function useTypewriter(words: string[]) {
   return text;
 }
 
-// Se monta con key={lang}: al cambiar de idioma arranca de nuevo con la primera palabra.
 function Need({ words }: { words: string[] }) {
   const text = useTypewriter(words);
   return <span className="tok-str">&quot;{text}</span>;

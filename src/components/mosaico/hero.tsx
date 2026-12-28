@@ -6,7 +6,6 @@ import { QuoteLink } from "@/components/quote-link";
 import { Vitrina } from "@/components/mosaico/vitrina";
 import { basePath } from "@/lib/site";
 
-/** Subrayado a mano bajo «plantilla», se dibuja al cargar. */
 function Scribble() {
   return (
     <svg className="mo-scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">

@@ -1,7 +1,3 @@
-/**
- * Paisaje del hero: Acatenango, Fuego y Agua entre capas de niebla, con las luces
- * del valle al pie. Todo usa las variables de la paleta activa.
- */
 const lights = [
   [548, 918, 1.6], [566, 926, 2.2], [590, 914, 1.4], [612, 930, 1.8], [640, 921, 2.4], [662, 934, 1.5],
   [688, 917, 1.9], [705, 928, 1.3], [731, 922, 2.1], [752, 936, 1.6], [779, 919, 1.4], [801, 930, 2.3],
@@ -44,14 +40,12 @@ export function Volcanoes() {
       <rect className="hero-sky" width="1600" height="1000" fill="url(#sky)" />
       <rect className="hero-sky" width="1600" height="1000" fill="url(#glow)" />
 
-      {/* Fumarola del Fuego */}
       <g filter="url(#soft)" style={{ fill: "var(--mist)" }}>
         <ellipse cx="668" cy="420" rx="34" ry="22" opacity="0.28" />
         <ellipse cx="716" cy="388" rx="54" ry="26" opacity="0.18" />
         <ellipse cx="790" cy="366" rx="80" ry="24" opacity="0.1" />
       </g>
 
-      {/* Cordillera lejana: Acatenango y Fuego */}
       <path
         d="M0 780 Q 240 700 390 610 Q 470 540 520 478 L 548 474 Q 580 492 606 500 Q 632 470 652 452 L 668 454 Q 720 520 820 600 Q 960 700 1180 760 L 1600 800 L 1600 1000 L 0 1000 Z"
         style={{ fill: "color-mix(in oklab, var(--navy-2) 70%, var(--mist))" }}
@@ -62,7 +56,6 @@ export function Volcanoes() {
         <rect x="-120" y="600" width="1840" height="220" fill="url(#fog)" />
       </g>
 
-      {/* Volcán de Agua */}
       <path
         d="M760 830 Q 1030 610 1112 432 L 1160 428 Q 1250 610 1530 830 L 1600 850 L 1600 1000 L 700 1000 Z"
         style={{ fill: "var(--navy)" }}
@@ -77,13 +70,11 @@ export function Volcanoes() {
         <rect x="-120" y="740" width="1840" height="200" fill="url(#fog)" />
       </g>
 
-      {/* Colinas cercanas */}
       <path
         d="M0 880 Q 200 830 420 856 T 860 846 T 1300 866 T 1600 836 L 1600 1000 L 0 1000 Z"
         style={{ fill: "var(--deep)" }}
       />
 
-      {/* Luces del valle */}
       <g style={{ fill: "var(--brass)" }}>
         <g filter="url(#lightglow)" opacity="0.7">
           {lights.map(([x, y, r]) => (

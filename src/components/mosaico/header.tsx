@@ -18,7 +18,6 @@ const links = [
   { href: "#estudio", es: "El estudio", en: "Studio" },
 ];
 
-/** Botón «Colores» con el selector de paletas e idioma en una ventanita que sale del botón. */
 function ColorsMenu() {
   const t = useT();
   const [open, setOpen] = useState(false);

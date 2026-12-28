@@ -5,7 +5,6 @@ const words = {
   en: ["Made to fit", "Your brand", "Fast", "Mobile-first", "No templates"],
 };
 
-/** Franja con palabras grandes que corre sola entre secciones. */
 export function Marquee({ reverse = false }: { reverse?: boolean }) {
   const row = (lang: "es" | "en") => (
     <>

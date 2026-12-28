@@ -1,7 +1,5 @@
 import { world } from "@/lib/site";
 
-/* Precios y propuestas: los datos los edita Antonio en Monterroso World (Trabajo → Precios públicos y Propuestas)
-   y esta página los lee en vivo. Aquí solo viven los tipos, las cuentas y los textos de arranque. */
 export type Feature = { text: string; included: boolean };
 export type Billing = "once" | "monthly" | "both";
 export type PayMode = "once" | "monthly";
@@ -23,7 +21,6 @@ export type Page = {
 };
 
 export const PERIOD_LABEL = { once: { es: "una vez", en: "one time" }, month: { es: "al mes", en: "per month" }, year: { es: "al año", en: "per year" } } as const;
-/** Los impuestos se muestran como un simple "con impuestos": el cliente no ve el porcentaje. */
 export const TAX_RATE = 0.12;
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -59,7 +56,6 @@ export const DEFAULT_PAGE: Page = {
   whatsapp_text: "Hola, vi tus precios y me interesa",
 };
 
-// ───────── Qué recomendar según lo que quiere lograr ─────────
 export type Goal = "found" | "booking" | "control" | "accounting" | "domain" | "other";
 export const GOALS: { id: Goal; es: string; en: string; why: string }[] = [
   { id: "found", es: "Que me encuentren en internet", en: "Be found online", why: "Una página clara con tus servicios, tu ubicación y un botón de WhatsApp hace que quien te busca te encuentre y te escriba." },
@@ -79,7 +75,6 @@ export function recommendPkg(goals: Goal[], pkgs: Pkg[]): Pkg | undefined {
   return closed.find((p) => p.recommended) ?? closed[0] ?? custom;
 }
 
-// ───────── Cuentas ─────────
 export const billingOf = (p: Pkg): Billing => p.billing ?? "monthly";
 export function payOptions(p: Pkg): { mode: PayMode; once: number; setup: number; monthly: number }[] {
   const b = billingOf(p);
@@ -105,7 +100,6 @@ export function linesFromPick(o: { pkg?: Pkg; extras: Extra[]; mode?: PayMode })
   for (const e of o.extras) out.push({ id: uid(), label: e.name, qty: 1, unit: Number(e.amount), period: e.period });
   return out;
 }
-/** Suma por periodo; con `taxes` se muestra el precio final con impuestos. */
 export function totals(lines: Line[], taxes: boolean): { once: number; month: number; year: number } {
   const by = (p: Line["period"]) => lines.filter((l) => l.period === p && (!l.optional || l.on)).reduce((s, l) => s + Math.max(0, l.qty) * Math.max(0, l.unit), 0);
   const k = taxes ? 1 + TAX_RATE : 1;
@@ -114,7 +108,6 @@ export function totals(lines: Line[], taxes: boolean): { once: number; month: nu
 const GTQ = new Intl.NumberFormat("es-GT", { style: "currency", currency: "GTQ", maximumFractionDigits: 2 });
 export const money = (v: number) => GTQ.format(v);
 
-// ───────── Lectura pública (no requiere sesión) ─────────
 async function rpc<T>(fn: string, body: object): Promise<T | null> {
   try {
     const r = await fetch(`${world.supabaseUrl}/rest/v1/rpc/${fn}`, {
@@ -141,7 +134,6 @@ export type SharedQuote = {
 };
 export const fetchQuote = (t: string) => rpc<SharedQuote>("quote_by_token", { t });
 
-/** Si la lectura falla (sin internet, por ejemplo), se muestran los paquetes de arranque en lugar de dejar vacía la sección. */
 export const FALLBACK_PACKAGES: Pkg[] = [
   { id: "f1", name: "Página web", tagline: "Tu vitrina en internet. Muestra tu negocio de manera profesional.", kind: "closed", setup_fee: 600, monthly_fee: 300, price_note: null, recommended: false, published: true, position: 1, billing: "monthly", category: "General",
     features: [{ text: "Diseño propio con tus colores, logo y fotos", included: true }, { text: "Catálogo de servicios o productos con precios", included: true }, { text: "Ubicación, horario y forma de contacto", included: true }, { text: "Botón de WhatsApp para que te escriban", included: true }, { text: "Vista previa bonita al compartir el link", included: true }, { text: "Sin pedidos ni reservas en línea", included: false }, { text: "Sin panel de administración", included: false }] },
@@ -176,7 +168,6 @@ export const FALLBACK_EXTRAS: Extra[] = [
   { id: "fe9", name: "Factura electrónica FEL", detail: "Emites tus facturas desde el sistema, sin entrar a la SAT.", amount: 350, period: "month", approx: false, published: true, position: 9 },
 ];
 
-// ───────── Seguimiento y pagos (página del cliente) ─────────
 export function progressPct(ms: Pick<Milestone, "status">[] | undefined): number {
   if (!ms || ms.length === 0) return 0;
   const pts = ms.reduce((s, m) => s + (m.status === "done" ? 1 : m.status === "doing" ? 0.5 : 0), 0);

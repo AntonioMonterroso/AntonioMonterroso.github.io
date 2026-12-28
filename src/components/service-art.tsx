@@ -1,7 +1,3 @@
-/**
- * Dibujitos de cada servicio, hechos con código (no son fotos).
- * Se animan cuando su tarjeta aparece en pantalla ([data-visible] en .service-row).
- */
 export function ServiceArt({ kind }: { kind: "web" | "panel" | "excel" | "erp" | "shop" }) {
   return (
     <svg className={`art art-${kind}`} viewBox="0 0 160 100" aria-hidden="true" focusable="false">

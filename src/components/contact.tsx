@@ -49,7 +49,6 @@ export function Contact() {
                 </span>
               </div>
             </li>
-            {/* El horario solo se muestra cuando está definido en site.ts */}
             {site.hours ? (
               <li>
                 <div className="ct-row">

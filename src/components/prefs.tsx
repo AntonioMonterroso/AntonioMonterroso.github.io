@@ -11,13 +11,10 @@ type Prefs = {
   lang: Lang;
   setLang: (l: Lang) => void;
   palette: PaletteId;
-  /** origin: punto de pantalla desde donde se expande la nueva paleta (el botón que se tocó). */
   setPalette: (p: PaletteId, origin?: Point) => void;
   projectType: ProjectType;
   setProjectType: (t: ProjectType) => void;
-  /** Lleva al formulario de contacto con el tipo de proyecto ya elegido. */
   requestQuote: (t?: ProjectType) => void;
-  /** Sube cada vez que se pide una cotización; el formulario lo usa para señalar el campo que cambió. */
   quoteSignal: number;
   quoteNote: string;
   setQuoteNote: (s: string) => void;
@@ -29,7 +26,6 @@ function store(key: string, value: string) {
   try {
     localStorage.setItem(key, value);
   } catch {
-    /* modo privado o almacenamiento bloqueado: la preferencia vive solo en esta visita */
   }
 }
 
@@ -39,12 +35,6 @@ type ViewTransitionDoc = Document & {
   startViewTransition?: (update: () => Promise<void> | void) => { ready: Promise<void>; finished: Promise<void> };
 };
 
-/**
- * Cambia idioma o paleta dentro de una View Transition para que no "salte".
- * - Paleta: la nueva se revela en círculo desde el botón tocado (superficie de marketing, 650 ms).
- * - Idioma, o paleta con movimiento reducido: fundido corto.
- * Sin soporte del navegador, el cambio es inmediato.
- */
 function transition(kind: "palette" | "lang", update: () => void, origin?: Point) {
   const doc = document as ViewTransitionDoc;
   if (!doc.startViewTransition) {
@@ -57,7 +47,6 @@ function transition(kind: "palette" | "lang", update: () => void, origin?: Point
   else if (kind === "lang" && !reducedMotion()) root.dataset.vt = "lang";
   const t = doc.startViewTransition(async () => {
     update();
-    // Deja que React pinte los textos/estados que dependen del cambio antes de la captura final
     await new Promise((r) => setTimeout(r, 0));
   });
   t.finished.finally(() => delete root.dataset.vt);
@@ -80,8 +69,6 @@ function subscribeRoot(onChange: () => void) {
 }
 
 export function PrefsProvider({ children }: { children: ReactNode }) {
-  // El idioma y la paleta viven en <html lang> y <html data-palette>: el script de <head>
-  // aplica lo guardado antes de pintar y aquí solo nos suscribimos a esos atributos.
   const lang = useSyncExternalStore(subscribeRoot, () => (document.documentElement.lang === "en" ? "en" : "es"), () => "es" as Lang);
   const palette = useSyncExternalStore(
     subscribeRoot,
@@ -119,7 +106,6 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     if (!section) return;
     section.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
     history.replaceState(null, "", "#contacto");
-    // En computadora dejamos el cursor listo en "Nombre"; en celular no, para no abrir el teclado de golpe
     if (window.matchMedia("(pointer: fine)").matches) {
       document.getElementById("name")?.focus({ preventScroll: true });
     }
@@ -139,7 +125,6 @@ export function usePrefs() {
   return ctx;
 }
 
-/** Elige el texto del idioma activo (para atributos como placeholder o aria-label). */
 export function useT() {
   const { lang } = usePrefs();
   return useCallback((es: string, en: string) => (lang === "en" ? en : es), [lang]);

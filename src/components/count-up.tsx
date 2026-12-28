@@ -3,10 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { money } from "@/lib/pricing";
 
-/**
- * Un monto que, al cambiar, cuenta hasta el nuevo valor en vez de saltar de golpe.
- * Con «reducir movimiento» cambia directo.
- */
 export function CountUp({ value }: { value: number }) {
   const [shown, setShown] = useState(value);
   const from = useRef(value);
@@ -20,7 +16,7 @@ export function CountUp({ value }: { value: number }) {
     let raf = 0;
     const tick = (now: number) => {
       const k = dur ? Math.min(1, (now - t0) / dur) : 1;
-      const e = 1 - Math.pow(1 - k, 4); // ease-out
+      const e = 1 - Math.pow(1 - k, 4);
       const v = start + (value - start) * e;
       from.current = v;
       setShown(k === 1 ? value : Math.round(v));

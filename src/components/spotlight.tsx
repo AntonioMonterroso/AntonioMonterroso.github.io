@@ -2,10 +2,6 @@
 
 import { useEffect } from "react";
 
-/**
- * Mueve el foco de luz de los bloques [data-spot] hacia el cursor y, en los que llevan
- * [data-tilt], los inclina un poco hacia él. Solo con mouse y sin «reducir movimiento».
- */
 export function Spotlight() {
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;

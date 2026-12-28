@@ -3,7 +3,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { BadgeCheck, BarChart3, Bell, Bot, Boxes, Calculator, CalendarDays, Check, Clock, Download, FileText, FolderOpen, LayoutDashboard, Package, Plus, Receipt, Send, ShoppingBag, ShoppingCart, Sheet, Users, UtensilsCrossed, Wallet } from "lucide-react";
 
-/** Escalón de la animación: cada pieza entra un poco después de la anterior. */
 const st = (i: number) => ({ ["--i" as string]: i }) as CSSProperties;
 
 type Scene = { url: string; es: string; en: string; ok: { es: string; en: string }; draw: () => ReactNode };
@@ -360,7 +359,6 @@ const robot: Scene = {
 
 export const scenes: Scene[] = [web, shop, menu, citas, cotiza, puntos, app, portal, panel, xls, erp, inv, fel, planilla, rep, robot];
 
-/** Ventana de navegador que dibuja la escena `i`; un cursor va y «hace clic» en el botón de la escena. */
 export function PreviewWindow({ i, label, lang }: { i: number; label: string; lang: string }) {
   const [cur, setCur] = useState(i);
   const [old, setOld] = useState<number | null>(null);

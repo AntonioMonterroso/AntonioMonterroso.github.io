@@ -31,7 +31,6 @@ export function SiteFooter() {
           </ul>
         </nav>
         <div className="grid content-start gap-2 text-[length:var(--step--1)] text-[var(--mist)]">
-          {/* Redes y GitHub aparecen solos cuando se llenan en site.ts */}
           {site.social.map((s) => (
             <a key={s.href} href={s.href} target="_blank" rel="noreferrer" className="nav-link">{s.label}</a>
           ))}

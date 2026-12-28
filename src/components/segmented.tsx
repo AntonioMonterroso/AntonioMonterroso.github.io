@@ -5,12 +5,6 @@ import { cn } from "@/lib/utils";
 
 type Option<T extends string> = { id: T; label: string };
 
-/**
- * Grupo de botones con indicador que se desliza.
- * Técnica: se duplica la lista con el estilo "activo" encima y se recorta (clip-path)
- * para que solo se vea el botón elegido. Al cambiar, se anima el recorte: fondo y
- * texto cambian juntos, sin dos colores cruzándose.
- */
 export function Segmented<T extends string>({
   options,
   value,
@@ -45,7 +39,6 @@ export function Segmented<T extends string>({
       setClip(`inset(${top}px ${right}px ${bottom}px ${left}px round 999px)`);
     };
     measure();
-    // Activa la transición hasta después de la primera medida, para que no "vuele" al cargar
     const id = requestAnimationFrame(() => setReady(true));
     const ro = new ResizeObserver(measure);
     ro.observe(list);
